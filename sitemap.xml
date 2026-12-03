@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lunacode.app/</loc></url>
-  <url><loc>https://lunacode.app/applications/lucidoxa/</loc></url>
-  <url><loc>https://lunacode.app/applications/apnea-one/</loc></url>
-  <url><loc>https://lunacode.app/applications/onlyfacts/</loc></url>
-  <url><loc>https://lunacode.app/politique-de-confidentialite/</loc></url>
-  <url><loc>https://lunacode.app/mentions-legales/</loc></url>
-  <url><loc>https://lunacode.app/contact/</loc></url>
-  <url><loc>https://lunacode.app/en/</loc></url>
-  <url><loc>https://lunacode.app/en/apps/lucidoxa/</loc></url>
-  <url><loc>https://lunacode.app/en/apps/apnea-one/</loc></url>
-  <url><loc>https://lunacode.app/en/apps/onlyfacts/</loc></url>
-  <url><loc>https://lunacode.app/en/legal-notice/</loc></url>
-  <url><loc>https://lunacode.app/en/contact/</loc></url>
+  <url><loc>https://lunacode.app/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/applications/lucidoxa/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/applications/apnea-one/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/applications/onlyfacts/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/applications/cardiomon/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/politique-de-confidentialite/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/mentions-legales/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/contact/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/en/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/en/apps/lucidoxa/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/en/apps/apnea-one/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/en/apps/onlyfacts/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/en/apps/cardiomon/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/en/legal-notice/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://lunacode.app/en/contact/</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>
