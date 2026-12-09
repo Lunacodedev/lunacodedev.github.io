@@ -244,6 +244,34 @@
     <p>Pixoscope n’a pas accès aux paiements effectués dans Google Play, ni au contenu que vous envoyez via le menu de partage d’Android.</p>
     <p><strong>Exceptions aux principes communs :</strong> aucune donnée n’est collectée par Lunacode. Les paiements éventuels sont traités par Google Play, pas par Lunacode.</p>
 
+    <h3 id="signalyze">Signalyze</h3>
+    <p><strong>Identifiant Android :</strong> <code>com.lunacode.signalyze</code></p>
+    <p>Signalyze est un analyseur Wi-Fi : il affiche les caractéristiques de votre connexion Wi-Fi (force du signal, canal, norme, débit, adresses réseau), la liste des réseaux voisins, l’occupation des canaux 2,4, 5 et 6 GHz, et propose un chasseur de signal, des tests de latence, un relevé de couverture pièce par pièce et la lecture ou la création de QR codes Wi-Fi.</p>
+    <p><strong>Données collectées :</strong> aucune. Aucun compte n’est créé. L’application ne contient ni publicité ni outil de mesure d’audience. Aucune information n’est envoyée à un serveur de Lunacode.</p>
+    <p><strong>Stockage local :</strong> réglages (langue, thème, couleur d’accent, unité du signal), historique des réseaux auxquels vous vous êtes connecté (nom, identifiant du point d’accès, bande, signal, date), points marqués avec le chasseur de signal, pièces et mesures du relevé de couverture, et réseaux que vous enregistrez à partir d’un QR code Wi-Fi (nom du réseau, type de sécurité et mot de passe). Ces éléments restent enregistrés sur l’appareil. Vous pouvez purger l’historique depuis l’application, supprimer un réseau enregistré, ou effacer toutes les données dans les réglages d’Android. Les réseaux Wi-Fi enregistrés et leurs mots de passe sont exclus de la sauvegarde automatique d’Android : ils ne quittent jamais l’appareil. Les autres éléments (réglages, historique, mesures) peuvent participer à cette sauvegarde, dans les conditions indiquées à la section 3 de la politique commune.</p>
+    <p><strong>Permissions :</strong></p>
+    <ul>
+      <li><strong>Localisation précise</strong> (<code>ACCESS_FINE_LOCATION</code>) : Android l’exige pour qu’une application puisse lire le nom du réseau Wi-Fi (SSID), l’identifiant du point d’accès (BSSID) et lancer un scan des réseaux voisins. Signalyze ne lit pas votre position GPS, ne l’enregistre pas et ne la transmet pas. Elle est utilisée uniquement lorsque l’application est ouverte, jamais en arrière-plan.</li>
+      <li><strong>Appareils Wi-Fi à proximité</strong> (<code>NEARBY_WIFI_DEVICES</code>, Android 13 et plus) : lecture des résultats de scan Wi-Fi et des informations des points d’accès.</li>
+      <li><strong>État du Wi-Fi et du réseau</strong> (<code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_STATE</code>, <code>ACCESS_NETWORK_STATE</code>) : lecture de la connexion en cours, lancement des scans et, si vous le demandez, proposition d’un réseau enregistré à Android (Android vous demande toujours de confirmer).</li>
+      <li><strong>Caméra</strong> (<code>CAMERA</code>, facultative) : uniquement pour lire un QR code Wi-Fi. L’analyse de l’image est faite sur l’appareil ; aucune image n’est enregistrée ni envoyée.</li>
+      <li><strong>Internet</strong> (<code>INTERNET</code>) : uniquement pour les tests de latence que vous lancez (voir ci-dessous).</li>
+      <li><strong>Vibreur</strong> (<code>VIBRATE</code>) : retour haptique du chasseur de signal.</li>
+      <li><strong>Achats intégrés</strong> (<code>com.android.vending.BILLING</code>) : achat de Signalyze Pro via Google Play Billing.</li>
+    </ul>
+    <p><strong>Tests de latence :</strong> lorsque vous lancez un test, Signalyze envoie de courtes requêtes réseau (ping ou connexion TCP) vers votre passerelle (box), vers les serveurs DNS de votre connexion et vers deux résolveurs DNS publics, <code>1.1.1.1</code> (Cloudflare) et <code>8.8.8.8</code> (Google), et peut résoudre le nom <code>example.com</code>. Comme pour toute connexion réseau, ces serveurs voient l’adresse IP de votre connexion. Aucune donnée personnelle n’est contenue dans ces requêtes, et Lunacode ne reçoit aucun résultat.</p>
+    <p><strong>Lecture des QR codes :</strong> la reconnaissance des QR codes est faite entièrement sur l’appareil, par une bibliothèque open source (ZXing), sans aucune connexion réseau. Les images de la caméra ne sont ni enregistrées ni envoyées.</p>
+    <p><strong>Achats intégrés :</strong> Signalyze Pro (achat unique) est proposé via Google Play Billing. Le paiement est traité par Google, selon la politique de confidentialité de Google. Signalyze ne reçoit pas les informations de votre moyen de paiement. L’état de l’achat Pro peut être restauré via Google Play et mémorisé localement sur l’appareil.</p>
+    <p><strong>Liens et actions externes, uniquement si vous les déclenchez :</strong></p>
+    <ul>
+      <li>le partage d’un réseau sous forme de QR code, ou le partage de l’application, passe par le menu de partage d’Android, vers l’application que vous choisissez ;</li>
+      <li>les boutons « Paramètres Wi-Fi » ou « Ouvrir les réglages » ouvrent les réglages d’Android ;</li>
+      <li>un lien vers le site Lunacode ou vers cette politique de confidentialité peut ouvrir le navigateur.</li>
+    </ul>
+    <p>Signalyze n’a pas accès au contenu que vous envoyez via le menu de partage d’Android. Android ne permet pas à Signalyze de lire les mots de passe Wi-Fi enregistrés dans le système : seuls les réseaux que vous importez vous-même par QR code sont conservés, sur l’appareil.</p>
+    <p><strong>Exceptions aux principes communs :</strong> aucune donnée n’est collectée par Lunacode. Les seules connexions réseau sont les tests de latence que vous lancez. Les paiements éventuels sont traités par Google Play, pas par Lunacode.</p>
+    <p><strong>Contact :</strong> pour toute question relative à Signalyze ou à cette politique, écrivez à <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
+
     <div class="template">
       <h3 id="gabarit">Gabarit pour une nouvelle application</h3>
       <p><em>Dupliquez cette sous-section pour chaque nouvelle application, puis remplacez les mentions entre crochets. Supprimez les lignes qui ne s’appliquent pas, et indiquez clairement toute exception aux principes communs.</em></p>
@@ -436,6 +464,34 @@
     </ul>
     <p>Pixoscope has no access to payments made in Google Play, nor to the content you send through Android’s share sheet.</p>
     <p><strong>Exceptions to the common principles:</strong> no data is collected by Lunacode. Any payments are handled by Google Play, not by Lunacode.</p>
+
+    <h3 id="signalyze-en">Signalyze</h3>
+    <p><strong>Android package name:</strong> <code>com.lunacode.signalyze</code></p>
+    <p>Signalyze is a Wi-Fi analyzer: it shows the details of your Wi-Fi connection (signal strength, channel, standard, link speed, network addresses), the list of nearby networks and the occupancy of the 2.4, 5 and 6 GHz channels, and it offers a signal hunter, latency tests, a room-by-room coverage survey, and reading or creating Wi-Fi QR codes.</p>
+    <p><strong>Data collected:</strong> none. No account is created. The app contains neither advertising nor analytics software. No information is sent to a Lunacode server.</p>
+    <p><strong>Local storage:</strong> settings (language, theme, accent colour, signal unit), the history of networks you connected to (name, access point identifier, band, signal, date), points marked with the signal hunter, rooms and measurements from the coverage survey, and networks you save from a Wi-Fi QR code (network name, security type and password). These items remain stored on the device. You can purge the history from within the app, delete a saved network, or clear all data in Android settings. Saved Wi-Fi networks and their passwords are excluded from Android backup: they never leave the device. The other items (settings, history, measurements) may participate in Android backup, under the conditions set out in section 3 of the common policy.</p>
+    <p><strong>Permissions:</strong></p>
+    <ul>
+      <li><strong>Precise location</strong> (<code>ACCESS_FINE_LOCATION</code>): Android requires it before an app can read the Wi-Fi network name (SSID), the access point identifier (BSSID) and scan for nearby networks. Signalyze does not read your GPS position, does not store it and does not send it. It is used only while the app is open, never in the background.</li>
+      <li><strong>Nearby Wi-Fi devices</strong> (<code>NEARBY_WIFI_DEVICES</code>, Android 13 and later): reading Wi-Fi scan results and access point information.</li>
+      <li><strong>Wi-Fi and network state</strong> (<code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_STATE</code>, <code>ACCESS_NETWORK_STATE</code>): reading the current connection, starting scans and, if you ask for it, suggesting a saved network to Android (Android always asks you to confirm).</li>
+      <li><strong>Camera</strong> (<code>CAMERA</code>, optional): only to read a Wi-Fi QR code. The image is analysed on the device; no image is stored or sent.</li>
+      <li><strong>Internet</strong> (<code>INTERNET</code>): only for the latency tests you start (see below).</li>
+      <li><strong>Vibration</strong> (<code>VIBRATE</code>): haptic feedback in the signal hunter.</li>
+      <li><strong>In-app purchases</strong> (<code>com.android.vending.BILLING</code>): buying Signalyze Pro through Google Play Billing.</li>
+    </ul>
+    <p><strong>Latency tests:</strong> when you start a test, Signalyze sends short network requests (ping or TCP connection) to your gateway (router), to your connection’s DNS servers and to two public DNS resolvers, <code>1.1.1.1</code> (Cloudflare) and <code>8.8.8.8</code> (Google), and may resolve the name <code>example.com</code>. As with any network connection, these servers see your connection’s IP address. The requests contain no personal data, and Lunacode receives no results.</p>
+    <p><strong>QR code reading:</strong> QR codes are recognised entirely on the device, by an open-source library (ZXing), without any network connection. Camera images are neither stored nor sent.</p>
+    <p><strong>In-app purchases:</strong> Signalyze Pro (one-time purchase) is offered through Google Play Billing. Payment is handled by Google, under Google’s privacy policy. Signalyze does not receive your payment-method details. The Pro purchase status can be restored through Google Play and is stored locally on the device.</p>
+    <p><strong>External links and actions, only if you trigger them:</strong></p>
+    <ul>
+      <li>sharing a network as a QR code, or sharing the app, goes through Android’s share sheet, to the app you choose;</li>
+      <li>the “Wi-Fi settings” or “Open settings” buttons open Android settings;</li>
+      <li>a link to the Lunacode website or to this privacy policy may open the browser.</li>
+    </ul>
+    <p>Signalyze has no access to the content you send through Android’s share sheet. Android does not let Signalyze read the Wi-Fi passwords saved in the system: only the networks you import yourself by QR code are kept, on the device.</p>
+    <p><strong>Exceptions to the common principles:</strong> no data is collected by Lunacode. The only network connections are the latency tests you start. Any payments are handled by Google Play, not by Lunacode.</p>
+    <p><strong>Contact:</strong> for any question about Signalyze or this policy, write to <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
 
     <div class="template">
       <h3 id="template">Template for a new app</h3>
