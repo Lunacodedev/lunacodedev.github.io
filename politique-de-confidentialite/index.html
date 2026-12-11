@@ -276,6 +276,35 @@
     <p><strong>Exceptions aux principes communs :</strong> aucune donnée n’est collectée par Lunacode. Les seules connexions réseau sont les tests de latence et de débit que vous lancez, et l’affichage facultatif de l’adresse IP publique si vous l’activez. Les paiements éventuels sont traités par Google Play, pas par Lunacode.</p>
     <p><strong>Contact :</strong> pour toute question relative à Signalyze ou à cette politique, écrivez à <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
 
+    <h3 id="sensorscope">SensorScope</h3>
+    <p><strong>Identifiant Android :</strong> <code>com.lunacode.sensorscope</code></p>
+    <p>SensorScope est un cockpit scientifique qui affiche les capteurs de votre téléphone Android : mouvement, orientation, champ magnétique, pression, lumière, proximité, son, satellites GNSS, activité, batterie, signaux radio et autres sources disponibles. Il permet aussi d’enregistrer des sessions de mesure, de les analyser et d’exporter les résultats.</p>
+    <p><strong>Données collectées :</strong> aucune. SensorScope retire la permission Android <code>INTERNET</code> de sa version Live et ne communique donc pas elle-même sur le réseau. Aucun compte n’est créé. L’application ne contient ni publicité ni outil d’analyse.</p>
+    <p><strong>Stockage local :</strong> les réglages et préférences d’affichage (thème, palettes, styles, matériaux, unités, cadence d’acquisition, silhouette du téléphone), les profils du cockpit, les sessions de mesure enregistrées et leurs calibrations, ainsi que les dernières mesures affichées par les widgets. Ces éléments restent enregistrés dans l’espace privé de l’application sur l’appareil. SensorScope est exclue de la sauvegarde automatique d’Android et du transfert vers un autre appareil : ces données ne sont pas copiées vers votre compte Google. Vous pouvez supprimer une session depuis l’application, ou effacer toutes les données dans les réglages d’Android ou en désinstallant l’application.</p>
+    <p><strong>Permissions :</strong></p>
+    <ul>
+      <li><strong>Microphone</strong> (<code>RECORD_AUDIO</code>, facultative) : niveau sonore, spectre, spectrogramme, pondérations et accordeur. Le son est analysé sur l’appareil et n’est pas conservé sous forme d’enregistrement audio.</li>
+      <li><strong>Localisation</strong> (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, facultatives) : position, nord géographique, radar des satellites GNSS et trames NMEA. Elle sert aussi au balayage des réseaux Wi-Fi et, sur Android 11 et versions antérieures, au balayage Bluetooth. Elle n’est utilisée qu’au premier plan, jamais en arrière-plan.</li>
+      <li><strong>Activité physique</strong> (<code>ACTIVITY_RECOGNITION</code>, facultative) : podomètre et cadence.</li>
+      <li><strong>Appareil photo</strong> (<code>CAMERA</code>, facultative) : mesure de la luminance de la scène. Les images sont analysées sur l’appareil puis libérées ; aucune photo n’est enregistrée.</li>
+      <li><strong>Téléphone</strong> (<code>READ_PHONE_STATE</code>, facultative) : niveau du signal mobile par carte SIM.</li>
+      <li><strong>Appareils Bluetooth à proximité</strong> (<code>BLUETOOTH_SCAN</code> avec l’option <code>neverForLocation</code>, et <code>BLUETOOTH</code> / <code>BLUETOOTH_ADMIN</code> sur les anciennes versions) : niveau du signal des appareils Bluetooth LE détectés, affichés sous un numéro temporaire.</li>
+      <li><strong>Wi-Fi et état du réseau</strong> (<code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_STATE</code>, <code>ACCESS_NETWORK_STATE</code>) : niveau du signal de la connexion Wi-Fi et résultats de balayage.</li>
+      <li><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>, facultative) : notification d’arrêt de l’enregistrement en arrière-plan.</li>
+      <li><strong>Service au premier plan</strong> (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>) : poursuite d’une session d’enregistrement de capteurs en arrière-plan, uniquement si vous activez cette option avant de démarrer la session.</li>
+      <li><strong>Achats intégrés</strong> (<code>com.android.vending.BILLING</code>) : achat unique de SensorScope Pro via Google Play Billing.</li>
+    </ul>
+    <p>Les capteurs de mouvement, d’orientation, magnétiques et d’environnement ne demandent pas de permission. Chaque autorisation facultative n’est demandée qu’au moment où vous activez l’instrument concerné. En cas de refus, l’instrument affiche un état explicite et le reste de l’application fonctionne.</p>
+    <p><strong>Achats intégrés :</strong> SensorScope Pro (achat unique) est proposé via Google Play Billing. Le paiement est traité par Google, selon la politique de confidentialité de Google. SensorScope ne reçoit pas les informations de votre moyen de paiement. Pour vérifier l’achat, l’application contrôle sur l’appareil la signature fournie par Google Play ; cet état n’est pas envoyé à Lunacode.</p>
+    <p><strong>Liens et actions externes, uniquement si vous les déclenchez :</strong></p>
+    <ul>
+      <li>l’export d’une session (CSV), d’un rapport d’analyse (JSON) ou de l’inventaire matériel (CSV) passe par le sélecteur de fichiers d’Android et n’écrit qu’à l’emplacement que vous choisissez ;</li>
+      <li>après un refus d’autorisation, un bouton ouvre la page des réglages Android de l’application ;</li>
+      <li>le choix de la langue ouvre le sélecteur de langue d’Android.</li>
+    </ul>
+    <p><strong>Exceptions aux principes communs :</strong> aucune donnée n’est collectée par Lunacode. Les paiements éventuels sont traités par Google Play, pas par Lunacode.</p>
+    <p><strong>Contact :</strong> pour toute question relative à SensorScope ou à cette politique, écrivez à <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
+
     <div class="template">
       <h3 id="gabarit">Gabarit pour une nouvelle application</h3>
       <p><em>Dupliquez cette sous-section pour chaque nouvelle application, puis remplacez les mentions entre crochets. Supprimez les lignes qui ne s’appliquent pas, et indiquez clairement toute exception aux principes communs.</em></p>
@@ -500,6 +529,35 @@
     <p>Signalyze has no access to the content you send through Android’s share sheet. Android does not let Signalyze read the Wi-Fi passwords saved in the system: only the networks you import yourself by QR code are kept, on the device.</p>
     <p><strong>Exceptions to the common principles:</strong> no data is collected by Lunacode. The only network connections are the latency and speed tests you start, and the optional public-IP display if you enable it. Any payments are handled by Google Play, not by Lunacode.</p>
     <p><strong>Contact:</strong> for any question about Signalyze or this policy, write to <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
+
+    <h3 id="sensorscope-en">SensorScope</h3>
+    <p><strong>Android package name:</strong> <code>com.lunacode.sensorscope</code></p>
+    <p>SensorScope is a scientific cockpit that displays your Android phone’s sensors: motion, orientation, magnetic field, pressure, light, proximity, sound, GNSS satellites, activity, battery, radio signals and other available sources. It can also record measurement sessions, analyze them and export the results.</p>
+    <p><strong>Data collected:</strong> none. SensorScope removes the Android <code>INTERNET</code> permission from its Live version and therefore does not communicate over the network by itself. No account is created. The app contains neither advertising nor analytics software.</p>
+    <p><strong>Local storage:</strong> display settings and preferences (theme, palettes, styles, materials, units, sampling rate, phone silhouette), cockpit profiles, recorded measurement sessions and their calibrations, and the latest readings shown by widgets. These items remain stored in the app’s private storage on the device. SensorScope is excluded from Android automatic backup and from transfer to another device: this data is not copied to your Google account. You can delete a session from the app, or clear all data in Android settings or by uninstalling the app.</p>
+    <p><strong>Permissions:</strong></p>
+    <ul>
+      <li><strong>Microphone</strong> (<code>RECORD_AUDIO</code>, optional): sound level, spectrum, spectrogram, weighting and tuner. Sound is analyzed on the device and is not kept as an audio recording.</li>
+      <li><strong>Location</strong> (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, optional): position, true north, GNSS satellite radar and NMEA sentences. It is also used for Wi-Fi network scans and, on Android 11 and earlier, for Bluetooth scans. It is only used in the foreground, never in the background.</li>
+      <li><strong>Physical activity</strong> (<code>ACTIVITY_RECOGNITION</code>, optional): step counter and cadence.</li>
+      <li><strong>Camera</strong> (<code>CAMERA</code>, optional): scene luminance measurement. Images are analyzed on the device and then released; no photo is saved.</li>
+      <li><strong>Phone</strong> (<code>READ_PHONE_STATE</code>, optional): mobile signal level per SIM card.</li>
+      <li><strong>Nearby Bluetooth devices</strong> (<code>BLUETOOTH_SCAN</code> with the <code>neverForLocation</code> flag, and <code>BLUETOOTH</code> / <code>BLUETOOTH_ADMIN</code> on older versions): signal level of detected Bluetooth LE devices, shown under a temporary number.</li>
+      <li><strong>Wi-Fi and network state</strong> (<code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_STATE</code>, <code>ACCESS_NETWORK_STATE</code>): signal level of the Wi-Fi connection and scan results.</li>
+      <li><strong>Notifications</strong> (<code>POST_NOTIFICATIONS</code>, optional): stop notification for background recording.</li>
+      <li><strong>Foreground service</strong> (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>): continuing a sensor recording session in the background, only if you enable this option before starting the session.</li>
+      <li><strong>In-app purchases</strong> (<code>com.android.vending.BILLING</code>): one-time purchase of SensorScope Pro through Google Play Billing.</li>
+    </ul>
+    <p>Motion, orientation, magnetic and environmental sensors do not require a permission. Each optional permission is only requested when you activate the corresponding instrument. If you deny it, the instrument shows an explicit status and the rest of the app keeps working.</p>
+    <p><strong>In-app purchases:</strong> SensorScope Pro (one-time purchase) is offered through Google Play Billing. Payment is handled by Google, under Google’s privacy policy. SensorScope does not receive your payment-method details. To verify the purchase, the app checks the signature provided by Google Play on the device; this status is not sent to Lunacode.</p>
+    <p><strong>External links and actions, only if you trigger them:</strong></p>
+    <ul>
+      <li>exporting a session (CSV), an analysis report (JSON) or the hardware inventory (CSV) goes through Android’s file picker and only writes to the location you choose;</li>
+      <li>after a permission is denied, a button opens the app’s Android settings page;</li>
+      <li>choosing the language opens Android’s language picker.</li>
+    </ul>
+    <p><strong>Exceptions to the common principles:</strong> no data is collected by Lunacode. Any payments are handled by Google Play, not by Lunacode.</p>
+    <p><strong>Contact:</strong> for any question about SensorScope or this policy, write to <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
 
     <div class="template">
       <h3 id="template">Template for a new app</h3>
