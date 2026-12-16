@@ -25,7 +25,8 @@
   const links = document.querySelectorAll(".policy .langs a");
   if (links.length) {
     const sync = () => {
-      const en = location.hash === "#en";
+      const h = location.hash;
+      const en = h === "#en" || h === "#template" || /-en$/.test(h);
       links[0].setAttribute("aria-current", en ? "false" : "true");
       links[1].setAttribute("aria-current", en ? "true" : "false");
     };

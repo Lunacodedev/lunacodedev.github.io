@@ -28,7 +28,7 @@
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
-  <link rel="stylesheet" href="/css/site.css?v=4">
+  <link rel="stylesheet" href="/css/site.css?v=5">
   
   <script type="application/ld+json">
 {
@@ -61,6 +61,7 @@
       </button>
       <nav class="nav" id="site-nav">
         <a href="/en/#apps">Apps</a>
+        <a href="/en/closed-testing/">Testing</a>
         <a href="/politique-de-confidentialite/#en">Privacy</a>
         <a href="/en/legal-notice/">Legal notice</a>
         <a href="/en/contact/">Contact</a>
@@ -98,29 +99,63 @@
           <div>
             <p class="eyebrow">Apps</p>
             <h2>Apps made with the same care.</h2>
-            <p class="section-kicker">Each page follows the official information for the app.</p>
+            <p class="section-kicker">Grouped by category. Each page follows the official information for the app.</p>
           </div>
         </div>
-        <div class="app-grid">
-          <a class="app-card" href="/en/apps/lucidoxa/" style="--glow: rgba(217,106,19,0.18)">
-            <div class="icon"><picture>
-  <source type="image/webp" srcset="/assets/icons/lucidoxa-256.webp 256w, /assets/icons/lucidoxa-512.webp 512w" sizes="4.4rem">
-  <img src="/assets/icons/lucidoxa-256.png" width="70" height="70" alt="Lucidoxa icon" decoding="async">
-</picture></div>
-            <span class="chip chip-soon">Coming soon on Google Play</span>
-            <h3>Lucidoxa</h3>
-            <p>A collection of thoughts, aphorisms and proverbs — wisdom and “anti-wisdom” — to browse offline, with search, favourites and personal quotes.</p>
-            <span class="more">Discover Lucidoxa →</span>
-          </a>
+        <div class="cat-block" id="cat-sante">
+          <div class="cat-head">
+            <h3 class="cat-title">Health & fitness</h3>
+            <p class="cat-sub">Google Play category: Health & Fitness</p>
+          </div>
+          <div class="app-grid">
           <a class="app-card" href="/en/apps/apnea-one/" style="--glow: rgba(50,140,200,0.22)">
             <div class="icon"><picture>
   <source type="image/webp" srcset="/assets/icons/apnea-one-256.webp 256w, /assets/icons/apnea-one-512.webp 512w" sizes="4.4rem">
   <img src="/assets/icons/apnea-one-256.png" width="70" height="70" alt="APNEA ONE icon" decoding="async">
 </picture></div>
             <span class="chip">On Google Play</span>
-            <h3>APNEA ONE</h3>
+            <h4>APNEA ONE</h4>
             <p>Train for apnea and freediving: CO₂ and O₂ tables, timers, Bluetooth sensors, history and an academy, all stored on the device.</p>
             <span class="more">Discover APNEA ONE →</span>
+          </a>
+          <a class="app-card" href="/en/apps/cardiomon/" style="--glow: rgba(210,70,80,0.20)">
+            <div class="icon"><picture>
+  <source type="image/webp" srcset="/assets/icons/cardiomon-256.webp 256w, /assets/icons/cardiomon-512.webp 512w" sizes="4.4rem">
+  <img src="/assets/icons/cardiomon-256.png" width="70" height="70" alt="CardioMon icon" decoding="async">
+</picture></div>
+            <span class="chip">On Google Play</span>
+            <h4>CardioMon</h4>
+            <p>Offline heart-rate tracking on Android: heart rate, HRV (RMSSD) and SpO₂, with a Polar H10 strap or a Bluetooth oximeter. Measurements stay on the phone.</p>
+            <span class="more">Discover CardioMon →</span>
+          </a>
+          <a class="app-card" href="/politique-de-confidentialite/nutriatlas/#en" style="--glow: rgba(110,190,90,0.20)">
+            <div class="icon"><picture>
+  <source type="image/webp" srcset="/assets/icons/nutriatlas-256.webp 256w, /assets/icons/nutriatlas-512.webp 512w" sizes="4.4rem">
+  <img src="/assets/icons/nutriatlas-256.png" width="70" height="70" alt="NutriAtlas icon" decoding="async">
+</picture></div>
+            <span class="chip chip-soon">Coming soon on Google Play</span>
+            <h4>NutriAtlas</h4>
+            <p>NutriAtlas is a documentary nutrition atlas, available in French and English, designed to be browsed offline.</p>
+            <span class="more">Privacy →</span>
+          </a>
+          </div>
+        </div>
+
+        <div class="cat-block" id="cat-culture">
+          <div class="cat-head">
+            <h3 class="cat-title">Culture & entertainment</h3>
+            <p class="cat-sub">Thoughts, quotes and general knowledge</p>
+          </div>
+          <div class="app-grid">
+          <a class="app-card" href="/en/apps/lucidoxa/" style="--glow: rgba(217,106,19,0.18)">
+            <div class="icon"><picture>
+  <source type="image/webp" srcset="/assets/icons/lucidoxa-256.webp 256w, /assets/icons/lucidoxa-512.webp 512w" sizes="4.4rem">
+  <img src="/assets/icons/lucidoxa-256.png" width="70" height="70" alt="Lucidoxa icon" decoding="async">
+</picture></div>
+            <span class="chip">On Google Play</span>
+            <h4>Lucidoxa</h4>
+            <p>A collection of thoughts, aphorisms and proverbs — wisdom and “anti-wisdom” — to browse offline, with search, favourites and personal quotes.</p>
+            <span class="more">Discover Lucidoxa →</span>
           </a>
           <a class="app-card" href="/en/apps/onlyfacts/" style="--glow: rgba(80,100,220,0.22)">
             <div class="icon"><picture>
@@ -128,25 +163,58 @@
   <img src="/assets/icons/onlyfacts-256.png" width="70" height="70" alt="OnlyFacts icon" decoding="async">
 </picture></div>
             <span class="chip chip-test">Closed testing</span>
-            <h3>OnlyFacts</h3>
+            <h4>OnlyFacts</h4>
             <p>True, sourced, surprising facts to browse one at a time, save, share or hear read aloud — currently in closed testing on Google Play.</p>
             <span class="more">Discover OnlyFacts →</span>
           </a>
+          </div>
         </div>
 
-        <div class="coming-grid">
-          <a class="coming-card" href="/en/apps/cardiomon/">
+        <div class="cat-block" id="cat-outils">
+          <div class="cat-head">
+            <h3 class="cat-title">Tools & diagnostics</h3>
+            <p class="cat-sub">Measure, test and understand your phone</p>
+          </div>
+          <div class="app-grid">
+          <a class="app-card" href="/en/closed-testing/#pixoscope" style="--glow: rgba(120,200,160,0.18)">
             <div class="icon"><picture>
-  <source type="image/webp" srcset="/assets/icons/cardiomon-256.webp 256w, /assets/icons/cardiomon-512.webp 512w" sizes="3.6rem">
-  <img src="/assets/icons/cardiomon-256.png" width="58" height="58" alt="CardioMon icon" decoding="async">
+  <source type="image/webp" srcset="/assets/icons/pixoscope-256.webp 256w, /assets/icons/pixoscope-512.webp 512w" sizes="4.4rem">
+  <img src="/assets/icons/pixoscope-256.png" width="70" height="70" alt="Pixoscope icon" decoding="async">
 </picture></div>
-            <div>
-              <span class="chip chip-soon">Coming soon</span>
-              <h3>CardioMon</h3>
-              <p>Offline heart-rate tracking on Android: heart rate, HRV (RMSSD) and SpO₂, with a Polar H10 strap or a Bluetooth oximeter. Measurements stay on the phone.</p>
-              <span class="more">Discover CardioMon →</span>
-            </div>
+            <span class="chip chip-test">Closed testing</span>
+            <h4>Pixoscope</h4>
+            <p>Screen diagnostics: full-screen test patterns to spot dead or stuck pixels, uniformity defects, OLED burn-in and touch areas.</p>
+            <span class="more">Join the test →</span>
           </a>
+          <a class="app-card" href="/en/closed-testing/#signalyze" style="--glow: rgba(70,170,230,0.20)">
+            <div class="icon"><picture>
+  <source type="image/webp" srcset="/assets/icons/signalyze-256.webp 256w, /assets/icons/signalyze-512.webp 512w" sizes="4.4rem">
+  <img src="/assets/icons/signalyze-256.png" width="70" height="70" alt="Signalyze icon" decoding="async">
+</picture></div>
+            <span class="chip chip-test">Closed testing</span>
+            <h4>Signalyze</h4>
+            <p>Wi-Fi analyzer: signal, channel, nearby networks, 2.4, 5 and 6 GHz channel occupancy, latency tests, coverage survey and Wi-Fi QR codes.</p>
+            <span class="more">Join the test →</span>
+          </a>
+          <a class="app-card" href="/en/closed-testing/#sensorscope" style="--glow: rgba(160,120,230,0.20)">
+            <div class="icon"><picture>
+  <source type="image/webp" srcset="/assets/icons/sensorscope-256.webp 256w, /assets/icons/sensorscope-512.webp 512w" sizes="4.4rem">
+  <img src="/assets/icons/sensorscope-256.png" width="70" height="70" alt="SensorScope icon" decoding="async">
+</picture></div>
+            <span class="chip chip-test">Closed testing</span>
+            <h4>SensorScope</h4>
+            <p>A scientific cockpit for your phone’s sensors: motion, magnetic field, pressure, light, sound, GNSS satellites… with session recording, analysis and export.</p>
+            <span class="more">Join the test →</span>
+          </a>
+          </div>
+        </div>
+
+        <div class="test-cta">
+          <div>
+            <h3>Want to test before everyone else?</h3>
+            <p>OnlyFacts, Pixoscope, Signalyze and SensorScope are in closed testing on Google Play. Join the Lunacode testers group in two steps.</p>
+          </div>
+          <a class="btn btn-gold" href="/en/closed-testing/">Join closed testing</a>
         </div>
       </section>
 
@@ -195,6 +263,7 @@
         <strong>Information</strong>
         <ul>
           <li><a href="/politique-de-confidentialite/#en">Privacy policy</a></li>
+<li><a href="/en/closed-testing/">Join closed testing</a></li>
 <li><a href="/en/legal-notice/">Legal notice</a></li>
 <li><a href="/en/contact/">Contact</a></li>
         </ul>
@@ -204,4 +273,4 @@
   <script src="/js/config.js"></script>
   <script src="/js/site.js"></script>
 </body>
-</html>
+</html>
