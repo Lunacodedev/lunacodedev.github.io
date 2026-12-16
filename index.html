@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lunacode — Applications Android</title>
-  <meta name="description" content="Lunacode conçoit des applications Android soignées : Lucidoxa, APNEA ONE, OnlyFacts et CardioMon.">
+  <meta name="description" content="Lunacode conçoit des applications Android soignées, utiles au quotidien et respectueuses de vos données.">
   <meta name="author" content="Lunacode">
   <meta name="theme-color" content="#07090f">
   <link rel="canonical" href="https://lunacode.app/">
@@ -15,20 +15,32 @@
   <meta property="og:site_name" content="Lunacode">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Lunacode — Applications Android">
-  <meta property="og:description" content="Lunacode conçoit des applications Android soignées : Lucidoxa, APNEA ONE, OnlyFacts et CardioMon.">
+  <meta property="og:description" content="Lunacode conçoit des applications Android soignées, utiles au quotidien et respectueuses de vos données.">
   <meta property="og:url" content="https://lunacode.app/">
   <meta property="og:image" content="https://lunacode.app/assets/brand/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Lunacode — Applications Android">
-  <meta name="twitter:description" content="Lunacode conçoit des applications Android soignées : Lucidoxa, APNEA ONE, OnlyFacts et CardioMon.">
+  <meta name="twitter:description" content="Lunacode conçoit des applications Android soignées, utiles au quotidien et respectueuses de vos données.">
   <meta name="twitter:image" content="https://lunacode.app/assets/brand/og.jpg">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
-  <link rel="stylesheet" href="/css/site.css?v=5">
+    <script>
+  (function () {
+    var d = document.documentElement, t = null, v = null;
+    try { t = localStorage.getItem("lunacode-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    d.setAttribute("data-theme", t);
+    try { v = localStorage.getItem("lunacode-apps-view"); } catch (e) {}
+    if (v === "list") d.setAttribute("data-view", "list");
+  })();
+  </script>
+  <link rel="stylesheet" href="/css/site.css?v=6">
   
   <script type="application/ld+json">
 {
@@ -65,8 +77,13 @@
         <a href="/politique-de-confidentialite/">Confidentialité</a>
         <a href="/mentions-legales/">Mentions légales</a>
         <a href="/contact/">Contact</a>
+        <a class="support-link" href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-nav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e7bd"/><stop offset=".55" stop-color="#e3c48a"/><stop offset="1" stop-color="#c29a55"/></linearGradient><mask id="msg-nav"><rect width="24" height="24" fill="#fff"/><circle cx="15.2" cy="6.2" r="6.4" fill="#000"/></mask></defs><path fill="url(#sg-nav)" mask="url(#msg-nav)" d="M12 21.2C6.3 17.6 2.6 14.3 2.6 9.9 2.6 6.9 4.9 4.7 7.6 4.7c1.8 0 3.4.9 4.4 2.3 1-1.4 2.6-2.3 4.4-2.3 2.7 0 5 2.2 5 5.2 0 4.4-3.7 7.7-9.4 11.3z"/></svg><span>Soutenir Lunacode</span></a>
         <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Passer au thème clair" title="Passer au thème clair">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
     </div>
   </header>
   <main id="main">
@@ -84,7 +101,7 @@
           <p class="eyebrow">Éditeur d’applications Android</p>
           <h1 class="display">Lunacode</h1>
           <p class="lead">Des applications conçues avec soin, utiles au quotidien, respectueuses de votre attention et de vos données.</p>
-          <p>Lucidoxa, APNEA ONE, OnlyFacts et CardioMon sont nées de besoins réels. Elles fonctionnent en grande partie hors ligne, sans créer de compte, et gardent vos informations sur votre appareil — sauf mention contraire dans la politique de confidentialité de chaque application.</p>
+          <p>Chaque application naît d’un besoin réel. La plupart fonctionnent hors ligne, sans créer de compte, et gardent vos informations sur votre appareil — sauf mention contraire dans la politique de confidentialité de chaque application.</p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="#applications">Voir les applications</a>
             <a class="btn btn-ghost" href="/contact/">Écrire à Lunacode</a>
@@ -101,6 +118,10 @@
             <h2>Des applications, un même soin.</h2>
             <p class="section-kicker">Rangées par catégorie. Présentation fidèle aux informations officielles de chaque application.</p>
           </div>
+          <div class="view-switch" role="group" aria-label="Affichage">
+          <button class="view-btn" type="button" data-view="grid" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span>Grille</span></button>
+          <button class="view-btn" type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.8" cy="6" r="1.2" fill="currentColor"/><circle cx="4.8" cy="12" r="1.2" fill="currentColor"/><circle cx="4.8" cy="18" r="1.2" fill="currentColor"/></svg><span>Liste</span></button>
+        </div>
         </div>
         <div class="cat-block" id="cat-sante">
           <div class="cat-head">
@@ -252,6 +273,16 @@
       </section>
     </div>
     
+      <section class="support-section" aria-labelledby="support-title">
+        <div class="support-card">
+          <div class="support-text">
+            <h2 id="support-title">Vous aimez nos applis ?</h2>
+            <p>Un petit soutien aide à financer leur développement, sans publicité supplémentaire.</p>
+          </div>
+          <a class="btn btn-ghost support-btn" href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-home" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e7bd"/><stop offset=".55" stop-color="#e3c48a"/><stop offset="1" stop-color="#c29a55"/></linearGradient><mask id="msg-home"><rect width="24" height="24" fill="#fff"/><circle cx="15.2" cy="6.2" r="6.4" fill="#000"/></mask></defs><path fill="url(#sg-home)" mask="url(#msg-home)" d="M12 21.2C6.3 17.6 2.6 14.3 2.6 9.9 2.6 6.9 4.9 4.7 7.6 4.7c1.8 0 3.4.9 4.4 2.3 1-1.4 2.6-2.3 4.4-2.3 2.7 0 5 2.2 5 5.2 0 4.4-3.7 7.7-9.4 11.3z"/></svg><span>Soutenir Lunacode</span></a>
+        </div>
+      </section>
+
   </main>
   <footer class="site-footer">
     <div class="wrap">
@@ -259,6 +290,7 @@
         <strong>Lunacode</strong>
         <p>Des applications Android conçues avec soin, pour un usage quotidien.</p>
         <p class="tiny"><a href="/contact/">Contact</a></p>
+        <p class="tiny support-foot"><a href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e7bd"/><stop offset=".55" stop-color="#e3c48a"/><stop offset="1" stop-color="#c29a55"/></linearGradient><mask id="msg-foot"><rect width="24" height="24" fill="#fff"/><circle cx="15.2" cy="6.2" r="6.4" fill="#000"/></mask></defs><path fill="url(#sg-foot)" mask="url(#msg-foot)" d="M12 21.2C6.3 17.6 2.6 14.3 2.6 9.9 2.6 6.9 4.9 4.7 7.6 4.7c1.8 0 3.4.9 4.4 2.3 1-1.4 2.6-2.3 4.4-2.3 2.7 0 5 2.2 5 5.2 0 4.4-3.7 7.7-9.4 11.3z"/></svg><span>Soutenir Lunacode</span></a></p>
       </div>
       <div>
         <strong>Applications</strong>

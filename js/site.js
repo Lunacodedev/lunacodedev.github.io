@@ -109,4 +109,56 @@
       });
     }
   }
+  // Theme toggle (light / dark), remembered in localStorage
+  const themeBtn = document.querySelector(".theme-toggle");
+  if (themeBtn) {
+    const rootEl = document.documentElement;
+    const en = (rootEl.getAttribute("lang") || "fr").toLowerCase().startsWith("en");
+    const label = (t) => t === "light"
+      ? (en ? "Switch to dark theme" : "Passer au thème sombre")
+      : (en ? "Switch to light theme" : "Passer au thème clair");
+    const syncTheme = () => {
+      const t = rootEl.getAttribute("data-theme") === "light" ? "light" : "dark";
+      themeBtn.setAttribute("aria-label", label(t));
+      themeBtn.setAttribute("title", label(t));
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", t === "light" ? "#f7f2e8" : "#07090f");
+    };
+    themeBtn.addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+      rootEl.setAttribute("data-theme", next);
+      try { localStorage.setItem("lunacode-theme", next); } catch (e) {}
+      syncTheme();
+    });
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: light)");
+      const onChange = (e) => {
+        let saved = null;
+        try { saved = localStorage.getItem("lunacode-theme"); } catch (err) {}
+        if (saved !== "light" && saved !== "dark") {
+          rootEl.setAttribute("data-theme", e.matches ? "light" : "dark");
+          syncTheme();
+        }
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+    }
+    syncTheme();
+  }
+
+  // Grid / list view for the app cards, remembered in localStorage
+  const viewBtns = document.querySelectorAll(".view-btn[data-view]");
+  if (viewBtns.length) {
+    const rootEl = document.documentElement;
+    const applyView = (v) => {
+      if (v === "list") rootEl.setAttribute("data-view", "list");
+      else rootEl.removeAttribute("data-view");
+      viewBtns.forEach((b) => b.setAttribute("aria-pressed", (b.dataset.view === "list") === (v === "list") ? "true" : "false"));
+    };
+    viewBtns.forEach((b) => b.addEventListener("click", () => {
+      const v = b.dataset.view === "list" ? "list" : "grid";
+      applyView(v);
+      try { localStorage.setItem("lunacode-apps-view", v); } catch (e) {}
+    }));
+    applyView(rootEl.getAttribute("data-view") === "list" ? "list" : "grid");
+  }
 })();
