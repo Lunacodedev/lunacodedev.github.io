@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NutriAtlas — Android용 영양소 및 식품 지도, 오프라인 지원</title>
+  <meta name="description" content="무료 Android 앱: 영양소를 살펴보고, 식품을 비교하고, 출처를 읽을 수 있습니다. 오프라인에서 영어와 프랑스어로 이용 가능. 현재 Google Play에서 비공개 테스트 중.">
+    <meta name="author" content="Lunacode">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://lunacode.app/ko/apps/nutriatlas/">
+  <link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/nutriatlas/">
+  <link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/nutriatlas/">
+  <link rel="alternate" hreflang="es" href="https://lunacode.app/es/apps/nutriatlas/">
+  <link rel="alternate" hreflang="de" href="https://lunacode.app/de/apps/nutriatlas/">
+  <link rel="alternate" hreflang="it" href="https://lunacode.app/it/apps/nutriatlas/">
+  <link rel="alternate" hreflang="pt" href="https://lunacode.app/pt/apps/nutriatlas/">
+  <link rel="alternate" hreflang="nl" href="https://lunacode.app/nl/apps/nutriatlas/">
+  <link rel="alternate" hreflang="pl" href="https://lunacode.app/pl/apps/nutriatlas/">
+  <link rel="alternate" hreflang="tr" href="https://lunacode.app/tr/apps/nutriatlas/">
+  <link rel="alternate" hreflang="id" href="https://lunacode.app/id/apps/nutriatlas/">
+  <link rel="alternate" hreflang="ru" href="https://lunacode.app/ru/apps/nutriatlas/">
+  <link rel="alternate" hreflang="ja" href="https://lunacode.app/ja/apps/nutriatlas/">
+  <link rel="alternate" hreflang="ko" href="https://lunacode.app/ko/apps/nutriatlas/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lunacode.app/zh-Hans/apps/nutriatlas/">
+  <link rel="alternate" hreflang="hi" href="https://lunacode.app/hi/apps/nutriatlas/">
+  <link rel="alternate" hreflang="vi" href="https://lunacode.app/vi/apps/nutriatlas/">
+  <link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/nutriatlas/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lunacode">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_PT">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:title" content="NutriAtlas — Android용 영양소 및 식품 지도, 오프라인 지원">
+  <meta property="og:description" content="무료 Android 앱: 영양소를 살펴보고, 식품을 비교하고, 출처를 읽을 수 있습니다. 오프라인에서 영어와 프랑스어로 이용 가능. 현재 Google Play에서 비공개 테스트 중.">
+  <meta property="og:url" content="https://lunacode.app/ko/apps/nutriatlas/">
+  <meta property="og:image" content="https://lunacode.app/assets/og/nutriatlas-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NutriAtlas — 영양소 및 식품 지도 — Lunacode">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NutriAtlas — Android용 영양소 및 식품 지도, 오프라인 지원">
+  <meta name="twitter:description" content="무료 Android 앱: 영양소를 살펴보고, 식품을 비교하고, 출처를 읽을 수 있습니다. 오프라인에서 영어와 프랑스어로 이용 가능. 현재 Google Play에서 비공개 테스트 중.">
+  <meta name="twitter:image" content="https://lunacode.app/assets/og/nutriatlas-en.jpg">
+  <meta name="twitter:image:alt" content="NutriAtlas — 영양소 및 식품 지도 — Lunacode">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
+    <script>
+  (function () {
+    var d = document.documentElement, t = null, v = null;
+    try { t = localStorage.getItem("lunacode-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    d.setAttribute("data-theme", t);
+    try { v = localStorage.getItem("lunacode-apps-view"); } catch (e) {}
+    if (v === "list") d.setAttribute("data-view", "list");
+  })();
+  </script>
+  <link rel="preload" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=11">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://lunacode.app/ko/apps/nutriatlas/#app",
+      "name": "NutriAtlas",
+      "operatingSystem": "Android",
+      "applicationCategory": "HealthApplication",
+      "url": "https://lunacode.app/ko/apps/nutriatlas/",
+      "image": "https://lunacode.app/assets/og/nutriatlas-en.jpg",
+      "description": "Free Android app: explore nutrients, compare foods and read the sources, offline, in English and French. Now in closed testing on Google Play.",
+      "inLanguage": "ko",
+      "publisher": {
+        "@id": "https://lunacode.app/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://lunacode.app/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "앱",
+          "item": "https://lunacode.app/ko/#apps"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NutriAtlas",
+          "item": "https://lunacode.app/ko/apps/nutriatlas/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/ko/" aria-label="Lunacode, 홈">
+        <picture>
+          <source type="image/webp" srcset="/assets/brand/lunacode-icon.webp">
+          <img class="logo-mark" src="/assets/brand/lunacode-icon.png" width="40" height="40" alt="">
+        </picture>
+        Lunacode
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+        <span></span>
+      </button>
+      <nav class="nav" id="site-nav">
+        <a href="/ko/#apps">앱</a>
+        <a href="/ko/closed-testing/">테스트</a>
+        <a href="/politique-de-confidentialite/#en">개인정보</a>
+        <a href="/ko/legal-notice/">법적 고지</a>
+        <a href="/ko/contact/">문의</a>
+        <a class="support-link" href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsnav" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsnav)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csnav)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msnav)"/></svg><span>Lunacode 후원</span></a>
+      </nav>
+      <details class="lang-switch">
+        <summary aria-label="언어 선택: 한국어"><svg class="ls-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.7 3.8 9.2s-1.2 6.6-3.8 9.2c-2.6-2.6-3.8-5.7-3.8-9.2S9.4 5.4 12 2.8z"/></svg><span>KO</span></summary>
+        <ul>
+          <li><a href="/applications/nutriatlas/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/en/apps/nutriatlas/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/es/apps/nutriatlas/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="/de/apps/nutriatlas/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/it/apps/nutriatlas/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/apps/nutriatlas/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/nl/apps/nutriatlas/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="/pl/apps/nutriatlas/" hreflang="pl" lang="pl">Polski</a></li>
+          <li><a href="/tr/apps/nutriatlas/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/id/apps/nutriatlas/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+          <li><a href="/ru/apps/nutriatlas/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="/ja/apps/nutriatlas/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/apps/nutriatlas/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
+          <li><a href="/zh-Hans/apps/nutriatlas/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+          <li><a href="/hi/apps/nutriatlas/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/vi/apps/nutriatlas/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+        </ul>
+      </details>
+      <button class="theme-toggle" type="button" data-dark="다크 테마로 전환" data-light="라이트 테마로 전환" aria-label="라이트 테마로 전환" title="라이트 테마로 전환">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="breadcrumb wrap" aria-label="탐색 경로"><ol><li><a href="/ko/">홈</a></li><li><a href="/ko/#apps">앱</a></li><li aria-current="page">NutriAtlas</li></ol></nav>
+
+    <div class="wrap">
+      <section class="app-hero">
+        <div class="icon"><picture>
+  <source type="image/webp" srcset="/assets/icons/nutriatlas-256.webp?v=2 256w, /assets/icons/nutriatlas-512.webp?v=2 512w" sizes="7.2rem">
+  <img src="/assets/icons/nutriatlas-256.png?v=2" width="115" height="115" alt="NutriAtlas 아이콘" decoding="async">
+</picture></div>
+        <div>
+          <p class="eyebrow">Android 앱</p>
+          <h1>NutriAtlas</h1>
+          <p class="lead">영양소를 살펴보고, 식품을 비교하고, 출처를 읽어 보세요.</p>
+          <div class="meta">
+            <span class="chip chip-test">비공개 테스트</span>
+          </div>
+          <div class="hero-actions" style="margin-top:1.1rem">
+            <a class="btn btn-gold" href="#rejoindre">테스트 참여</a>
+            <a class="btn btn-ghost" href="/politique-de-confidentialite/nutriatlas/#en">NutriAtlas 개인정보처리방침</a>
+          </div>
+    </div>
+      </section>
+      <p class="test-note" role="note"><svg class="test-note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg><span>테스트 중인 앱: 일부 기능은 아직 변경될 수 있으며, 최종 출시 버전과 다를 수 있습니다. 의견은 개선에 도움이 됩니다!</span></p>
+      <div class="prose">
+        <p>철분은 적혈구가 제 역할을 하도록 어떻게 도울까요? 조리는 식품의 성분을 어떻게 바꿀까요? NutriAtlas에서는 영양소 프로필, 출처, Ciqual 표를 바탕으로 이런 질문을 살펴볼 수 있습니다. 앱은 무료로 다운로드할 수 있습니다. 구독도 광고도 없습니다.</p>
+        <p>NutriAtlas는 스마트폰과 태블릿에서 영어 또는 프랑스어로, 라이트 또는 다크 모드로 사용할 수 있습니다.</p>
+        <p>NutriAtlas는 교육용 자료입니다. 의료기기가 아니며 어떤 질병도 진단, 치료, 완치하거나 예방할 수 없습니다. 의학적 조언, 진단 또는 치료는 의료 전문가와 상담하세요.</p>
+        <p><a href="/politique-de-confidentialite/nutriatlas/#en">NutriAtlas 개인정보처리방침</a></p>
+      </div>
+      <h2 class="app-sub">주요 기능</h2>
+      <div class="prose">
+        <ul class="feature-list">
+          <li><strong>영양소 프로필</strong> — 영양소 프로필, 안전 한도, 주의 사항을 읽어 보세요.</li>
+          <li><strong>2025 Ciqual 표</strong> — 프랑스 식품안전청 ANSES의 2025 Ciqual 식품 성분표를 검색하세요. 식품 3,484개와 성분 74개를 다룹니다. 식품을 열어 성분을 읽고 두 식품을 비교할 수 있습니다.</li>
+          <li><strong>누락된 값</strong> — 누락된 값은 측정된 0과 구분됩니다.</li>
+          <li><strong>오프라인</strong> — 용어집, 인구 관련 주제, 참고 가이드, 비타민, 무기질, 기준치 차트는 오프라인에서도 이용할 수 있습니다. 출처 링크는 사용자가 요청할 때 열립니다.</li>
+          <li><strong>평생 프리미엄</strong> — 일회성 구매로 신체 지도, 세포 지도, 영양소 네트워크, 식품 네 가지 비교, 식사 비교, CSV 내보내기, 아카데미 강의와 퀴즈, 컬렉션, 생리 경로 애니메이션을 이용할 수 있습니다.</li>
+        </ul>
+      </div>
+      <section class="join-test" id="rejoindre" aria-labelledby="rejoindre-title">
+        <div class="join-head">
+          <span class="chip chip-test">비공개 테스트</span>
+          <h2 id="rejoindre-title">NutriAtlas 비공개 테스트 참여</h2>
+          <p>이 앱은 Google Play에서 비공개 테스트 중입니다. 설치하려면 Android 스마트폰에서 사용하는 Google 계정으로 다음 세 단계를 따르세요.</p>
+    </div>
+        <ol class="steps join-steps">
+          <li class="step">
+            <span class="step-n" aria-hidden="true">1</span>
+            <div>
+              <h3>테스터 Google 그룹 참여</h3>
+              <p>그룹 <strong>lunacodeapp-test@googlegroups.com</strong> 을 통해 모든 Lunacode 앱의 비공개 테스트에 참여할 수 있습니다.</p>
+              <a class="btn btn-gold" href="https://groups.google.com/g/lunacodeapp-test" target="_blank" rel="noopener noreferrer">그룹 참여</a>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">2</span>
+            <div>
+              <h3>NutriAtlas 테스터 되기</h3>
+              <p>테스트 링크를 열고 테스터가 되는 데 동의한 다음, Google Play에서 앱을 설치하세요. 이 링크는 같은 Google 계정으로 그룹에 참여한 뒤에만 작동합니다.</p>
+              <a class="btn btn-gold" href="https://play.google.com/apps/testing/fr.nutriatlas" target="_blank" rel="noopener noreferrer">테스터 되기</a>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">3</span>
+            <div>
+              <h3>Google Play에서 NutriAtlas 설치</h3>
+              <p>테스터가 되면 앱의 Google Play 페이지를 바로 열 수도 있습니다.</p>
+              <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=fr.nutriatlas" target="_blank" rel="noopener noreferrer">Google Play 페이지 열기</a>
+            </div>
+          </li>
+        </ol>
+        <p class="join-more"><a href="/ko/closed-testing/#nutriatlas">전체 절차와 테스트 중인 모든 앱 보기 →</a></p>
+      </section>
+      <h2 class="app-sub">스크린샷</h2>
+      <div class="shots">
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/nutriatlas/en-01.webp" alt="NutriAtlas: 홈 화면." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>홈</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/nutriatlas/en-02.webp" alt="NutriAtlas: 식품 검색." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>식품</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/nutriatlas/en-03.webp" alt="NutriAtlas: 두 식품 비교." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>비교</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/nutriatlas/en-04.webp" alt="NutriAtlas: 비타민 B12 프로필." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>비타민 B12</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/nutriatlas/en-05.webp" alt="NutriAtlas: 영양소 카테고리." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>영양소</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/nutriatlas/en-06.webp" alt="NutriAtlas: 시금치 프로필." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>시금치</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/nutriatlas/en-07.webp" alt="NutriAtlas: 아카데미." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>아카데미</figcaption>
+</figure>
+      </div>
+      <div class="note">NutriAtlas(패키지 <code>fr.nutriatlas</code>)는 Google Play에서 비공개 테스트 중입니다. <a href="/politique-de-confidentialite/nutriatlas/#en">NutriAtlas 개인정보처리방침</a></div>
+    </div>
+    <section class="other-apps" aria-labelledby="autres-applications">
+      <div class="wrap">
+        <h2 id="autres-applications" class="app-sub">다른 앱</h2>
+        <ul class="other-apps-list">
+        <li><a class="other-app" href="/ko/apps/apnea-one/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/apnea-one-256.webp 256w, /assets/icons/apnea-one-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/apnea-one-256.png" width="52" height="52" alt="APNEA ONE 아이콘" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">APNEA ONE</span><span class="other-app-tag">프리다이빙 및 무호흡 훈련</span></span>
+          <span class="chip">Google Play에서 이용 가능</span>
+        </a></li>
+        <li><a class="other-app" href="/ko/apps/cardiomon/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/cardiomon-256.webp 256w, /assets/icons/cardiomon-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/cardiomon-256.png" width="52" height="52" alt="CardioMon 아이콘" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">CardioMon</span><span class="other-app-tag">심박 모니터링 및 산소 측정기</span></span>
+          <span class="chip">Google Play에서 이용 가능</span>
+        </a></li>
+        <li><a class="other-app" href="/ko/apps/lucidoxa/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/lucidoxa-256.webp 256w, /assets/icons/lucidoxa-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/lucidoxa-256.png" width="52" height="52" alt="Lucidoxa 아이콘" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Lucidoxa</span><span class="other-app-tag">명언, 사상, 속담</span></span>
+          <span class="chip">Google Play에서 이용 가능</span>
+        </a></li>
+        <li><a class="other-app" href="/ko/apps/onlyfacts/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/onlyfacts-256.webp 256w, /assets/icons/onlyfacts-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/onlyfacts-256.png" width="52" height="52" alt="OnlyFacts 아이콘" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">OnlyFacts</span><span class="other-app-tag">상식과 출처가 있는 흥미로운 사실</span></span>
+          <span class="chip">Google Play에서 이용 가능</span>
+        </a></li>
+        <li><a class="other-app" href="/ko/apps/illusio/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/illusio-256.webp 256w, /assets/icons/illusio-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/illusio-256.png" width="52" height="52" alt="Illusio 아이콘" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Illusio</span><span class="other-app-tag">착시와 3D</span></span>
+          <span class="chip chip-test">비공개 테스트</span>
+        </a></li>
+        <li><a class="other-app" href="/ko/apps/pixoscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/pixoscope-256.webp 256w, /assets/icons/pixoscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/pixoscope-256.png" width="52" height="52" alt="Pixoscope 아이콘" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Pixoscope</span><span class="other-app-tag">Android 화면 진단</span></span>
+          <span class="chip chip-test">비공개 테스트</span>
+        </a></li>
+        <li><a class="other-app" href="/ko/apps/signalyze/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/signalyze-256.webp 256w, /assets/icons/signalyze-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/signalyze-256.png" width="52" height="52" alt="Signalyze 아이콘" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Signalyze</span><span class="other-app-tag">Android Wi-Fi 분석기</span></span>
+          <span class="chip chip-test">비공개 테스트</span>
+        </a></li>
+        <li><a class="other-app" href="/ko/apps/sensorscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/sensorscope-256.webp 256w, /assets/icons/sensorscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/sensorscope-256.png" width="52" height="52" alt="SensorScope 아이콘" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">SensorScope</span><span class="other-app-tag">Android 스마트폰 센서</span></span>
+          <span class="chip chip-test">비공개 테스트</span>
+        </a></li>
+        </ul>
+        <p class="other-apps-more"><a href="/ko/#apps">모든 Lunacode 앱 보기 →</a></p>
+      </div>
+    </section>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <strong>Lunacode</strong>
+        <p>일상을 위해 정성껏 만든 Android 앱.</p>
+        <p class="tiny"><a href="/ko/contact/">문의</a></p>
+        <p class="tiny support-foot"><a href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsfoot" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsfoot)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csfoot)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msfoot)"/></svg><span>Lunacode 후원</span></a></p>
+      </div>
+      <div>
+        <strong>앱</strong>
+        <ul>
+          <li><a href="/ko/apps/lucidoxa/">Lucidoxa</a></li>
+<li><a href="/ko/apps/apnea-one/">APNEA ONE</a></li>
+<li><a href="/ko/apps/onlyfacts/">OnlyFacts</a></li>
+<li><a href="/ko/apps/cardiomon/">CardioMon</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>정보</strong>
+        <ul>
+          <li><a href="/politique-de-confidentialite/#en">개인정보처리방침</a></li>
+<li><a href="/ko/closed-testing/">비공개 테스트 참여</a></li>
+<li><a href="/ko/legal-notice/">법적 고지</a></li>
+<li><a href="/ko/contact/">문의</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/config.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

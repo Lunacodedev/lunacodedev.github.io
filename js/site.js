@@ -183,5 +183,11 @@
     };
     langSwitch.addEventListener("toggle", closeMenuIfOpen);
     langSwitch.querySelector("summary").addEventListener("click", () => setTimeout(closeMenuIfOpen, 0));
+    // Remember the language picked in the switcher (read by the lang-auto script on French pages)
+    langSwitch.querySelectorAll("a[hreflang]").forEach((a) => { // lunacode-lang-save
+      a.addEventListener("click", () => {
+        try { localStorage.setItem("lang", a.getAttribute("hreflang")); } catch (e) {}
+      });
+    });
   }
 })();

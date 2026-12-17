@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Illusio — ảo giác quang học, fractal và 3D trên Android</title>
+  <meta name="description" content="Ứng dụng ảo giác quang học Android miễn phí: ảo giác thị giác, fractal và hình khối 3D để khám phá qua những thí nghiệm thực hành. Đang thử nghiệm khép kín trên Google Play.">
+    <meta name="author" content="Lunacode">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://lunacode.app/vi/apps/illusio/">
+  <link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/illusio/">
+  <link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/illusio/">
+  <link rel="alternate" hreflang="es" href="https://lunacode.app/es/apps/illusio/">
+  <link rel="alternate" hreflang="de" href="https://lunacode.app/de/apps/illusio/">
+  <link rel="alternate" hreflang="it" href="https://lunacode.app/it/apps/illusio/">
+  <link rel="alternate" hreflang="pt" href="https://lunacode.app/pt/apps/illusio/">
+  <link rel="alternate" hreflang="nl" href="https://lunacode.app/nl/apps/illusio/">
+  <link rel="alternate" hreflang="pl" href="https://lunacode.app/pl/apps/illusio/">
+  <link rel="alternate" hreflang="tr" href="https://lunacode.app/tr/apps/illusio/">
+  <link rel="alternate" hreflang="id" href="https://lunacode.app/id/apps/illusio/">
+  <link rel="alternate" hreflang="ru" href="https://lunacode.app/ru/apps/illusio/">
+  <link rel="alternate" hreflang="ja" href="https://lunacode.app/ja/apps/illusio/">
+  <link rel="alternate" hreflang="ko" href="https://lunacode.app/ko/apps/illusio/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lunacode.app/zh-Hans/apps/illusio/">
+  <link rel="alternate" hreflang="hi" href="https://lunacode.app/hi/apps/illusio/">
+  <link rel="alternate" hreflang="vi" href="https://lunacode.app/vi/apps/illusio/">
+  <link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/illusio/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lunacode">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_PT">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:title" content="Illusio — ảo giác quang học, fractal và 3D trên Android">
+  <meta property="og:description" content="Ứng dụng ảo giác quang học Android miễn phí: ảo giác thị giác, fractal và hình khối 3D để khám phá qua những thí nghiệm thực hành. Đang thử nghiệm khép kín trên Google Play.">
+  <meta property="og:url" content="https://lunacode.app/vi/apps/illusio/">
+  <meta property="og:image" content="https://lunacode.app/assets/og/illusio-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illusio — Ảo giác quang học và 3D — Lunacode">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Illusio — ảo giác quang học, fractal và 3D trên Android">
+  <meta name="twitter:description" content="Ứng dụng ảo giác quang học Android miễn phí: ảo giác thị giác, fractal và hình khối 3D để khám phá qua những thí nghiệm thực hành. Đang thử nghiệm khép kín trên Google Play.">
+  <meta name="twitter:image" content="https://lunacode.app/assets/og/illusio-en.jpg">
+  <meta name="twitter:image:alt" content="Illusio — Ảo giác quang học và 3D — Lunacode">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
+    <script>
+  (function () {
+    var d = document.documentElement, t = null, v = null;
+    try { t = localStorage.getItem("lunacode-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    d.setAttribute("data-theme", t);
+    try { v = localStorage.getItem("lunacode-apps-view"); } catch (e) {}
+    if (v === "list") d.setAttribute("data-view", "list");
+  })();
+  </script>
+  <link rel="preload" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=11">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://lunacode.app/vi/apps/illusio/#app",
+      "name": "Illusio",
+      "operatingSystem": "Android",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://lunacode.app/vi/apps/illusio/",
+      "image": "https://lunacode.app/assets/og/illusio-en.jpg",
+      "description": "Free Android optical illusion app: visual illusions, fractals and 3D shapes to explore with hands-on experiments. In closed testing on Google Play.",
+      "inLanguage": "vi",
+      "publisher": {
+        "@id": "https://lunacode.app/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://lunacode.app/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ứng dụng",
+          "item": "https://lunacode.app/vi/#apps"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Illusio",
+          "item": "https://lunacode.app/vi/apps/illusio/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Chuyển đến nội dung</a>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/vi/" aria-label="Lunacode, trang chủ">
+        <picture>
+          <source type="image/webp" srcset="/assets/brand/lunacode-icon.webp">
+          <img class="logo-mark" src="/assets/brand/lunacode-icon.png" width="40" height="40" alt="">
+        </picture>
+        Lunacode
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu">
+        <span></span>
+      </button>
+      <nav class="nav" id="site-nav">
+        <a href="/vi/#apps">Ứng dụng</a>
+        <a href="/vi/closed-testing/">Thử nghiệm</a>
+        <a href="/politique-de-confidentialite/#en">Quyền riêng tư</a>
+        <a href="/vi/legal-notice/">Thông báo pháp lý</a>
+        <a href="/vi/contact/">Liên hệ</a>
+        <a class="support-link" href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsnav" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsnav)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csnav)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msnav)"/></svg><span>Ủng hộ Lunacode</span></a>
+      </nav>
+      <details class="lang-switch">
+        <summary aria-label="Chọn ngôn ngữ: Tiếng Việt"><svg class="ls-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.7 3.8 9.2s-1.2 6.6-3.8 9.2c-2.6-2.6-3.8-5.7-3.8-9.2S9.4 5.4 12 2.8z"/></svg><span>VI</span></summary>
+        <ul>
+          <li><a href="/applications/illusio/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/en/apps/illusio/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/es/apps/illusio/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="/de/apps/illusio/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/it/apps/illusio/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/apps/illusio/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/nl/apps/illusio/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="/pl/apps/illusio/" hreflang="pl" lang="pl">Polski</a></li>
+          <li><a href="/tr/apps/illusio/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/id/apps/illusio/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+          <li><a href="/ru/apps/illusio/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="/ja/apps/illusio/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/apps/illusio/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh-Hans/apps/illusio/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+          <li><a href="/hi/apps/illusio/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/vi/apps/illusio/" hreflang="vi" lang="vi" aria-current="page">Tiếng Việt</a></li>
+        </ul>
+      </details>
+      <button class="theme-toggle" type="button" data-dark="Chuyển sang giao diện tối" data-light="Chuyển sang giao diện sáng" aria-label="Chuyển sang giao diện sáng" title="Chuyển sang giao diện sáng">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="breadcrumb wrap" aria-label="Đường dẫn điều hướng"><ol><li><a href="/vi/">Trang chủ</a></li><li><a href="/vi/#apps">Ứng dụng</a></li><li aria-current="page">Illusio</li></ol></nav>
+
+    <div class="wrap">
+      <section class="app-hero">
+        <div class="icon"><picture>
+  <source type="image/webp" srcset="/assets/icons/illusio-256.webp 256w, /assets/icons/illusio-512.webp 512w" sizes="7.2rem">
+  <img src="/assets/icons/illusio-256.png" width="115" height="115" alt="Biểu tượng Illusio" decoding="async">
+</picture></div>
+        <div>
+          <p class="eyebrow">Ứng dụng Android</p>
+          <h1>Illusio: Ảo giác quang học</h1>
+          <p class="lead">Khám phá ảo giác quang học, fractal và hình khối 3D qua những thí nghiệm thực hành</p>
+          <div class="meta">
+            <span class="chip chip-test">Thử nghiệm khép kín</span>
+          </div>
+          <div class="hero-actions" style="margin-top:1.1rem">
+            <a class="btn btn-gold" href="#rejoindre">Tham gia thử nghiệm</a>
+            <a class="btn btn-ghost" href="/politique-de-confidentialite/illusio/#en">Chính sách quyền riêng tư của Illusio</a>
+          </div>
+    </div>
+      </section>
+      <p class="test-note" role="note"><svg class="test-note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg><span>Ứng dụng đang thử nghiệm: một số tính năng vẫn có thể thay đổi, và ứng dụng có thể chưa giống với phiên bản phát hành cuối cùng. Phản hồi của bạn giúp chúng tôi cải thiện ứng dụng!</span></p>
+      <div class="prose">
+        <p>Hai đĩa màu cam nằm trong những vòng có kích thước khác nhau. Đĩa nào lớn hơn? Hãy đoán, rồi hiện các đường hỗ trợ. Trong Illusio, mỗi ảo giác bắt đầu bằng một câu hỏi.</p>
+        <p>Ứng dụng miễn phí và có 28 ảo giác. Một lần mua tùy chọn, Pro, mở khóa thêm 43 ảo giác (chiều sâu và vật thể bất khả thi, màu sắc và độ tương phản, hình học và nhận thức, sơ đồ âm thanh không có tiếng) cùng nội dung mới trong tương lai, không mất thêm phí. Không quảng cáo, không theo dõi, và hoạt động ngoại tuyến.</p>
+        <p><a href="/politique-de-confidentialite/illusio/#en">Chính sách quyền riêng tư của Illusio</a></p>
+      </div>
+      <h2 class="app-sub">Tính năng chính</h2>
+      <div class="prose">
+        <ul class="feature-list">
+          <li><strong>Dạo quanh bảo tàng</strong> — Bước vào phòng trưng bày 3D, lại gần một bức tranh và mở phần giới thiệu. Khám phá ảo giác mỗi ngày trên màn hình chính và tiện ích của nó. Các bản in lịch sử và tour có hướng dẫn giúp bạn lần theo câu chuyện phía sau những hình ảnh.</li>
+          <li><strong>Thử thách đôi mắt của bạn</strong> — So sánh hai thanh nằm trên đường ray gặp nhau ở phía xa. Nhìn thấy tam giác Kanizsa mà không cần vẽ các cạnh. Trong phòng thí nghiệm, thay đổi kích thước hai đĩa cho đến khi chúng trông bằng nhau và xem bạn đã lệch bao nhiêu. Hãy thử cả câu đố và thử thách hằng ngày.</li>
+          <li><strong>Xoắn ốc trong xoắn ốc</strong> — Khám phá tập Mandelbrot và Julia toàn màn hình. Chụm để phóng to một họa tiết phân nhánh và đổi bảng màu để lần theo các đường viền.</li>
+          <li><strong>Năm khối Platon</strong> — Xoay một khối mười hai mặt, chuyển từ pha lê sang opal và làm nổi bật các đỉnh. Tạo khối đối ngẫu bằng cách nối tâm các mặt. Ghép các khối lập phương, rồi kết hợp tứ diện và bát diện để lấp đầy không gian.</li>
+          <li><strong>Ở nhà hoặc trên lớp</strong> — Hiển thị một câu đố toàn màn hình hoặc chuẩn bị phiếu bài tập A4 có hoặc không có đáp án. Mục yêu thích và ghi chú được lưu trên thiết bị này.</li>
+        </ul>
+      </div>
+      <section class="join-test" id="rejoindre" aria-labelledby="rejoindre-title">
+        <div class="join-head">
+          <span class="chip chip-test">Thử nghiệm khép kín</span>
+          <h2 id="rejoindre-title">Tham gia thử nghiệm khép kín của Illusio</h2>
+          <p>Ứng dụng này đang thử nghiệm khép kín trên Google Play. Để cài đặt, hãy làm theo ba bước sau bằng tài khoản Google mà bạn dùng trên điện thoại Android.</p>
+    </div>
+        <ol class="steps join-steps">
+          <li class="step">
+            <span class="step-n" aria-hidden="true">1</span>
+            <div>
+              <h3>Tham gia Google Group của người thử nghiệm</h3>
+              <p>Nhóm <strong>lunacodeapp-test@googlegroups.com</strong> cho phép tham gia thử nghiệm khép kín của tất cả ứng dụng Lunacode.</p>
+              <a class="btn btn-gold" href="https://groups.google.com/g/lunacodeapp-test" target="_blank" rel="noopener noreferrer">Tham gia nhóm</a>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">2</span>
+            <div>
+              <h3>Trở thành người thử nghiệm Illusio</h3>
+              <p>Mở liên kết thử nghiệm, đồng ý trở thành người thử nghiệm, rồi cài đặt ứng dụng từ Google Play. Liên kết chỉ hoạt động sau khi bạn đã tham gia nhóm, bằng cùng một tài khoản Google.</p>
+              <a class="btn btn-gold" href="https://play.google.com/apps/testing/com.lunacode.illusio" target="_blank" rel="noopener noreferrer">Trở thành người thử nghiệm</a>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">3</span>
+            <div>
+              <h3>Cài đặt Illusio từ Google Play</h3>
+              <p>Khi đã là người thử nghiệm, bạn cũng có thể mở trực tiếp trang Google Play của ứng dụng.</p>
+              <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.lunacode.illusio" target="_blank" rel="noopener noreferrer">Mở trang Google Play</a>
+            </div>
+          </li>
+        </ol>
+        <p class="join-more"><a href="/vi/closed-testing/#illusio">Xem quy trình đầy đủ và tất cả ứng dụng đang thử nghiệm →</a></p>
+      </section>
+      <h2 class="app-sub">Ảnh chụp màn hình</h2>
+      <div class="shots">
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/illusio/en-01.webp" alt="Illusio: màn hình chính của bảo tàng." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Trang chủ</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/illusio/en-02.webp" alt="Illusio: phòng trưng bày bảo tàng 3D." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Bảo tàng 3D</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/illusio/en-03.webp" alt="Illusio: ảo giác tam giác Kanizsa." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Tam giác Kanizsa</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/illusio/en-04.webp" alt="Illusio: phòng thí nghiệm so sánh đĩa." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Phòng thí nghiệm</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/illusio/en-05.webp" alt="Illusio: khám phá fractal." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Fractal</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/illusio/en-06.webp" alt="Illusio: các khối Platon 3D." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Khối Platon</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/illusio/en-07.webp" alt="Illusio: tour có hướng dẫn." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Tour có hướng dẫn</figcaption>
+</figure>
+      </div>
+      <div class="note">Illusio (gói <code>com.lunacode.illusio</code>) đang thử nghiệm khép kín trên Google Play. <a href="/politique-de-confidentialite/illusio/#en">Chính sách quyền riêng tư của Illusio</a></div>
+    </div>
+    <section class="other-apps" aria-labelledby="autres-applications">
+      <div class="wrap">
+        <h2 id="autres-applications" class="app-sub">Ứng dụng khác</h2>
+        <ul class="other-apps-list">
+        <li><a class="other-app" href="/vi/apps/apnea-one/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/apnea-one-256.webp 256w, /assets/icons/apnea-one-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/apnea-one-256.png" width="52" height="52" alt="Biểu tượng APNEA ONE" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">APNEA ONE</span><span class="other-app-tag">Luyện tập lặn tự do và nín thở</span></span>
+          <span class="chip">Có trên Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/vi/apps/cardiomon/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/cardiomon-256.webp 256w, /assets/icons/cardiomon-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/cardiomon-256.png" width="52" height="52" alt="Biểu tượng CardioMon" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">CardioMon</span><span class="other-app-tag">Theo dõi tim và máy đo oxy</span></span>
+          <span class="chip">Có trên Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/vi/apps/nutriatlas/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/nutriatlas-256.webp?v=2 256w, /assets/icons/nutriatlas-512.webp?v=2 512w" sizes="3.2rem">
+  <img src="/assets/icons/nutriatlas-256.png?v=2" width="52" height="52" alt="Biểu tượng NutriAtlas" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">NutriAtlas</span><span class="other-app-tag">Tập bản đồ chất dinh dưỡng và thực phẩm</span></span>
+          <span class="chip chip-test">Thử nghiệm khép kín</span>
+        </a></li>
+        <li><a class="other-app" href="/vi/apps/lucidoxa/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/lucidoxa-256.webp 256w, /assets/icons/lucidoxa-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/lucidoxa-256.png" width="52" height="52" alt="Biểu tượng Lucidoxa" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Lucidoxa</span><span class="other-app-tag">Câu nói, suy ngẫm và tục ngữ</span></span>
+          <span class="chip">Có trên Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/vi/apps/onlyfacts/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/onlyfacts-256.webp 256w, /assets/icons/onlyfacts-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/onlyfacts-256.png" width="52" height="52" alt="Biểu tượng OnlyFacts" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">OnlyFacts</span><span class="other-app-tag">Kiến thức tổng hợp và những điều thú vị có nguồn</span></span>
+          <span class="chip">Có trên Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/vi/apps/pixoscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/pixoscope-256.webp 256w, /assets/icons/pixoscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/pixoscope-256.png" width="52" height="52" alt="Biểu tượng Pixoscope" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Pixoscope</span><span class="other-app-tag">Chẩn đoán màn hình Android</span></span>
+          <span class="chip chip-test">Thử nghiệm khép kín</span>
+        </a></li>
+        <li><a class="other-app" href="/vi/apps/signalyze/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/signalyze-256.webp 256w, /assets/icons/signalyze-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/signalyze-256.png" width="52" height="52" alt="Biểu tượng Signalyze" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Signalyze</span><span class="other-app-tag">Trình phân tích Wi-Fi cho Android</span></span>
+          <span class="chip chip-test">Thử nghiệm khép kín</span>
+        </a></li>
+        <li><a class="other-app" href="/vi/apps/sensorscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/sensorscope-256.webp 256w, /assets/icons/sensorscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/sensorscope-256.png" width="52" height="52" alt="Biểu tượng SensorScope" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">SensorScope</span><span class="other-app-tag">Cảm biến điện thoại Android</span></span>
+          <span class="chip chip-test">Thử nghiệm khép kín</span>
+        </a></li>
+        </ul>
+        <p class="other-apps-more"><a href="/vi/#apps">Xem tất cả ứng dụng Lunacode →</a></p>
+      </div>
+    </section>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <strong>Lunacode</strong>
+        <p>Ứng dụng Android, được làm cẩn thận cho cuộc sống hằng ngày.</p>
+        <p class="tiny"><a href="/vi/contact/">Liên hệ</a></p>
+        <p class="tiny support-foot"><a href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsfoot" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsfoot)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csfoot)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msfoot)"/></svg><span>Ủng hộ Lunacode</span></a></p>
+      </div>
+      <div>
+        <strong>Ứng dụng</strong>
+        <ul>
+          <li><a href="/vi/apps/lucidoxa/">Lucidoxa</a></li>
+<li><a href="/vi/apps/apnea-one/">APNEA ONE</a></li>
+<li><a href="/vi/apps/onlyfacts/">OnlyFacts</a></li>
+<li><a href="/vi/apps/cardiomon/">CardioMon</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Thông tin</strong>
+        <ul>
+          <li><a href="/politique-de-confidentialite/#en">Chính sách quyền riêng tư</a></li>
+<li><a href="/vi/closed-testing/">Tham gia thử nghiệm khép kín</a></li>
+<li><a href="/vi/legal-notice/">Thông báo pháp lý</a></li>
+<li><a href="/vi/contact/">Liên hệ</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/config.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

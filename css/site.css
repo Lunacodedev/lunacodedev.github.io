@@ -1670,7 +1670,7 @@ html[data-view="list"] .app-card .more { grid-area: more; justify-self: end; whi
   right: 0;
   z-index: 60;
   min-width: 11rem;
-  max-height: min(70vh, 26rem);
+  max-height: calc(100vh - 5.5rem); max-height: calc(100dvh - 5.5rem);
   overflow-y: auto;
   margin: 0;
   padding: 0.35rem;
