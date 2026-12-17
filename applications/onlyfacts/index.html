@@ -22,6 +22,8 @@
   <link rel="alternate" hreflang="ja" href="https://lunacode.app/ja/apps/onlyfacts/">
   <link rel="alternate" hreflang="ko" href="https://lunacode.app/ko/apps/onlyfacts/">
   <link rel="alternate" hreflang="zh-Hans" href="https://lunacode.app/zh-Hans/apps/onlyfacts/">
+  <link rel="alternate" hreflang="ar" href="https://lunacode.app/ar/apps/onlyfacts/">
+  <link rel="alternate" hreflang="he" href="https://lunacode.app/he/apps/onlyfacts/">
   <link rel="alternate" hreflang="hi" href="https://lunacode.app/hi/apps/onlyfacts/">
   <link rel="alternate" hreflang="vi" href="https://lunacode.app/vi/apps/onlyfacts/">
   <link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/onlyfacts/">
@@ -41,6 +43,8 @@
   <meta property="og:locale:alternate" content="ja_JP">
   <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="he_IL">
   <meta property="og:locale:alternate" content="hi_IN">
   <meta property="og:locale:alternate" content="vi_VN">
   <meta property="og:title" content="OnlyFacts — culture générale, faits vrais et sourcés, Android">
@@ -82,7 +86,7 @@
       var map = {"/": "", "/applications/apnea-one/": "apps/apnea-one/", "/applications/cardiomon/": "apps/cardiomon/", "/applications/lucidoxa/": "apps/lucidoxa/", "/applications/onlyfacts/": "apps/onlyfacts/", "/applications/pixoscope/": "apps/pixoscope/", "/applications/signalyze/": "apps/signalyze/", "/applications/sensorscope/": "apps/sensorscope/", "/applications/nutriatlas/": "apps/nutriatlas/", "/applications/illusio/": "apps/illusio/", "/tests-fermes/": "closed-testing/", "/contact/": "contact/", "/mentions-legales/": "legal-notice/"};
       var key = here.charAt(here.length - 1) === "/" ? here : here + "/";
       if (!(key in map)) return;
-      var live = ["en", "es", "de", "it", "pt", "nl", "pl", "tr", "id", "ru", "ja", "ko", "zh-Hans", "hi", "vi"];
+      var live = ["en", "es", "de", "it", "pt", "nl", "pl", "tr", "id", "ru", "ja", "ko", "zh-Hans", "ar", "he", "hi", "vi"];
       var want = null, saved = null;
       try { saved = localStorage.getItem("lang"); } catch (e) {}
       if (saved && (saved === "fr" || live.indexOf(saved) >= 0)) {
@@ -111,7 +115,7 @@
   </script>
   <link rel="preload" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/site.css?v=11">
+  <link rel="stylesheet" href="/css/site.css?v=12">
   
   <script type="application/ld+json">
 {
@@ -205,6 +209,8 @@
           <li><a href="/ja/apps/onlyfacts/" hreflang="ja" lang="ja">日本語</a></li>
           <li><a href="/ko/apps/onlyfacts/" hreflang="ko" lang="ko">한국어</a></li>
           <li><a href="/zh-Hans/apps/onlyfacts/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+          <li><a href="/ar/apps/onlyfacts/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/he/apps/onlyfacts/" hreflang="he" lang="he">עברית</a></li>
           <li><a href="/hi/apps/onlyfacts/" hreflang="hi" lang="hi">हिन्दी</a></li>
           <li><a href="/vi/apps/onlyfacts/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
         </ul>

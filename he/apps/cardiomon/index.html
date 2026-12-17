@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CardioMon — מוניטור לב ל־Android עם מד ריווי חמצן או רצועה</title>
+  <meta name="description" content="אפליקציית Android חינמית לניטור הלב במצב לא מקוון: דופק, HRV (RMSSD) ו־SpO₂, עם רצועת חזה Polar H10 או מד ריווי חמצן Bluetooth. זמינה ב־Google Play.">
+  <meta name="author" content="Lunacode">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://lunacode.app/he/apps/cardiomon/">
+  <link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/cardiomon/">
+  <link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/cardiomon/">
+  <link rel="alternate" hreflang="es" href="https://lunacode.app/es/apps/cardiomon/">
+  <link rel="alternate" hreflang="de" href="https://lunacode.app/de/apps/cardiomon/">
+  <link rel="alternate" hreflang="it" href="https://lunacode.app/it/apps/cardiomon/">
+  <link rel="alternate" hreflang="pt" href="https://lunacode.app/pt/apps/cardiomon/">
+  <link rel="alternate" hreflang="nl" href="https://lunacode.app/nl/apps/cardiomon/">
+  <link rel="alternate" hreflang="pl" href="https://lunacode.app/pl/apps/cardiomon/">
+  <link rel="alternate" hreflang="tr" href="https://lunacode.app/tr/apps/cardiomon/">
+  <link rel="alternate" hreflang="id" href="https://lunacode.app/id/apps/cardiomon/">
+  <link rel="alternate" hreflang="ru" href="https://lunacode.app/ru/apps/cardiomon/">
+  <link rel="alternate" hreflang="ja" href="https://lunacode.app/ja/apps/cardiomon/">
+  <link rel="alternate" hreflang="ko" href="https://lunacode.app/ko/apps/cardiomon/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://lunacode.app/zh-Hans/apps/cardiomon/">
+  <link rel="alternate" hreflang="ar" href="https://lunacode.app/ar/apps/cardiomon/">
+  <link rel="alternate" hreflang="he" href="https://lunacode.app/he/apps/cardiomon/">
+  <link rel="alternate" hreflang="hi" href="https://lunacode.app/hi/apps/cardiomon/">
+  <link rel="alternate" hreflang="vi" href="https://lunacode.app/vi/apps/cardiomon/">
+  <link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/cardiomon/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lunacode">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_PT">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:locale:alternate" content="hi_IN">
+  <meta property="og:locale:alternate" content="vi_VN">
+  <meta property="og:title" content="CardioMon — מוניטור לב ל־Android עם מד ריווי חמצן או רצועה">
+  <meta property="og:description" content="אפליקציית Android חינמית לניטור הלב במצב לא מקוון: דופק, HRV (RMSSD) ו־SpO₂, עם רצועת חזה Polar H10 או מד ריווי חמצן Bluetooth. זמינה ב־Google Play.">
+  <meta property="og:url" content="https://lunacode.app/he/apps/cardiomon/">
+  <meta property="og:image" content="https://lunacode.app/assets/og/cardiomon-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CardioMon — ניטור הלב ומד ריווי חמצן — Lunacode">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CardioMon — מוניטור לב ל־Android עם מד ריווי חמצן או רצועה">
+  <meta name="twitter:description" content="אפליקציית Android חינמית לניטור הלב במצב לא מקוון: דופק, HRV (RMSSD) ו־SpO₂, עם רצועת חזה Polar H10 או מד ריווי חמצן Bluetooth. זמינה ב־Google Play.">
+  <meta name="twitter:image" content="https://lunacode.app/assets/og/cardiomon-en.jpg">
+  <meta name="twitter:image:alt" content="CardioMon — ניטור הלב ומד ריווי חמצן — Lunacode">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
+    <script>
+  (function () {
+    var d = document.documentElement, t = null, v = null;
+    try { t = localStorage.getItem("lunacode-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    d.setAttribute("data-theme", t);
+    try { v = localStorage.getItem("lunacode-apps-view"); } catch (e) {}
+    if (v === "list") d.setAttribute("data-view", "list");
+  })();
+  </script>
+  <link rel="preload" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=12">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://lunacode.app/he/apps/cardiomon/#app",
+      "name": "CardioMon",
+      "operatingSystem": "Android",
+      "applicationCategory": "HealthApplication",
+      "url": "https://lunacode.app/he/apps/cardiomon/",
+      "image": "https://lunacode.app/assets/og/cardiomon-en.jpg",
+      "description": "Free offline Android heart monitoring app: heart rate, HRV (RMSSD) and SpO₂, with a Polar H10 chest strap or a Bluetooth pulse oximeter. Available on Google Play.",
+      "inLanguage": "he",
+      "publisher": {
+        "@id": "https://lunacode.app/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.lunacode.Cardiomon",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.lunacode.Cardiomon"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "דף הבית",
+          "item": "https://lunacode.app/he/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "אפליקציות",
+          "item": "https://lunacode.app/he/#apps"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CardioMon",
+          "item": "https://lunacode.app/he/apps/cardiomon/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">דילוג לתוכן</a>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/he/" aria-label="Lunacode, דף הבית">
+        <picture>
+          <source type="image/webp" srcset="/assets/brand/lunacode-icon.webp">
+          <img class="logo-mark" src="/assets/brand/lunacode-icon.png" width="40" height="40" alt="">
+        </picture>
+        Lunacode
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="פתיחת התפריט">
+        <span></span>
+      </button>
+      <nav class="nav" id="site-nav">
+        <a href="/he/#apps">אפליקציות</a>
+        <a href="/he/closed-testing/">בדיקות</a>
+        <a href="/politique-de-confidentialite/#en">פרטיות</a>
+        <a href="/he/legal-notice/">הודעה משפטית</a>
+        <a href="/he/contact/">יצירת קשר</a>
+        <a class="support-link" href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsnav" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsnav)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csnav)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msnav)"/></svg><span>תמכו ב־Lunacode</span></a>
+      </nav>
+      <details class="lang-switch">
+        <summary aria-label="בחירת שפה: עברית"><svg class="ls-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.7 3.8 9.2s-1.2 6.6-3.8 9.2c-2.6-2.6-3.8-5.7-3.8-9.2S9.4 5.4 12 2.8z"/></svg><span>HE</span></summary>
+        <ul>
+          <li><a href="/applications/cardiomon/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/en/apps/cardiomon/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/es/apps/cardiomon/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="/de/apps/cardiomon/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/it/apps/cardiomon/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/apps/cardiomon/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/nl/apps/cardiomon/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="/pl/apps/cardiomon/" hreflang="pl" lang="pl">Polski</a></li>
+          <li><a href="/tr/apps/cardiomon/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/id/apps/cardiomon/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+          <li><a href="/ru/apps/cardiomon/" hreflang="ru" lang="ru">Русский</a></li>
+          <li><a href="/ja/apps/cardiomon/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a href="/ko/apps/cardiomon/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a href="/zh-Hans/apps/cardiomon/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+          <li><a href="/ar/apps/cardiomon/" hreflang="ar" lang="ar">العربية</a></li>
+          <li><a href="/he/apps/cardiomon/" hreflang="he" lang="he" aria-current="page">עברית</a></li>
+          <li><a href="/hi/apps/cardiomon/" hreflang="hi" lang="hi">हिन्दी</a></li>
+          <li><a href="/vi/apps/cardiomon/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+        </ul>
+      </details>
+      <button class="theme-toggle" type="button" data-dark="מעבר לערכת נושא כהה" data-light="מעבר לערכת נושא בהירה" aria-label="מעבר לערכת נושא בהירה" title="מעבר לערכת נושא בהירה">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="breadcrumb wrap" aria-label="פירורי לחם"><ol><li><a href="/he/">דף הבית</a></li><li><a href="/he/#apps">אפליקציות</a></li><li aria-current="page">CardioMon</li></ol></nav>
+
+    <div class="wrap">
+      <section class="app-hero">
+        <div class="icon"><picture>
+  <source type="image/webp" srcset="/assets/icons/cardiomon-256.webp 256w, /assets/icons/cardiomon-512.webp 512w" sizes="7.2rem">
+  <img src="/assets/icons/cardiomon-256.png" width="115" height="115" alt="הסמל של CardioMon" decoding="async">
+</picture></div>
+        <div>
+          <p class="eyebrow">אפליקציית Android</p>
+          <h1>CardioMon: ניטור הלב</h1>
+          <p class="lead">ניטור לב במצב לא מקוון ב־Android: דופק, HRV (RMSSD) ו־SpO₂, עם רצועת Polar H10 או מד ריווי חמצן Bluetooth.</p>
+          <div class="meta">
+            <span class="chip">זמינה ב־Google Play</span>
+          </div>
+          <div class="hero-actions" style="margin-top:1.1rem">
+            <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.lunacode.Cardiomon" rel="noopener noreferrer" title="CardioMon ב־Google Play">
+  <img src="/assets/badges/google-play-en.png" alt="להורדה ב־Google Play" width="129" height="50">
+</a>
+          </div>
+    </div>
+      </section>
+      <div class="prose">
+        <p>CardioMon היא אפליקציה לניטור הלב שתוכננה לעבוד במצב לא מקוון ב־Android. היא מאפשרת להקליט דופק, שונות קצב לב (HRV, RMSSD) וריווי חמצן (SpO₂), באמצעות רצועת Polar H10 או מד ריווי חמצן Bluetooth תואם (Wellue/Viatom OxySmart). עם Polar H10 אפשר גם להציג תרשים אק״ג, כאינדיקציה בלבד.</p>
+        <p>המדידות נשארות בטלפון. אין צורך בחשבון, והאפליקציה לא כוללת פרסומות או כלי ניתוח. ייצוא אופציונלי ל־Health Connect כבוי כברירת מחדל: אם מפעילים אותו, האפליקציה כותבת רק דופק ו־SpO₂. רכישות Pro מתבצעות דרך Google Play.</p>
+        <p>CardioMon הוא כלי מידע: הוא אינו מכשיר רפואי, אינו מספק אבחנה ואינו מחליף איש מקצוע בתחום הבריאות.</p>
+        <p><a href="/politique-de-confidentialite/cardiomon/#cardiomon-en">מדיניות הפרטיות של CardioMon</a></p>
+      </div>
+      <div class="note">CardioMon (שם החבילה <code>com.lunacode.Cardiomon</code>) זמינה ב־Google Play. לא מכשיר רפואי.</div>
+    </div>
+    <section class="other-apps" aria-labelledby="autres-applications">
+      <div class="wrap">
+        <h2 id="autres-applications" class="app-sub">אפליקציות אחרות</h2>
+        <ul class="other-apps-list">
+        <li><a class="other-app" href="/he/apps/apnea-one/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/apnea-one-256.webp 256w, /assets/icons/apnea-one-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/apnea-one-256.png" width="52" height="52" alt="הסמל של APNEA ONE" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">APNEA ONE</span><span class="other-app-tag">אימון צלילה חופשית ועצירת נשימה</span></span>
+          <span class="chip">זמינה ב־Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/he/apps/nutriatlas/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/nutriatlas-256.webp?v=2 256w, /assets/icons/nutriatlas-512.webp?v=2 512w" sizes="3.2rem">
+  <img src="/assets/icons/nutriatlas-256.png?v=2" width="52" height="52" alt="הסמל של NutriAtlas" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">NutriAtlas</span><span class="other-app-tag">אטלס רכיבי תזונה ומזונות</span></span>
+          <span class="chip chip-test">בדיקה סגורה</span>
+        </a></li>
+        <li><a class="other-app" href="/he/apps/lucidoxa/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/lucidoxa-256.webp 256w, /assets/icons/lucidoxa-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/lucidoxa-256.png" width="52" height="52" alt="הסמל של Lucidoxa" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Lucidoxa</span><span class="other-app-tag">ציטוטים, מחשבות ופתגמים</span></span>
+          <span class="chip">זמינה ב־Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/he/apps/onlyfacts/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/onlyfacts-256.webp 256w, /assets/icons/onlyfacts-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/onlyfacts-256.png" width="52" height="52" alt="הסמל של OnlyFacts" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">OnlyFacts</span><span class="other-app-tag">ידע כללי ועובדות מעניינות עם מקורות</span></span>
+          <span class="chip">זמינה ב־Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/he/apps/illusio/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/illusio-256.webp 256w, /assets/icons/illusio-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/illusio-256.png" width="52" height="52" alt="הסמל של Illusio" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Illusio</span><span class="other-app-tag">אשליות אופטיות ותלת־ממד</span></span>
+          <span class="chip chip-test">בדיקה סגורה</span>
+        </a></li>
+        <li><a class="other-app" href="/he/apps/pixoscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/pixoscope-256.webp 256w, /assets/icons/pixoscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/pixoscope-256.png" width="52" height="52" alt="הסמל של Pixoscope" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Pixoscope</span><span class="other-app-tag">אבחון מסך Android</span></span>
+          <span class="chip chip-test">בדיקה סגורה</span>
+        </a></li>
+        <li><a class="other-app" href="/he/apps/signalyze/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/signalyze-256.webp 256w, /assets/icons/signalyze-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/signalyze-256.png" width="52" height="52" alt="הסמל של Signalyze" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Signalyze</span><span class="other-app-tag">מנתח Wi-Fi ל־Android</span></span>
+          <span class="chip chip-test">בדיקה סגורה</span>
+        </a></li>
+        <li><a class="other-app" href="/he/apps/sensorscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/sensorscope-256.webp 256w, /assets/icons/sensorscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/sensorscope-256.png" width="52" height="52" alt="הסמל של SensorScope" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">SensorScope</span><span class="other-app-tag">חיישני טלפון Android</span></span>
+          <span class="chip chip-test">בדיקה סגורה</span>
+        </a></li>
+        </ul>
+        <p class="other-apps-more"><a href="/he/#apps">כל אפליקציות Lunacode ←</a></p>
+      </div>
+    </section>
+
+    
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <strong>Lunacode</strong>
+        <p>אפליקציות Android, עשויות בקפידה לשימוש יומיומי.</p>
+        <p class="tiny"><a href="/he/contact/">יצירת קשר</a></p>
+        <p class="tiny support-foot"><a href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsfoot" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsfoot)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csfoot)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msfoot)"/></svg><span>תמכו ב־Lunacode</span></a></p>
+      </div>
+      <div>
+        <strong>אפליקציות</strong>
+        <ul>
+          <li><a href="/he/apps/lucidoxa/">Lucidoxa</a></li>
+<li><a href="/he/apps/apnea-one/">APNEA ONE</a></li>
+<li><a href="/he/apps/onlyfacts/">OnlyFacts</a></li>
+<li><a href="/he/apps/cardiomon/">CardioMon</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>מידע</strong>
+        <ul>
+          <li><a href="/politique-de-confidentialite/#en">מדיניות פרטיות</a></li>
+<li><a href="/he/closed-testing/">הצטרפות לבדיקה סגורה</a></li>
+<li><a href="/he/legal-notice/">הודעה משפטית</a></li>
+<li><a href="/he/contact/">יצירת קשר</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/config.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>
