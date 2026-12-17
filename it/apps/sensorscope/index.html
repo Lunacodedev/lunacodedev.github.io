@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SensorScope — sensori del telefono Android in una plancia 3D</title>
+  <meta name="description" content="Esplora i sensori del tuo telefono Android: accelerometro, giroscopio, campo magnetico, pressione, luce, suono e GNSS, con registrazione ed esportazione delle sessioni. In test chiuso.">
+    <meta name="author" content="Lunacode">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://lunacode.app/it/apps/sensorscope/">
+  <link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/sensorscope/">
+  <link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/sensorscope/">
+  <link rel="alternate" hreflang="es" href="https://lunacode.app/es/apps/sensorscope/">
+  <link rel="alternate" hreflang="de" href="https://lunacode.app/de/apps/sensorscope/">
+  <link rel="alternate" hreflang="it" href="https://lunacode.app/it/apps/sensorscope/">
+  <link rel="alternate" hreflang="pt" href="https://lunacode.app/pt/apps/sensorscope/">
+  <link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/sensorscope/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lunacode">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="pt_PT">
+  <meta property="og:title" content="SensorScope — sensori del telefono Android in una plancia 3D">
+  <meta property="og:description" content="Esplora i sensori del tuo telefono Android: accelerometro, giroscopio, campo magnetico, pressione, luce, suono e GNSS, con registrazione ed esportazione delle sessioni. In test chiuso.">
+  <meta property="og:url" content="https://lunacode.app/it/apps/sensorscope/">
+  <meta property="og:image" content="https://lunacode.app/assets/og/sensorscope-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SensorScope — Sensori del telefono Android — Lunacode">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SensorScope — sensori del telefono Android in una plancia 3D">
+  <meta name="twitter:description" content="Esplora i sensori del tuo telefono Android: accelerometro, giroscopio, campo magnetico, pressione, luce, suono e GNSS, con registrazione ed esportazione delle sessioni. In test chiuso.">
+  <meta name="twitter:image" content="https://lunacode.app/assets/og/sensorscope-en.jpg">
+  <meta name="twitter:image:alt" content="SensorScope — Sensori del telefono Android — Lunacode">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
+    <script>
+  (function () {
+    var d = document.documentElement, t = null, v = null;
+    try { t = localStorage.getItem("lunacode-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    d.setAttribute("data-theme", t);
+    try { v = localStorage.getItem("lunacode-apps-view"); } catch (e) {}
+    if (v === "list") d.setAttribute("data-view", "list");
+  })();
+  </script>
+  <link rel="preload" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=10">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://lunacode.app/it/apps/sensorscope/#app",
+      "name": "SensorScope",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://lunacode.app/it/apps/sensorscope/",
+      "image": "https://lunacode.app/assets/og/sensorscope-en.jpg",
+      "description": "Explore your Android phone’s sensors: accelerometer, gyroscope, magnetic field, pressure, light, sound and GNSS, with session recording and export. In closed testing.",
+      "inLanguage": "it",
+      "publisher": {
+        "@id": "https://lunacode.app/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://lunacode.app/it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "App",
+          "item": "https://lunacode.app/it/#apps"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SensorScope",
+          "item": "https://lunacode.app/it/apps/sensorscope/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/it/" aria-label="Lunacode, home">
+        <picture>
+          <source type="image/webp" srcset="/assets/brand/lunacode-icon.webp">
+          <img class="logo-mark" src="/assets/brand/lunacode-icon.png" width="40" height="40" alt="">
+        </picture>
+        Lunacode
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Apri il menu">
+        <span></span>
+      </button>
+      <nav class="nav" id="site-nav">
+        <a href="/it/#apps">App</a>
+        <a href="/it/closed-testing/">Test</a>
+        <a href="/politique-de-confidentialite/#en">Privacy</a>
+        <a href="/it/legal-notice/">Note legali</a>
+        <a href="/it/contact/">Contatti</a>
+        <a class="support-link" href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsnav" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsnav)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csnav)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msnav)"/></svg><span>Sostieni Lunacode</span></a>
+      </nav>
+      <details class="lang-switch">
+        <summary aria-label="Scegli la lingua: Italiano"><svg class="ls-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.7 3.8 9.2s-1.2 6.6-3.8 9.2c-2.6-2.6-3.8-5.7-3.8-9.2S9.4 5.4 12 2.8z"/></svg><span>IT</span></summary>
+        <ul>
+          <li><a href="/applications/sensorscope/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/en/apps/sensorscope/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/es/apps/sensorscope/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="/de/apps/sensorscope/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/it/apps/sensorscope/" hreflang="it" lang="it" aria-current="page">Italiano</a></li>
+          <li><a href="/pt/apps/sensorscope/" hreflang="pt" lang="pt">Português</a></li>
+        </ul>
+      </details>
+      <button class="theme-toggle" type="button" data-dark="Passa al tema scuro" data-light="Passa al tema chiaro" aria-label="Passa al tema chiaro" title="Passa al tema chiaro">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="breadcrumb wrap" aria-label="Percorso di navigazione"><ol><li><a href="/it/">Home</a></li><li><a href="/it/#apps">App</a></li><li aria-current="page">SensorScope</li></ol></nav>
+
+    <div class="wrap">
+      <section class="app-hero">
+        <div class="icon"><picture>
+  <source type="image/webp" srcset="/assets/icons/sensorscope-256.webp 256w, /assets/icons/sensorscope-512.webp 512w" sizes="7.2rem">
+  <img src="/assets/icons/sensorscope-256.png" width="115" height="115" alt="Icona di SensorScope" decoding="async">
+</picture></div>
+        <div>
+          <p class="eyebrow">Applicazione Android</p>
+          <h1>SensorScope</h1>
+          <p class="lead">Esplora i sensori del telefono in una plancia scientifica 3D interattiva.</p>
+          <div class="meta">
+            <span class="chip chip-test">Test chiuso</span>
+          </div>
+          <div class="hero-actions" style="margin-top:1.1rem">
+            <a class="btn btn-gold" href="#rejoindre">Partecipa al test</a>
+            <a class="btn btn-ghost" href="/politique-de-confidentialite/sensorscope/#en">Informativa sulla privacy di SensorScope</a>
+          </div>
+    </div>
+      </section>
+      <p class="test-note" role="note"><svg class="test-note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg><span>App in fase di test: alcune funzioni possono ancora cambiare e l’app potrebbe non corrispondere ancora alla versione finale pubblicata. I tuoi commenti ci aiutano a migliorarla!</span></p>
+      <div class="prose">
+        <p>SensorScope riunisce i sensori del tuo telefono Android in una plancia scientifica: 52 strumenti in un’unica pagina scorrevole, animati dalle misurazioni reali del dispositivo.</p>
+        <p>SensorScope è uno strumento di osservazione ed esplorazione. Non è uno strumento di misura certificato né un dispositivo medico. I sensori disponibili e la precisione delle misurazioni dipendono da ogni telefono.</p>
+        <p><a href="/politique-de-confidentialite/sensorscope/#en">Informativa sulla privacy di SensorScope</a></p>
+      </div>
+      <h2 class="app-sub">Funzioni principali</h2>
+      <div class="prose">
+        <ul class="feature-list">
+          <li><strong>Una plancia di 52 strumenti</strong> — Accelerometro, giroscopio, gravità, bussola, magnetometro, barometro, altitudine, luxmetro, prossimità, contapassi, batteria e altro, ognuno con il suo valore, la sua unità e lo stato della lettura.</li>
+          <li><strong>Movimento e orientamento</strong> — Cronologia delle misurazioni fino a 10 secondi, sagoma del telefono facoltativa, livella a bolla con quattro modalità e pagine 3D di gravità e orientamento.</li>
+          <li><strong>GNSS e bussola</strong> — Radar GNSS interattivo dei satelliti visibili per costellazione, posizione, precisione, segnali dei satelliti e sentenze NMEA quando il telefono le fornisce, nord geografico.</li>
+          <li><strong>Suono e spettrogramma</strong> — Livello sonoro in dBFS, dB SPL stimato dopo la calibrazione, spettro istantaneo, ponderazioni A, C e Z, accordatore e spettrogramma a scorrimento in tempo reale.</li>
+          <li><strong>Catalogo, inventario e sessioni</strong> — 52 strumenti suddivisi in 13 famiglie, inventario dell’hardware esportabile in CSV, sessioni brevi di 60 secondi con cronologia ed esportazione CSV.</li>
+          <li><strong>3D, aspetto e Pro</strong> — Modelli 3D interattivi, 4 tavolozze, 6 stili e 9 materiali. Un acquisto unico Pro aggiunge sessioni lunghe, analisi esperta, report ed esportazioni avanzati, widget e il tema AMOLED.</li>
+        </ul>
+      </div>
+      <section class="join-test" id="rejoindre" aria-labelledby="rejoindre-title">
+        <div class="join-head">
+          <span class="chip chip-test">Test chiuso</span>
+          <h2 id="rejoindre-title">Partecipa al test chiuso di SensorScope</h2>
+          <p>Questa app è in test chiuso su Google Play. Per installarla, segui questi tre passaggi con l’account Google che usi sul tuo telefono Android.</p>
+    </div>
+        <ol class="steps join-steps">
+          <li class="step">
+            <span class="step-n" aria-hidden="true">1</span>
+            <div>
+              <h3>Unisciti al gruppo Google dei tester</h3>
+              <p>Il gruppo <strong>lunacodeapp-test@googlegroups.com</strong> dà accesso ai test chiusi di tutte le app Lunacode.</p>
+              <a class="btn btn-gold" href="https://groups.google.com/g/lunacodeapp-test" target="_blank" rel="noopener noreferrer">Unisciti al gruppo</a>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">2</span>
+            <div>
+              <h3>Diventa tester di SensorScope</h3>
+              <p>Apri il link di test, accetta di diventare tester e poi installa l’app da Google Play. Il link funziona solo dopo che ti sei unito al gruppo, con lo stesso account Google.</p>
+              <a class="btn btn-gold" href="https://play.google.com/apps/testing/com.lunacode.sensorscope" target="_blank" rel="noopener noreferrer">Diventa tester</a>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">3</span>
+            <div>
+              <h3>Installa SensorScope da Google Play</h3>
+              <p>Una volta diventato tester, puoi anche aprire direttamente la pagina dell’app su Google Play.</p>
+              <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.lunacode.sensorscope" target="_blank" rel="noopener noreferrer">Apri la pagina di Google Play</a>
+            </div>
+          </li>
+        </ol>
+        <p class="join-more"><a href="/it/closed-testing/#sensorscope">Vedi la procedura completa e tutte le app in test →</a></p>
+      </section>
+      <h2 class="app-sub">Screenshot</h2>
+      <p class="shots-note">Gli screenshot mostrano l’interfaccia in francese.</p>
+      <div class="shots">
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/sensorscope/en-01.webp" alt="SensorScope: plancia degli strumenti." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Plancia</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/sensorscope/en-02.webp" alt="SensorScope: pagina dell’accelerometro." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Accelerometro</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/sensorscope/en-03.webp" alt="SensorScope: orientamento 3D." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Orientamento 3D</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/sensorscope/en-04.webp" alt="SensorScope: bussola." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Bussola</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/sensorscope/en-05.webp" alt="SensorScope: spettrogramma." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Spettrogramma</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/sensorscope/en-06.webp" alt="SensorScope: catalogo degli strumenti." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Strumenti</figcaption>
+</figure>
+      </div>
+      <div class="note">SensorScope (pacchetto <code>com.lunacode.sensorscope</code>) è in test chiuso su Google Play. <a href="/politique-de-confidentialite/sensorscope/#en">Informativa sulla privacy di SensorScope</a></div>
+    </div>
+    <section class="other-apps" aria-labelledby="autres-applications">
+      <div class="wrap">
+        <h2 id="autres-applications" class="app-sub">Altre app</h2>
+        <ul class="other-apps-list">
+        <li><a class="other-app" href="/it/apps/apnea-one/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/apnea-one-256.webp 256w, /assets/icons/apnea-one-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/apnea-one-256.png" width="52" height="52" alt="Icona di APNEA ONE" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">APNEA ONE</span><span class="other-app-tag">Allenamento di apnea e freediving</span></span>
+          <span class="chip">Su Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/it/apps/cardiomon/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/cardiomon-256.webp 256w, /assets/icons/cardiomon-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/cardiomon-256.png" width="52" height="52" alt="Icona di CardioMon" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">CardioMon</span><span class="other-app-tag">Monitoraggio cardiaco e ossimetro</span></span>
+          <span class="chip">Su Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/it/apps/nutriatlas/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/nutriatlas-256.webp?v=2 256w, /assets/icons/nutriatlas-512.webp?v=2 512w" sizes="3.2rem">
+  <img src="/assets/icons/nutriatlas-256.png?v=2" width="52" height="52" alt="Icona di NutriAtlas" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">NutriAtlas</span><span class="other-app-tag">Atlante di nutrienti e alimenti</span></span>
+          <span class="chip chip-test">Test chiuso</span>
+        </a></li>
+        <li><a class="other-app" href="/it/apps/lucidoxa/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/lucidoxa-256.webp 256w, /assets/icons/lucidoxa-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/lucidoxa-256.png" width="52" height="52" alt="Icona di Lucidoxa" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Lucidoxa</span><span class="other-app-tag">Citazioni, pensieri e proverbi</span></span>
+          <span class="chip">Su Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/it/apps/onlyfacts/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/onlyfacts-256.webp 256w, /assets/icons/onlyfacts-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/onlyfacts-256.png" width="52" height="52" alt="Icona di OnlyFacts" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">OnlyFacts</span><span class="other-app-tag">Cultura generale e curiosità con fonti</span></span>
+          <span class="chip">Su Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/it/apps/illusio/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/illusio-256.webp 256w, /assets/icons/illusio-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/illusio-256.png" width="52" height="52" alt="Icona di Illusio" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Illusio</span><span class="other-app-tag">Illusioni ottiche e 3D</span></span>
+          <span class="chip chip-test">Test chiuso</span>
+        </a></li>
+        <li><a class="other-app" href="/it/apps/pixoscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/pixoscope-256.webp 256w, /assets/icons/pixoscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/pixoscope-256.png" width="52" height="52" alt="Icona di Pixoscope" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Pixoscope</span><span class="other-app-tag">Diagnostica dello schermo Android</span></span>
+          <span class="chip chip-test">Test chiuso</span>
+        </a></li>
+        <li><a class="other-app" href="/it/apps/signalyze/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/signalyze-256.webp 256w, /assets/icons/signalyze-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/signalyze-256.png" width="52" height="52" alt="Icona di Signalyze" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Signalyze</span><span class="other-app-tag">Analizzatore Wi-Fi per Android</span></span>
+          <span class="chip chip-test">Test chiuso</span>
+        </a></li>
+        </ul>
+        <p class="other-apps-more"><a href="/it/#apps">Vedi tutte le app Lunacode →</a></p>
+      </div>
+    </section>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <strong>Lunacode</strong>
+        <p>Applicazioni Android realizzate con cura per l’uso quotidiano.</p>
+        <p class="tiny"><a href="/it/contact/">Contatti</a></p>
+        <p class="tiny support-foot"><a href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsfoot" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsfoot)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csfoot)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msfoot)"/></svg><span>Sostieni Lunacode</span></a></p>
+      </div>
+      <div>
+        <strong>App</strong>
+        <ul>
+          <li><a href="/it/apps/lucidoxa/">Lucidoxa</a></li>
+<li><a href="/it/apps/apnea-one/">APNEA ONE</a></li>
+<li><a href="/it/apps/onlyfacts/">OnlyFacts</a></li>
+<li><a href="/it/apps/cardiomon/">CardioMon</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Informazioni</strong>
+        <ul>
+          <li><a href="/politique-de-confidentialite/#en">Informativa sulla privacy</a></li>
+<li><a href="/it/closed-testing/">Partecipa ai test chiusi</a></li>
+<li><a href="/it/legal-notice/">Note legali</a></li>
+<li><a href="/it/contact/">Contatti</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/config.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

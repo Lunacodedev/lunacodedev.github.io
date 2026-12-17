@@ -114,9 +114,9 @@
   if (themeBtn) {
     const rootEl = document.documentElement;
     const en = (rootEl.getAttribute("lang") || "fr").toLowerCase().startsWith("en");
-    const label = (t) => t === "light"
+    const label = (t) => (t === "light" ? themeBtn.dataset.dark : themeBtn.dataset.light) || (t === "light"
       ? (en ? "Switch to dark theme" : "Passer au thème sombre")
-      : (en ? "Switch to light theme" : "Passer au thème clair");
+      : (en ? "Switch to light theme" : "Passer au thème clair"));
     const syncTheme = () => {
       const t = rootEl.getAttribute("data-theme") === "light" ? "light" : "dark";
       themeBtn.setAttribute("aria-label", label(t));
@@ -160,5 +160,28 @@
       try { localStorage.setItem("lunacode-apps-view", v); } catch (e) {}
     }));
     applyView(rootEl.getAttribute("data-view") === "list" ? "list" : "grid");
+  }
+  // Language switcher (<details>): close on outside click or Escape
+  const langSwitch = document.querySelector(".lang-switch");
+  if (langSwitch) {
+    document.addEventListener("click", (e) => {
+      if (langSwitch.open && !langSwitch.contains(e.target)) langSwitch.open = false;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && langSwitch.open) {
+        langSwitch.open = false;
+        const sm = langSwitch.querySelector("summary");
+        if (sm) sm.focus();
+      }
+    });
+    const closeMenuIfOpen = () => {
+      if (langSwitch.open && document.body.classList.contains("nav-open")) {
+        document.body.classList.remove("nav-open");
+        const t = document.querySelector(".nav-toggle");
+        if (t) t.setAttribute("aria-expanded", "false");
+      }
+    };
+    langSwitch.addEventListener("toggle", closeMenuIfOpen);
+    langSwitch.querySelector("summary").addEventListener("click", () => setTimeout(closeMenuIfOpen, 0));
   }
 })();

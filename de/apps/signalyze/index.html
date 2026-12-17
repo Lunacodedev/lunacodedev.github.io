@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signalyze – WLAN-Analyzer für Android: Signal und Kanäle</title>
+  <meta name="description" content="WLAN-Analyzer für Android: Signalstärke, Kanäle auf 2,4, 5 und 6 GHz, Netzwerke in der Nähe, Kanalbelegung, Latenztests und Abdeckungsmessung. Im geschlossenen Test.">
+    <meta name="author" content="Lunacode">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://lunacode.app/de/apps/signalyze/">
+  <link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/signalyze/">
+  <link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/signalyze/">
+  <link rel="alternate" hreflang="es" href="https://lunacode.app/es/apps/signalyze/">
+  <link rel="alternate" hreflang="de" href="https://lunacode.app/de/apps/signalyze/">
+  <link rel="alternate" hreflang="it" href="https://lunacode.app/it/apps/signalyze/">
+  <link rel="alternate" hreflang="pt" href="https://lunacode.app/pt/apps/signalyze/">
+  <link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/signalyze/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lunacode">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_PT">
+  <meta property="og:title" content="Signalyze – WLAN-Analyzer für Android: Signal und Kanäle">
+  <meta property="og:description" content="WLAN-Analyzer für Android: Signalstärke, Kanäle auf 2,4, 5 und 6 GHz, Netzwerke in der Nähe, Kanalbelegung, Latenztests und Abdeckungsmessung. Im geschlossenen Test.">
+  <meta property="og:url" content="https://lunacode.app/de/apps/signalyze/">
+  <meta property="og:image" content="https://lunacode.app/assets/og/signalyze-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Signalyze – WLAN-Analyzer für Android – Lunacode">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Signalyze – WLAN-Analyzer für Android: Signal und Kanäle">
+  <meta name="twitter:description" content="WLAN-Analyzer für Android: Signalstärke, Kanäle auf 2,4, 5 und 6 GHz, Netzwerke in der Nähe, Kanalbelegung, Latenztests und Abdeckungsmessung. Im geschlossenen Test.">
+  <meta name="twitter:image" content="https://lunacode.app/assets/og/signalyze-en.jpg">
+  <meta name="twitter:image:alt" content="Signalyze – WLAN-Analyzer für Android – Lunacode">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
+    <script>
+  (function () {
+    var d = document.documentElement, t = null, v = null;
+    try { t = localStorage.getItem("lunacode-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    d.setAttribute("data-theme", t);
+    try { v = localStorage.getItem("lunacode-apps-view"); } catch (e) {}
+    if (v === "list") d.setAttribute("data-view", "list");
+  })();
+  </script>
+  <link rel="preload" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=10">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://lunacode.app/de/apps/signalyze/#app",
+      "name": "Signalyze",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://lunacode.app/de/apps/signalyze/",
+      "image": "https://lunacode.app/assets/og/signalyze-en.jpg",
+      "description": "Wi-Fi analyzer for Android: signal strength, 2.4, 5 and 6 GHz channels, nearby networks, channel occupancy, latency tests and coverage survey. In closed testing.",
+      "inLanguage": "de",
+      "publisher": {
+        "@id": "https://lunacode.app/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://lunacode.app/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Apps",
+          "item": "https://lunacode.app/de/#apps"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Signalyze",
+          "item": "https://lunacode.app/de/apps/signalyze/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/de/" aria-label="Lunacode, Startseite">
+        <picture>
+          <source type="image/webp" srcset="/assets/brand/lunacode-icon.webp">
+          <img class="logo-mark" src="/assets/brand/lunacode-icon.png" width="40" height="40" alt="">
+        </picture>
+        Lunacode
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+        <span></span>
+      </button>
+      <nav class="nav" id="site-nav">
+        <a href="/de/#apps">Apps</a>
+        <a href="/de/closed-testing/">Tests</a>
+        <a href="/politique-de-confidentialite/#en">Datenschutz</a>
+        <a href="/de/legal-notice/">Impressum</a>
+        <a href="/de/contact/">Kontakt</a>
+        <a class="support-link" href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsnav" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsnav)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csnav)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msnav)"/></svg><span>Lunacode unterstützen</span></a>
+      </nav>
+      <details class="lang-switch">
+        <summary aria-label="Sprache wählen: Deutsch"><svg class="ls-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.7 3.8 9.2s-1.2 6.6-3.8 9.2c-2.6-2.6-3.8-5.7-3.8-9.2S9.4 5.4 12 2.8z"/></svg><span>DE</span></summary>
+        <ul>
+          <li><a href="/applications/signalyze/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/en/apps/signalyze/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/es/apps/signalyze/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="/de/apps/signalyze/" hreflang="de" lang="de" aria-current="page">Deutsch</a></li>
+          <li><a href="/it/apps/signalyze/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/apps/signalyze/" hreflang="pt" lang="pt">Português</a></li>
+        </ul>
+      </details>
+      <button class="theme-toggle" type="button" data-dark="Zum dunklen Design wechseln" data-light="Zum hellen Design wechseln" aria-label="Zum hellen Design wechseln" title="Zum hellen Design wechseln">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="breadcrumb wrap" aria-label="Brotkrümelnavigation"><ol><li><a href="/de/">Startseite</a></li><li><a href="/de/#apps">Apps</a></li><li aria-current="page">Signalyze</li></ol></nav>
+
+    <div class="wrap">
+      <section class="app-hero">
+        <div class="icon"><picture>
+  <source type="image/webp" srcset="/assets/icons/signalyze-256.webp 256w, /assets/icons/signalyze-512.webp 512w" sizes="7.2rem">
+  <img src="/assets/icons/signalyze-256.png" width="115" height="115" alt="Signalyze-Symbol" decoding="async">
+</picture></div>
+        <div>
+          <p class="eyebrow">Android-App</p>
+          <h1>Signalyze: WLAN-Analyzer</h1>
+          <p class="lead">WLAN-Analyzer: Signal, Kanäle auf 2,4/5/6 GHz, Netzwerke in der Nähe, Signaljäger. Ohne Werbung.</p>
+          <div class="meta">
+            <span class="chip chip-test">Geschlossener Test</span>
+          </div>
+          <div class="hero-actions" style="margin-top:1.1rem">
+            <a class="btn btn-gold" href="#rejoindre">Am Test teilnehmen</a>
+            <a class="btn btn-ghost" href="/politique-de-confidentialite/signalyze/#en">Datenschutzerklärung von Signalyze</a>
+          </div>
+    </div>
+      </section>
+      <p class="test-note" role="note"><svg class="test-note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg><span>App im Test: Einige Funktionen können sich noch ändern, und die App entspricht möglicherweise noch nicht der endgültigen veröffentlichten Version. Ihr Feedback hilft uns, sie zu verbessern!</span></p>
+      <div class="prose">
+        <p>Signalyze macht Ihr Smartphone zum WLAN-Messgerät. Signalstärke, Kanal, Standard, Verbindungsgeschwindigkeit, Netzwerke in der Nähe, Kanalbelegung: alles, was Android über Ihr WLAN anzeigt, übersichtlich und in Echtzeit. Ihre Messungen verlassen Ihr Smartphone nie.</p>
+        <p>Nutzen Sie sie, um den richtigen Platz für Ihren Router zu finden, den ruhigsten Kanal zu wählen, einen schlecht abgedeckten Raum aufzuspüren oder zu prüfen, ob ein Gerät wirklich WLAN 6 oder 7 empfängt.</p>
+        <p><a href="/politique-de-confidentialite/signalyze/#en">Datenschutzerklärung von Signalyze</a></p>
+      </div>
+      <h2 class="app-sub">Hauptfunktionen</h2>
+      <div class="prose">
+        <ul class="feature-list">
+          <li><strong>Verbindungs-Dashboard</strong> – RSSI-Anzeige in dBm (oder %), Verlauf der letzten Minute, SSID, BSSID, Band, Frequenz, Kanal und Kanalbreite, erkannter Standard (WLAN 4, 5, 6, 6E oder 7), Verbindungsgeschwindigkeit und Sicherheit.</li>
+          <li><strong>Netzwerke in der Nähe</strong> – Alle Netzwerke um Sie herum, Sortierung und Filter (2,4 / 5 / 6 GHz, WLAN 6, 6E, 7, offene Netzwerke), Suche, Mesh-Zugangspunkte unter einem Netzwerk gruppiert und ein Detailbildschirm für jeden Zugangspunkt.</li>
+          <li><strong>Kanäle auf 2,4, 5 und 6 GHz</strong> – Spektrumsansicht jedes Bands, Belegung Kanal für Kanal und Empfehlung des besten Kanals, DFS-Markierungen (Radar) auf 5 GHz und PSC-Kanäle auf 6 GHz.</li>
+          <li><strong>Signaljäger</strong> – Live-Verfolgung des RSSI, um den besten Platz zu finden oder einen Zugangspunkt zu orten, mit Geigerzähler-Ton, Vibration, Trendpfeil und Min-/Durchschnitts-/Max-Werten.</li>
+          <li><strong>Werkzeuge</strong> – Latenztests, Abdeckung Raum für Raum, WLAN-QR-Codes und ein lokaler Verlauf verbundener Netzwerke und markierter Punkte.</li>
+          <li><strong>Datenschutz zuerst</strong> – Kein Konto, keine Werbung, keine Tracker. Ihre Messungen und Ihr Verlauf bleiben auf Ihrem Smartphone.</li>
+        </ul>
+      </div>
+      <section class="join-test" id="rejoindre" aria-labelledby="rejoindre-title">
+        <div class="join-head">
+          <span class="chip chip-test">Geschlossener Test</span>
+          <h2 id="rejoindre-title">Am geschlossenen Test von Signalyze teilnehmen</h2>
+          <p>Diese App befindet sich im geschlossenen Test bei Google Play. Um sie zu installieren, folgen Sie diesen drei Schritten mit dem Google-Konto, das Sie auf Ihrem Android-Smartphone verwenden.</p>
+    </div>
+        <ol class="steps join-steps">
+          <li class="step">
+            <span class="step-n" aria-hidden="true">1</span>
+            <div>
+              <h3>Treten Sie der Google-Gruppe der Tester bei</h3>
+              <p>Die Gruppe <strong>lunacodeapp-test@googlegroups.com</strong> gibt Zugang zu den geschlossenen Tests aller Lunacode-Apps.</p>
+              <a class="btn btn-gold" href="https://groups.google.com/g/lunacodeapp-test" target="_blank" rel="noopener noreferrer">Gruppe beitreten</a>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">2</span>
+            <div>
+              <h3>Tester von Signalyze werden</h3>
+              <p>Öffnen Sie den Testlink, bestätigen Sie, dass Sie Tester werden möchten, und installieren Sie die App dann aus Google Play. Der Link funktioniert erst, wenn Sie der Gruppe beigetreten sind, und zwar mit demselben Google-Konto.</p>
+              <a class="btn btn-gold" href="https://play.google.com/apps/testing/com.lunacode.signalyze" target="_blank" rel="noopener noreferrer">Tester werden</a>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">3</span>
+            <div>
+              <h3>Signalyze aus Google Play installieren</h3>
+              <p>Sobald Sie Tester sind, können Sie die Seite der App auch direkt bei Google Play öffnen.</p>
+              <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.lunacode.signalyze" target="_blank" rel="noopener noreferrer">Google-Play-Seite öffnen</a>
+            </div>
+          </li>
+        </ol>
+        <p class="join-more"><a href="/de/closed-testing/#signalyze">Den vollständigen Ablauf und alle Apps im Test ansehen →</a></p>
+      </section>
+      <h2 class="app-sub">Screenshots</h2>
+      <div class="shots">
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-01.webp" alt="Signalyze: Verbindungs-Dashboard mit Signalanzeige." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Dashboard</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-02.webp" alt="Signalyze: Liste der WLAN-Netzwerke in der Nähe." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Netzwerke in der Nähe</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-03.webp" alt="Signalyze: Ansicht der WLAN-Kanäle." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Kanäle</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-04.webp" alt="Signalyze: Signaljäger." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Signaljäger</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-05.webp" alt="Signalyze: Latenztest." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Latenz</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-06.webp" alt="Signalyze: Verlauf." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Verlauf</figcaption>
+</figure>
+      </div>
+      <div class="note">Signalyze (Paket <code>com.lunacode.signalyze</code>) befindet sich im geschlossenen Test bei Google Play. <a href="/politique-de-confidentialite/signalyze/#en">Datenschutzerklärung von Signalyze</a></div>
+    </div>
+    <section class="other-apps" aria-labelledby="autres-applications">
+      <div class="wrap">
+        <h2 id="autres-applications" class="app-sub">Weitere Apps</h2>
+        <ul class="other-apps-list">
+        <li><a class="other-app" href="/de/apps/apnea-one/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/apnea-one-256.webp 256w, /assets/icons/apnea-one-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/apnea-one-256.png" width="52" height="52" alt="APNEA ONE-Symbol" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">APNEA ONE</span><span class="other-app-tag">Training für Apnoe und Freitauchen</span></span>
+          <span class="chip">Bei Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/de/apps/cardiomon/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/cardiomon-256.webp 256w, /assets/icons/cardiomon-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/cardiomon-256.png" width="52" height="52" alt="CardioMon-Symbol" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">CardioMon</span><span class="other-app-tag">Herzüberwachung und Oximeter</span></span>
+          <span class="chip">Bei Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/de/apps/nutriatlas/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/nutriatlas-256.webp?v=2 256w, /assets/icons/nutriatlas-512.webp?v=2 512w" sizes="3.2rem">
+  <img src="/assets/icons/nutriatlas-256.png?v=2" width="52" height="52" alt="NutriAtlas-Symbol" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">NutriAtlas</span><span class="other-app-tag">Atlas für Nährstoffe und Lebensmittel</span></span>
+          <span class="chip chip-test">Geschlossener Test</span>
+        </a></li>
+        <li><a class="other-app" href="/de/apps/lucidoxa/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/lucidoxa-256.webp 256w, /assets/icons/lucidoxa-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/lucidoxa-256.png" width="52" height="52" alt="Lucidoxa-Symbol" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Lucidoxa</span><span class="other-app-tag">Zitate, Gedanken und Sprichwörter</span></span>
+          <span class="chip">Bei Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/de/apps/onlyfacts/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/onlyfacts-256.webp 256w, /assets/icons/onlyfacts-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/onlyfacts-256.png" width="52" height="52" alt="OnlyFacts-Symbol" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">OnlyFacts</span><span class="other-app-tag">Allgemeinwissen und belegte Fakten</span></span>
+          <span class="chip">Bei Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/de/apps/illusio/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/illusio-256.webp 256w, /assets/icons/illusio-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/illusio-256.png" width="52" height="52" alt="Illusio-Symbol" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Illusio</span><span class="other-app-tag">Optische Täuschungen und 3D</span></span>
+          <span class="chip chip-test">Geschlossener Test</span>
+        </a></li>
+        <li><a class="other-app" href="/de/apps/pixoscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/pixoscope-256.webp 256w, /assets/icons/pixoscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/pixoscope-256.png" width="52" height="52" alt="Pixoscope-Symbol" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Pixoscope</span><span class="other-app-tag">Android-Bildschirmdiagnose</span></span>
+          <span class="chip chip-test">Geschlossener Test</span>
+        </a></li>
+        <li><a class="other-app" href="/de/apps/sensorscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/sensorscope-256.webp 256w, /assets/icons/sensorscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/sensorscope-256.png" width="52" height="52" alt="SensorScope-Symbol" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">SensorScope</span><span class="other-app-tag">Sensoren des Android-Smartphones</span></span>
+          <span class="chip chip-test">Geschlossener Test</span>
+        </a></li>
+        </ul>
+        <p class="other-apps-more"><a href="/de/#apps">Alle Lunacode-Apps ansehen →</a></p>
+      </div>
+    </section>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <strong>Lunacode</strong>
+        <p>Sorgfältig entwickelte Android-Apps für den Alltag.</p>
+        <p class="tiny"><a href="/de/contact/">Kontakt</a></p>
+        <p class="tiny support-foot"><a href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsfoot" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsfoot)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csfoot)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msfoot)"/></svg><span>Lunacode unterstützen</span></a></p>
+      </div>
+      <div>
+        <strong>Apps</strong>
+        <ul>
+          <li><a href="/de/apps/lucidoxa/">Lucidoxa</a></li>
+<li><a href="/de/apps/apnea-one/">APNEA ONE</a></li>
+<li><a href="/de/apps/onlyfacts/">OnlyFacts</a></li>
+<li><a href="/de/apps/cardiomon/">CardioMon</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Informationen</strong>
+        <ul>
+          <li><a href="/politique-de-confidentialite/#en">Datenschutzerklärung</a></li>
+<li><a href="/de/closed-testing/">An geschlossenen Tests teilnehmen</a></li>
+<li><a href="/de/legal-notice/">Impressum</a></li>
+<li><a href="/de/contact/">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/config.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>
