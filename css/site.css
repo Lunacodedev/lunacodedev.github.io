@@ -1385,3 +1385,20 @@ html[data-view="list"] .app-card .more { grid-area: more; justify-self: end; whi
 @media (max-width: 560px) {
   .join-test { padding: 1.2rem 1.1rem 1.1rem; }
 }
+
+/* ---------- closed-test info note ---------- */
+.test-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 1.4rem 0 0;
+  padding: 0.8rem 1.05rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(227, 196, 138, 0.26);
+  background: rgba(227, 196, 138, 0.07);
+  color: var(--text-soft);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.test-note-ico { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.18rem; color: var(--gold); }
+:root[data-theme="light"] .test-note { background: rgba(227, 196, 138, 0.2); border-color: rgba(125, 87, 18, 0.24); color: var(--text-soft); }
