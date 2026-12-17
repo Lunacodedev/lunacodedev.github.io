@@ -1319,3 +1319,69 @@ html[data-view="list"] .app-card .more { grid-area: more; justify-self: end; whi
   .support-card { padding: 1.2rem 1.2rem; }
   .support-btn { width: 100%; justify-content: center; }
 }
+
+/* ---------- support icon v2 (heart, crescent moon, sparkles) ---------- */
+.support-ico { overflow: visible; }
+.si-heart { transform-box: fill-box; transform-origin: 50% 60%; }
+.si-sp { transform-box: fill-box; transform-origin: 50% 50%; }
+.support-link .support-ico, .support-foot .support-ico, .support-btn .support-ico { filter: drop-shadow(0 0 3px rgba(240, 207, 134, 0.35)); }
+:root[data-theme="light"] .support-link .support-ico,
+:root[data-theme="light"] .support-foot .support-ico,
+:root[data-theme="light"] .support-btn .support-ico { filter: drop-shadow(0 1px 1px rgba(120, 80, 20, 0.22)); }
+.support-art { flex: none; display: grid; place-items: center; width: 5.2rem; height: 5.2rem; }
+.support-ico-lg .si-glow { opacity: 0.9; }
+:root[data-theme="light"] .support-ico-lg .si-glow { opacity: 0.45; }
+.support-card { gap: 1rem 1.3rem; }
+.support-card .support-text { flex: 1 1 18rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .support-link:hover .si-heart, .support-link:focus-visible .si-heart,
+  .support-foot a:hover .si-heart, .support-foot a:focus-visible .si-heart,
+  .support-btn:hover .si-heart, .support-btn:focus-visible .si-heart,
+  .support-card:hover .support-ico-lg .si-heart { animation: si-beat 0.9s ease-in-out 1; }
+  .support-link:hover .si-sp, .support-link:focus-visible .si-sp,
+  .support-foot a:hover .si-sp, .support-foot a:focus-visible .si-sp,
+  .support-btn:hover .si-sp, .support-btn:focus-visible .si-sp,
+  .support-card:hover .si-sp { animation: si-twinkle 1.1s ease-in-out 1; }
+  .support-card:hover .si-sp.s2 { animation-delay: 0.18s; }
+  .support-card:hover .si-sp.s3 { animation-delay: 0.32s; }
+}
+@keyframes si-beat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.14); }
+  34% { transform: scale(0.98); }
+  50% { transform: scale(1.08); }
+  68% { transform: scale(1); }
+}
+@keyframes si-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  40% { transform: scale(1.45) rotate(18deg); opacity: 0.85; }
+  70% { transform: scale(0.9) rotate(0deg); opacity: 1; }
+}
+@media (max-width: 560px) {
+  .support-art { width: 4.2rem; height: 4.2rem; }
+  .support-art .support-ico-lg { width: 60px; height: 60px; }
+}
+
+/* ---------- closed-test detail pages ---------- */
+.app-sub { margin: 2.2rem 0 1rem; }
+.feature-list li { margin: 0.55rem 0; }
+.shots-note { margin: -0.4rem 0 0.8rem; color: var(--muted); font-size: 0.9rem; }
+.join-test {
+  margin-top: 2.4rem;
+  padding: 1.5rem 1.6rem 1.3rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(227, 196, 138, 0.3);
+  background: radial-gradient(ellipse 60% 120% at 0% 0%, rgba(227, 196, 138, 0.12), transparent 70%), var(--card);
+  scroll-margin-top: 5.5rem;
+}
+.join-head h2 { margin: 0.55rem 0 0.35rem; font-size: clamp(1.35rem, 2.4vw, 1.7rem); }
+.join-head p { margin: 0 0 1.1rem; color: var(--muted); }
+.join-steps { margin: 0; }
+.join-steps .step h3 { margin: 0.2rem 0 0.4rem; font-size: 1.1rem; }
+.join-more { margin: 0.4rem 0 0; font-size: 0.95rem; }
+.test-title-link { color: inherit; text-decoration: none; }
+.test-title-link:hover { color: var(--gold-2); text-decoration: underline; }
+:root[data-theme="light"] .join-test { background: radial-gradient(ellipse 60% 120% at 0% 0%, rgba(227, 196, 138, 0.28), transparent 70%), rgba(255, 253, 248, 0.92); border-color: rgba(125, 87, 18, 0.28); }
+@media (max-width: 560px) {
+  .join-test { padding: 1.2rem 1.1rem 1.1rem; }
+}
