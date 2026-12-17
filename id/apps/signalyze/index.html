@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signalyze — penganalisis Wi-Fi untuk Android: sinyal dan kanal</title>
+  <meta name="description" content="Penganalisis Wi-Fi untuk Android: kekuatan sinyal, kanal 2,4, 5, dan 6 GHz, jaringan di sekitar, keterisian kanal, uji latensi, dan survei jangkauan. Dalam pengujian tertutup.">
+    <meta name="author" content="Lunacode">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://lunacode.app/id/apps/signalyze/">
+  <link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/signalyze/">
+  <link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/signalyze/">
+  <link rel="alternate" hreflang="es" href="https://lunacode.app/es/apps/signalyze/">
+  <link rel="alternate" hreflang="de" href="https://lunacode.app/de/apps/signalyze/">
+  <link rel="alternate" hreflang="it" href="https://lunacode.app/it/apps/signalyze/">
+  <link rel="alternate" hreflang="pt" href="https://lunacode.app/pt/apps/signalyze/">
+  <link rel="alternate" hreflang="nl" href="https://lunacode.app/nl/apps/signalyze/">
+  <link rel="alternate" hreflang="pl" href="https://lunacode.app/pl/apps/signalyze/">
+  <link rel="alternate" hreflang="tr" href="https://lunacode.app/tr/apps/signalyze/">
+  <link rel="alternate" hreflang="id" href="https://lunacode.app/id/apps/signalyze/">
+  <link rel="alternate" hreflang="ru" href="https://lunacode.app/ru/apps/signalyze/">
+  <link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/signalyze/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lunacode">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_PT">
+  <meta property="og:locale:alternate" content="nl_NL">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:title" content="Signalyze — penganalisis Wi-Fi untuk Android: sinyal dan kanal">
+  <meta property="og:description" content="Penganalisis Wi-Fi untuk Android: kekuatan sinyal, kanal 2,4, 5, dan 6 GHz, jaringan di sekitar, keterisian kanal, uji latensi, dan survei jangkauan. Dalam pengujian tertutup.">
+  <meta property="og:url" content="https://lunacode.app/id/apps/signalyze/">
+  <meta property="og:image" content="https://lunacode.app/assets/og/signalyze-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Signalyze — Penganalisis Wi-Fi untuk Android — Lunacode">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Signalyze — penganalisis Wi-Fi untuk Android: sinyal dan kanal">
+  <meta name="twitter:description" content="Penganalisis Wi-Fi untuk Android: kekuatan sinyal, kanal 2,4, 5, dan 6 GHz, jaringan di sekitar, keterisian kanal, uji latensi, dan survei jangkauan. Dalam pengujian tertutup.">
+  <meta name="twitter:image" content="https://lunacode.app/assets/og/signalyze-en.jpg">
+  <meta name="twitter:image:alt" content="Signalyze — Penganalisis Wi-Fi untuk Android — Lunacode">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" sizes="180x180">
+    <script>
+  (function () {
+    var d = document.documentElement, t = null, v = null;
+    try { t = localStorage.getItem("lunacode-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+    d.setAttribute("data-theme", t);
+    try { v = localStorage.getItem("lunacode-apps-view"); } catch (e) {}
+    if (v === "list") d.setAttribute("data-view", "list");
+  })();
+  </script>
+  <link rel="preload" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=10">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://lunacode.app/id/apps/signalyze/#app",
+      "name": "Signalyze",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "url": "https://lunacode.app/id/apps/signalyze/",
+      "image": "https://lunacode.app/assets/og/signalyze-en.jpg",
+      "description": "Wi-Fi analyzer for Android: signal strength, 2.4, 5 and 6 GHz channels, nearby networks, channel occupancy, latency tests and coverage survey. In closed testing.",
+      "inLanguage": "id",
+      "publisher": {
+        "@id": "https://lunacode.app/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://lunacode.app/id/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Aplikasi",
+          "item": "https://lunacode.app/id/#apps"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Signalyze",
+          "item": "https://lunacode.app/id/apps/signalyze/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Langsung ke konten</a>
+  <div class="sky" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/id/" aria-label="Lunacode, beranda">
+        <picture>
+          <source type="image/webp" srcset="/assets/brand/lunacode-icon.webp">
+          <img class="logo-mark" src="/assets/brand/lunacode-icon.png" width="40" height="40" alt="">
+        </picture>
+        Lunacode
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
+        <span></span>
+      </button>
+      <nav class="nav" id="site-nav">
+        <a href="/id/#apps">Apps</a>
+        <a href="/id/closed-testing/">Testing</a>
+        <a href="/politique-de-confidentialite/#en">Privacy</a>
+        <a href="/id/legal-notice/">Legal notice</a>
+        <a href="/id/contact/">Contact</a>
+        <a class="support-link" href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsnav" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csnav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsnav)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csnav)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msnav)"/></svg><span>Support Lunacode</span></a>
+      </nav>
+      <details class="lang-switch">
+        <summary aria-label="Pilih bahasa: Bahasa Indonesia"><svg class="ls-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.7 3.8 9.2s-1.2 6.6-3.8 9.2c-2.6-2.6-3.8-5.7-3.8-9.2S9.4 5.4 12 2.8z"/></svg><span>ID</span></summary>
+        <ul>
+          <li><a href="/applications/signalyze/" hreflang="fr" lang="fr">Français</a></li>
+          <li><a href="/en/apps/signalyze/" hreflang="en" lang="en">English</a></li>
+          <li><a href="/es/apps/signalyze/" hreflang="es" lang="es">Español</a></li>
+          <li><a href="/de/apps/signalyze/" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/it/apps/signalyze/" hreflang="it" lang="it">Italiano</a></li>
+          <li><a href="/pt/apps/signalyze/" hreflang="pt" lang="pt">Português</a></li>
+          <li><a href="/nl/apps/signalyze/" hreflang="nl" lang="nl">Nederlands</a></li>
+          <li><a href="/pl/apps/signalyze/" hreflang="pl" lang="pl">Polski</a></li>
+          <li><a href="/tr/apps/signalyze/" hreflang="tr" lang="tr">Türkçe</a></li>
+          <li><a href="/id/apps/signalyze/" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a></li>
+          <li><a href="/ru/apps/signalyze/" hreflang="ru" lang="ru">Русский</a></li>
+        </ul>
+      </details>
+      <button class="theme-toggle" type="button" data-dark="Beralih ke tema gelap" data-light="Beralih ke tema terang" aria-label="Beralih ke tema terang" title="Beralih ke tema terang">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <nav class="breadcrumb wrap" aria-label="Jejak navigasi"><ol><li><a href="/id/">Beranda</a></li><li><a href="/id/#apps">Aplikasi</a></li><li aria-current="page">Signalyze</li></ol></nav>
+
+    <div class="wrap">
+      <section class="app-hero">
+        <div class="icon"><picture>
+  <source type="image/webp" srcset="/assets/icons/signalyze-256.webp 256w, /assets/icons/signalyze-512.webp 512w" sizes="7.2rem">
+  <img src="/assets/icons/signalyze-256.png" width="115" height="115" alt="Ikon Signalyze" decoding="async">
+</picture></div>
+        <div>
+          <p class="eyebrow">Aplikasi Android</p>
+          <h1>Signalyze: penganalisis Wi-Fi</h1>
+          <p class="lead">Penganalisis Wi-Fi: sinyal, kanal 2,4/5/6 GHz, jaringan di sekitar, pemburu sinyal. Tanpa iklan.</p>
+          <div class="meta">
+            <span class="chip chip-test">Pengujian tertutup</span>
+          </div>
+          <div class="hero-actions" style="margin-top:1.1rem">
+            <a class="btn btn-gold" href="#rejoindre">Ikuti pengujian</a>
+            <a class="btn btn-ghost" href="/politique-de-confidentialite/signalyze/#en">Kebijakan privasi Signalyze</a>
+          </div>
+    </div>
+      </section>
+      <p class="test-note" role="note"><svg class="test-note-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg><span>Aplikasi dalam pengujian: beberapa fitur mungkin masih berubah, dan aplikasi mungkin belum sama dengan versi final yang dirilis. Masukan Anda membantu kami memperbaikinya!</span></p>
+      <div class="prose">
+        <p>Signalyze mengubah ponsel Anda menjadi alat ukur Wi-Fi. Kekuatan sinyal, kanal, standar, kecepatan koneksi, jaringan di sekitar, kepadatan kanal: semua yang ditampilkan Android tentang Wi-Fi Anda, secara jelas dan real-time. Pengukuran Anda tidak pernah meninggalkan ponsel.</p>
+        <p>Gunakan untuk menemukan tempat terbaik bagi router Anda, memilih kanal yang paling sepi, menemukan ruangan dengan jangkauan buruk, atau memeriksa apakah suatu perangkat benar-benar menerima Wi-Fi 6 atau 7.</p>
+        <p><a href="/politique-de-confidentialite/signalyze/#en">Kebijakan privasi Signalyze</a></p>
+      </div>
+      <h2 class="app-sub">Fitur utama</h2>
+      <div class="prose">
+        <ul class="feature-list">
+          <li><strong>Dasbor koneksi</strong> — Indikator RSSI dalam dBm (atau %), jejak satu menit, SSID, BSSID, pita, frekuensi, kanal dan lebar kanal, standar yang terdeteksi (Wi-Fi 4, 5, 6, 6E, atau 7), kecepatan koneksi, dan keamanan.</li>
+          <li><strong>Jaringan di sekitar</strong> — Semua jaringan di sekitar Anda, pengurutan dan filter (2,4 / 5 / 6 GHz, Wi-Fi 6, 6E, 7, jaringan terbuka), pencarian, titik akses mesh yang dikelompokkan dalam satu jaringan, dan layar detail untuk setiap titik akses.</li>
+          <li><strong>Kanal 2,4, 5, dan 6 GHz</strong> — Tampilan spektrum setiap pita, keterisian kanal demi kanal, dan rekomendasi kanal terbaik, penanda DFS (radar) di 5 GHz dan kanal PSC di 6 GHz.</li>
+          <li><strong>Pemburu sinyal</strong> — Pelacakan RSSI langsung untuk menemukan tempat terbaik atau menemukan lokasi titik akses, dengan suara pencacah Geiger, getaran, panah tren, dan nilai minimum / rata-rata / maksimum.</li>
+          <li><strong>Alat</strong> — Uji latensi, jangkauan ruangan demi ruangan, kode QR Wi-Fi, dan riwayat lokal jaringan yang terhubung serta titik yang ditandai.</li>
+          <li><strong>Privasi diutamakan</strong> — Tanpa akun, tanpa iklan, tanpa pelacak. Pengukuran dan riwayat Anda tetap di ponsel.</li>
+        </ul>
+      </div>
+      <section class="join-test" id="rejoindre" aria-labelledby="rejoindre-title">
+        <div class="join-head">
+          <span class="chip chip-test">Pengujian tertutup</span>
+          <h2 id="rejoindre-title">Ikuti pengujian tertutup Signalyze</h2>
+          <p>Aplikasi ini sedang dalam pengujian tertutup di Google Play. Untuk menginstalnya, ikuti tiga langkah ini dengan akun Google yang Anda gunakan di ponsel Android Anda.</p>
+    </div>
+        <ol class="steps join-steps">
+          <li class="step">
+            <span class="step-n" aria-hidden="true">1</span>
+            <div>
+              <h3>Gabung ke Google Grup para penguji</h3>
+              <p>Grup <strong>lunacodeapp-test@googlegroups.com</strong> memberi akses ke pengujian tertutup semua aplikasi Lunacode.</p>
+              <a class="btn btn-gold" href="https://groups.google.com/g/lunacodeapp-test" target="_blank" rel="noopener noreferrer">Gabung ke grup</a>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">2</span>
+            <div>
+              <h3>Jadilah penguji Signalyze</h3>
+              <p>Buka tautan pengujian, setujui untuk menjadi penguji, lalu instal aplikasi dari Google Play. Tautan hanya berfungsi setelah Anda bergabung ke grup, dengan akun Google yang sama.</p>
+              <a class="btn btn-gold" href="https://play.google.com/apps/testing/com.lunacode.signalyze" target="_blank" rel="noopener noreferrer">Jadilah penguji</a>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-n" aria-hidden="true">3</span>
+            <div>
+              <h3>Instal Signalyze dari Google Play</h3>
+              <p>Setelah menjadi penguji, Anda juga dapat langsung membuka halaman aplikasi di Google Play.</p>
+              <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.lunacode.signalyze" target="_blank" rel="noopener noreferrer">Buka halaman Google Play</a>
+            </div>
+          </li>
+        </ol>
+        <p class="join-more"><a href="/id/closed-testing/#signalyze">Lihat prosedur lengkap dan semua aplikasi dalam pengujian →</a></p>
+      </section>
+      <h2 class="app-sub">Tangkapan layar</h2>
+      <div class="shots">
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-01.webp" alt="Signalyze: dasbor koneksi Wi-Fi dengan indikator sinyal." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Dasbor</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-02.webp" alt="Signalyze: daftar jaringan Wi-Fi di sekitar." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Jaringan di sekitar</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-03.webp" alt="Signalyze: tampilan kanal Wi-Fi." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Kanal</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-04.webp" alt="Signalyze: pemburu sinyal." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Pemburu sinyal</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-05.webp" alt="Signalyze: uji latensi." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Latensi</figcaption>
+</figure>
+<figure>
+  <div class="shot">
+    <img src="/assets/screens/signalyze/en-06.webp" alt="Signalyze: riwayat." loading="lazy" decoding="async" width="540" height="960">
+  </div>
+  <figcaption>Riwayat</figcaption>
+</figure>
+      </div>
+      <div class="note">Signalyze (paket <code>com.lunacode.signalyze</code>) sedang dalam pengujian tertutup di Google Play. <a href="/politique-de-confidentialite/signalyze/#en">Kebijakan privasi Signalyze</a></div>
+    </div>
+    <section class="other-apps" aria-labelledby="autres-applications">
+      <div class="wrap">
+        <h2 id="autres-applications" class="app-sub">Aplikasi lain</h2>
+        <ul class="other-apps-list">
+        <li><a class="other-app" href="/id/apps/apnea-one/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/apnea-one-256.webp 256w, /assets/icons/apnea-one-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/apnea-one-256.png" width="52" height="52" alt="Ikon APNEA ONE" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">APNEA ONE</span><span class="other-app-tag">Latihan freediving dan apnea</span></span>
+          <span class="chip">Di Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/id/apps/cardiomon/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/cardiomon-256.webp 256w, /assets/icons/cardiomon-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/cardiomon-256.png" width="52" height="52" alt="Ikon CardioMon" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">CardioMon</span><span class="other-app-tag">Pemantauan jantung dan oksimeter</span></span>
+          <span class="chip">Di Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/id/apps/nutriatlas/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/nutriatlas-256.webp?v=2 256w, /assets/icons/nutriatlas-512.webp?v=2 512w" sizes="3.2rem">
+  <img src="/assets/icons/nutriatlas-256.png?v=2" width="52" height="52" alt="Ikon NutriAtlas" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">NutriAtlas</span><span class="other-app-tag">Atlas nutrisi dan makanan</span></span>
+          <span class="chip chip-test">Pengujian tertutup</span>
+        </a></li>
+        <li><a class="other-app" href="/id/apps/lucidoxa/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/lucidoxa-256.webp 256w, /assets/icons/lucidoxa-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/lucidoxa-256.png" width="52" height="52" alt="Ikon Lucidoxa" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Lucidoxa</span><span class="other-app-tag">Kutipan, pemikiran, dan peribahasa</span></span>
+          <span class="chip">Di Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/id/apps/onlyfacts/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/onlyfacts-256.webp 256w, /assets/icons/onlyfacts-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/onlyfacts-256.png" width="52" height="52" alt="Ikon OnlyFacts" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">OnlyFacts</span><span class="other-app-tag">Pengetahuan umum dan fakta bersumber</span></span>
+          <span class="chip">Di Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/id/apps/illusio/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/illusio-256.webp 256w, /assets/icons/illusio-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/illusio-256.png" width="52" height="52" alt="Ikon Illusio" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Illusio</span><span class="other-app-tag">Ilusi optik dan 3D</span></span>
+          <span class="chip chip-test">Pengujian tertutup</span>
+        </a></li>
+        <li><a class="other-app" href="/id/apps/pixoscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/pixoscope-256.webp 256w, /assets/icons/pixoscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/pixoscope-256.png" width="52" height="52" alt="Ikon Pixoscope" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Pixoscope</span><span class="other-app-tag">Diagnostik layar Android</span></span>
+          <span class="chip chip-test">Pengujian tertutup</span>
+        </a></li>
+        <li><a class="other-app" href="/id/apps/sensorscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/sensorscope-256.webp 256w, /assets/icons/sensorscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/sensorscope-256.png" width="52" height="52" alt="Ikon SensorScope" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">SensorScope</span><span class="other-app-tag">Sensor ponsel Android</span></span>
+          <span class="chip chip-test">Pengujian tertutup</span>
+        </a></li>
+        </ul>
+        <p class="other-apps-more"><a href="/id/#apps">Lihat semua aplikasi Lunacode →</a></p>
+      </div>
+    </section>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <strong>Lunacode</strong>
+        <p>Aplikasi Android yang dibuat dengan cermat untuk penggunaan sehari-hari.</p>
+        <p class="tiny"><a href="/id/contact/">Kontak</a></p>
+        <p class="tiny support-foot"><a href="https://www.paypal.com/paypalme/lunacode" target="_blank" rel="noopener"><svg class="support-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="gsfoot" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".38" stop-color="#f0d28f"/><stop offset=".72" stop-color="#d9ae5e"/><stop offset="1" stop-color="#a8762a"/></linearGradient><linearGradient id="msfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e3"/><stop offset=".5" stop-color="#f3d99a"/><stop offset="1" stop-color="#c9983f"/></linearGradient><linearGradient id="csfoot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a16"/><stop offset="1" stop-color="#5a360a"/></linearGradient></defs><path class="si-heart" d="M12 20.6C11.6 20.35 3.1 15.2 3.1 9.55 3.1 6.55 5.35 4.3 8.05 4.3c1.65 0 3.1.82 3.95 2.12.85-1.3 2.3-2.12 3.95-2.12 2.7 0 4.95 2.25 4.95 5.25 0 5.65-8.5 10.8-8.9 11.05z" fill="url(#gsfoot)"/><path class="si-moon" d="M16.1 6.1a3.05 3.05 0 1 0 1.55 5.35 3.75 3.75 0 0 1-1.55-5.35z" fill="url(#csfoot)"/><path class="si-sp s1" d="M20.3 1.5Q20.832 2.868 22.2 3.4Q20.832 3.932 20.3 5.3Q19.768 3.932 18.4 3.4Q19.768 2.868 20.3 1.5z" fill="url(#msfoot)"/></svg><span>Dukung Lunacode</span></a></p>
+      </div>
+      <div>
+        <strong>Aplikasi</strong>
+        <ul>
+          <li><a href="/id/apps/lucidoxa/">Lucidoxa</a></li>
+<li><a href="/id/apps/apnea-one/">APNEA ONE</a></li>
+<li><a href="/id/apps/onlyfacts/">OnlyFacts</a></li>
+<li><a href="/id/apps/cardiomon/">CardioMon</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Informasi</strong>
+        <ul>
+          <li><a href="/politique-de-confidentialite/#en">Kebijakan privasi</a></li>
+<li><a href="/id/closed-testing/">Ikuti pengujian tertutup</a></li>
+<li><a href="/id/legal-notice/">Pemberitahuan hukum</a></li>
+<li><a href="/id/contact/">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/config.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>
