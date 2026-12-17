@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OnlyFacts : Culture générale — Lunacode</title>
-  <meta name="description" content="Des faits vrais, sourcés et surprenants. OnlyFacts est disponible sur Google Play.">
+  <title>OnlyFacts — culture générale, faits vrais et sourcés, Android</title>
+  <meta name="description" content="Application Android gratuite de culture générale : des faits vrais, sourcés et surprenants à découvrir un à un, à enregistrer, partager ou écouter.">
   <meta name="author" content="Lunacode">
   <meta name="theme-color" content="#07090f">
   <link rel="canonical" href="https://lunacode.app/applications/onlyfacts/">
@@ -14,16 +14,19 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lunacode">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="OnlyFacts : Culture générale — Lunacode">
-  <meta property="og:description" content="Des faits vrais, sourcés et surprenants. OnlyFacts est disponible sur Google Play.">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="OnlyFacts — culture générale, faits vrais et sourcés, Android">
+  <meta property="og:description" content="Application Android gratuite de culture générale : des faits vrais, sourcés et surprenants à découvrir un à un, à enregistrer, partager ou écouter.">
   <meta property="og:url" content="https://lunacode.app/applications/onlyfacts/">
-  <meta property="og:image" content="https://lunacode.app/assets/brand/og.jpg">
+  <meta property="og:image" content="https://lunacode.app/assets/og/onlyfacts-fr.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OnlyFacts — Culture générale, faits sourcés — Lunacode">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OnlyFacts : Culture générale — Lunacode">
-  <meta name="twitter:description" content="Des faits vrais, sourcés et surprenants. OnlyFacts est disponible sur Google Play.">
-  <meta name="twitter:image" content="https://lunacode.app/assets/brand/og.jpg">
+  <meta name="twitter:title" content="OnlyFacts — culture générale, faits vrais et sourcés, Android">
+  <meta name="twitter:description" content="Application Android gratuite de culture générale : des faits vrais, sourcés et surprenants à découvrir un à un, à enregistrer, partager ou écouter.">
+  <meta name="twitter:image" content="https://lunacode.app/assets/og/onlyfacts-fr.jpg">
+  <meta name="twitter:image:alt" content="OnlyFacts — Culture générale, faits sourcés — Lunacode">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
@@ -40,28 +43,59 @@
     if (v === "list") d.setAttribute("data-view", "list");
   })();
   </script>
-  <link rel="stylesheet" href="/css/site.css?v=8">
+  <link rel="preload" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=9">
   
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "OnlyFacts",
-  "operatingSystem": "Android",
-  "applicationCategory": "EducationalApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "EUR"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Lunacode",
-    "url": "https://lunacode.app/"
-  },
-  "url": "https://lunacode.app/applications/onlyfacts/",
-  "image": "https://lunacode.app/assets/icons/onlyfacts-512.webp",
-  "description": "Des faits vrais, sourcés et surprenants. OnlyFacts est disponible sur Google Play."
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "@id": "https://lunacode.app/applications/onlyfacts/#app",
+      "name": "OnlyFacts",
+      "operatingSystem": "Android",
+      "applicationCategory": "EducationalApplication",
+      "url": "https://lunacode.app/applications/onlyfacts/",
+      "image": "https://lunacode.app/assets/og/onlyfacts-fr.jpg",
+      "description": "Application Android gratuite de culture générale : des faits vrais, sourcés et surprenants à découvrir un à un, à enregistrer, partager ou écouter.",
+      "inLanguage": "fr",
+      "publisher": {
+        "@id": "https://lunacode.app/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.lunacode.OnlyFacts",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.lunacode.OnlyFacts"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://lunacode.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Applications",
+          "item": "https://lunacode.app/#applications"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "OnlyFacts",
+          "item": "https://lunacode.app/applications/onlyfacts/"
+        }
+      ]
+    }
+  ]
 }
   </script>
 </head>
@@ -96,6 +130,7 @@
     </div>
   </header>
   <main id="main">
+    <nav class="breadcrumb wrap" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li><li><a href="/#applications">Applications</a></li><li aria-current="page">OnlyFacts</li></ol></nav>
 
     <div class="wrap">
       <section class="app-hero">
@@ -112,10 +147,10 @@
           </div>
           <div class="hero-actions" style="margin-top:1.1rem">
             <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.lunacode.OnlyFacts" rel="noopener noreferrer" title="OnlyFacts sur Google Play">
-  <img src="/assets/badges/google-play-fr.png" alt="Disponible sur Google Play" height="50">
+  <img src="/assets/badges/google-play-fr.png" alt="Disponible sur Google Play" width="129" height="50">
 </a>
           </div>
-        </div>
+    </div>
       </section>
       <div class="prose">
         <p>OnlyFacts rassemble des anecdotes surprenantes — sciences, histoire, nature, animaux, espace, technologie, culture, société — toujours vraies, et accompagnées de leurs sources. Environ 650 faits sont proposés dans l’application.</p>
@@ -126,35 +161,108 @@
       <h2 style="margin: 2.2rem 0 1rem;">Aperçus</h2>
       <div class="shots"><figure>
   <div class="shot">
-    <img src="/assets/screens/onlyfacts/01-fait.webp" alt="Fait du jour dans OnlyFacts, thème clair." loading="lazy" decoding="async" width="720">
+    <img src="/assets/screens/onlyfacts/01-fait.webp" alt="Fait du jour dans OnlyFacts, thème clair." loading="lazy" decoding="async" width="720" height="1440">
   </div>
   <figcaption>Un fait</figcaption>
 </figure>
 <figure>
   <div class="shot">
-    <img src="/assets/screens/onlyfacts/02-fait-sombre.webp" alt="Fait du jour dans OnlyFacts, thème sombre." loading="lazy" decoding="async" width="720">
+    <img src="/assets/screens/onlyfacts/02-fait-sombre.webp" alt="Fait du jour dans OnlyFacts, thème sombre." loading="lazy" decoding="async" width="720" height="1440">
   </div>
   <figcaption>Thème sombre</figcaption>
 </figure>
 <figure>
   <div class="shot">
-    <img src="/assets/screens/onlyfacts/03-categories.webp" alt="Catégories et tags dans OnlyFacts." loading="lazy" decoding="async" width="720">
+    <img src="/assets/screens/onlyfacts/03-categories.webp" alt="Catégories et tags dans OnlyFacts." loading="lazy" decoding="async" width="720" height="1440">
   </div>
   <figcaption>Catégories</figcaption>
 </figure>
 <figure>
   <div class="shot">
-    <img src="/assets/screens/onlyfacts/04-sources.webp" alt="Sources d’un fait dans OnlyFacts." loading="lazy" decoding="async" width="720">
+    <img src="/assets/screens/onlyfacts/04-sources.webp" alt="Sources d’un fait dans OnlyFacts." loading="lazy" decoding="async" width="720" height="1440">
   </div>
   <figcaption>Sources</figcaption>
 </figure>
 <figure>
   <div class="shot">
-    <img src="/assets/screens/onlyfacts/05-favoris.webp" alt="Favoris dans OnlyFacts." loading="lazy" decoding="async" width="720">
+    <img src="/assets/screens/onlyfacts/05-favoris.webp" alt="Favoris dans OnlyFacts." loading="lazy" decoding="async" width="720" height="1440">
   </div>
   <figcaption>Favoris</figcaption>
 </figure></div>
     </div>
+    <section class="other-apps" aria-labelledby="autres-applications">
+      <div class="wrap">
+        <h2 id="autres-applications" class="app-sub">Autres applications</h2>
+        <ul class="other-apps-list">
+        <li><a class="other-app" href="/applications/apnea-one/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/apnea-one-256.webp 256w, /assets/icons/apnea-one-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/apnea-one-256.png" width="52" height="52" alt="Icône APNEA ONE" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">APNEA ONE</span><span class="other-app-tag">Apnée et freediving</span></span>
+          <span class="chip">Sur Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/applications/cardiomon/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/cardiomon-256.webp 256w, /assets/icons/cardiomon-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/cardiomon-256.png" width="52" height="52" alt="Icône CardioMon" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">CardioMon</span><span class="other-app-tag">Suivi cardiaque et oxymètre</span></span>
+          <span class="chip">Sur Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/applications/nutriatlas/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/nutriatlas-256.webp?v=2 256w, /assets/icons/nutriatlas-512.webp?v=2 512w" sizes="3.2rem">
+  <img src="/assets/icons/nutriatlas-256.png?v=2" width="52" height="52" alt="Icône NutriAtlas" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">NutriAtlas</span><span class="other-app-tag">Atlas des nutriments</span></span>
+          <span class="chip chip-test">En test fermé</span>
+        </a></li>
+        <li><a class="other-app" href="/applications/lucidoxa/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/lucidoxa-256.webp 256w, /assets/icons/lucidoxa-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/lucidoxa-256.png" width="52" height="52" alt="Icône Lucidoxa" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Lucidoxa</span><span class="other-app-tag">Citations, pensées et proverbes</span></span>
+          <span class="chip">Sur Google Play</span>
+        </a></li>
+        <li><a class="other-app" href="/applications/illusio/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/illusio-256.webp 256w, /assets/icons/illusio-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/illusio-256.png" width="52" height="52" alt="Icône Illusio" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Illusio</span><span class="other-app-tag">Illusions d’optique et 3D</span></span>
+          <span class="chip chip-test">En test fermé</span>
+        </a></li>
+        <li><a class="other-app" href="/applications/pixoscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/pixoscope-256.webp 256w, /assets/icons/pixoscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/pixoscope-256.png" width="52" height="52" alt="Icône Pixoscope" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Pixoscope</span><span class="other-app-tag">Diagnostic écran Android</span></span>
+          <span class="chip chip-test">En test fermé</span>
+        </a></li>
+        <li><a class="other-app" href="/applications/signalyze/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/signalyze-256.webp 256w, /assets/icons/signalyze-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/signalyze-256.png" width="52" height="52" alt="Icône Signalyze" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">Signalyze</span><span class="other-app-tag">Analyseur Wi-Fi Android</span></span>
+          <span class="chip chip-test">En test fermé</span>
+        </a></li>
+        <li><a class="other-app" href="/applications/sensorscope/">
+          <picture>
+  <source type="image/webp" srcset="/assets/icons/sensorscope-256.webp 256w, /assets/icons/sensorscope-512.webp 512w" sizes="3.2rem">
+  <img src="/assets/icons/sensorscope-256.png" width="52" height="52" alt="Icône SensorScope" loading="lazy" decoding="async">
+</picture>
+          <span class="other-app-text"><span class="other-app-name">SensorScope</span><span class="other-app-tag">Capteurs du téléphone Android</span></span>
+          <span class="chip chip-test">En test fermé</span>
+        </a></li>
+        </ul>
+        <p class="other-apps-more"><a href="/#applications">Voir toutes les applications Lunacode →</a></p>
+      </div>
+    </section>
+
     
   </main>
   <footer class="site-footer">
@@ -185,7 +293,7 @@
       </div>
     </div>
   </footer>
-  <script src="/js/config.js"></script>
-  <script src="/js/site.js"></script>
+  <script src="/js/config.js" defer></script>
+  <script src="/js/site.js" defer></script>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lunacode — Applications Android</title>
-  <meta name="description" content="Lunacode conçoit des applications Android soignées, utiles au quotidien et respectueuses de vos données.">
+  <title>Lunacode — applications Android gratuites, soignées et privées</title>
+  <meta name="description" content="Découvrez les applications Android Lunacode : santé, apnée, culture générale, citations, diagnostic d’écran, Wi-Fi et capteurs. Souvent hors ligne, sans compte.">
   <meta name="author" content="Lunacode">
   <meta name="theme-color" content="#07090f">
   <link rel="canonical" href="https://lunacode.app/">
@@ -14,16 +14,19 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lunacode">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Lunacode — Applications Android">
-  <meta property="og:description" content="Lunacode conçoit des applications Android soignées, utiles au quotidien et respectueuses de vos données.">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Lunacode — applications Android gratuites, soignées et privées">
+  <meta property="og:description" content="Découvrez les applications Android Lunacode : santé, apnée, culture générale, citations, diagnostic d’écran, Wi-Fi et capteurs. Souvent hors ligne, sans compte.">
   <meta property="og:url" content="https://lunacode.app/">
   <meta property="og:image" content="https://lunacode.app/assets/brand/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lunacode — applications Android">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lunacode — Applications Android">
-  <meta name="twitter:description" content="Lunacode conçoit des applications Android soignées, utiles au quotidien et respectueuses de vos données.">
+  <meta name="twitter:title" content="Lunacode — applications Android gratuites, soignées et privées">
+  <meta name="twitter:description" content="Découvrez les applications Android Lunacode : santé, apnée, culture générale, citations, diagnostic d’écran, Wi-Fi et capteurs. Souvent hors ligne, sans compte.">
   <meta name="twitter:image" content="https://lunacode.app/assets/brand/og.jpg">
+  <meta name="twitter:image:alt" content="Lunacode — applications Android">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/brand/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
@@ -40,18 +43,44 @@
     if (v === "list") d.setAttribute("data-view", "list");
   })();
   </script>
-  <link rel="stylesheet" href="/css/site.css?v=8">
+  <link rel="preload" href="/assets/fonts/QGYvz_MVcBeNP4NJtEtq.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" type="image/webp" href="/assets/brand/lunacode-banner-1280.webp" imagesrcset="/assets/brand/lunacode-banner-1280.webp 1280w, /assets/brand/lunacode-banner-1920.webp 1920w, /assets/brand/lunacode-banner-2560.webp 2560w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="/css/site.css?v=9">
   
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Lunacode",
-  "url": "https://lunacode.app/",
-  "logo": "https://lunacode.app/assets/brand/icon-512.png",
-  "email": "Lunacode.dev@proton.me",
-  "sameAs": [
-    "https://github.com/Lunacodedev"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://lunacode.app/#organization",
+      "name": "Lunacode",
+      "url": "https://lunacode.app/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://lunacode.app/assets/brand/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "email": "Lunacode.dev@proton.me",
+      "sameAs": [
+        "https://github.com/Lunacodedev"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://lunacode.app/#website",
+      "name": "Lunacode",
+      "url": "https://lunacode.app/",
+      "inLanguage": [
+        "fr",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://lunacode.app/#organization"
+      }
+    }
   ]
 }
   </script>
@@ -92,7 +121,7 @@
         <div class="hero-bg" aria-hidden="true">
           <picture>
             <source type="image/webp" srcset="/assets/brand/lunacode-banner-1280.webp 1280w, /assets/brand/lunacode-banner-1920.webp 1920w, /assets/brand/lunacode-banner-2560.webp 2560w" sizes="100vw">
-            <img src="/assets/brand/lunacode-banner-1920.jpg" srcset="/assets/brand/lunacode-banner-1280.jpg 1280w, /assets/brand/lunacode-banner-1920.jpg 1920w, /assets/brand/lunacode-banner-2560.jpg 2560w" sizes="100vw" width="1920" height="1080" alt="" decoding="async">
+            <img src="/assets/brand/lunacode-banner-1920.jpg" srcset="/assets/brand/lunacode-banner-1280.jpg 1280w, /assets/brand/lunacode-banner-1920.jpg 1920w, /assets/brand/lunacode-banner-2560.jpg 2560w" sizes="100vw" width="1920" height="1080" alt="" decoding="async" fetchpriority="high">
           </picture>
           <div class="hero-shade"></div>
         </div>
@@ -313,7 +342,7 @@
       </div>
     </div>
   </footer>
-  <script src="/js/config.js"></script>
-  <script src="/js/site.js"></script>
+  <script src="/js/config.js" defer></script>
+  <script src="/js/site.js" defer></script>
 </body>
 </html>

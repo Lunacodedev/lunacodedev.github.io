@@ -1,39 +1,255 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lunacode.app/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/applications/lucidoxa/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/applications/apnea-one/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://lunacode.app/applications/onlyfacts/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/applications/cardiomon/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/applications/pixoscope/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://lunacode.app/applications/signalyze/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://lunacode.app/applications/sensorscope/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://lunacode.app/applications/nutriatlas/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://lunacode.app/applications/illusio/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://lunacode.app/politique-de-confidentialite/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/mentions-legales/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://lunacode.app/contact/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://lunacode.app/en/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/en/apps/lucidoxa/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/en/apps/apnea-one/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://lunacode.app/en/apps/onlyfacts/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/en/apps/cardiomon/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/en/apps/pixoscope/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://lunacode.app/en/apps/signalyze/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://lunacode.app/en/apps/sensorscope/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://lunacode.app/en/apps/nutriatlas/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://lunacode.app/en/apps/illusio/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://lunacode.app/en/legal-notice/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://lunacode.app/en/contact/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://lunacode.app/politique-de-confidentialite/apnea-one/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/politique-de-confidentialite/cardiomon/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/politique-de-confidentialite/lucidoxa/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/politique-de-confidentialite/onlyfacts/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/politique-de-confidentialite/pixoscope/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/politique-de-confidentialite/signalyze/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/politique-de-confidentialite/sensorscope/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/politique-de-confidentialite/nutriatlas/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/tests-fermes/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/en/closed-testing/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://lunacode.app/politique-de-confidentialite/illusio/</loc><lastmod>2026-12-17</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://lunacode.app/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/applications/lucidoxa/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/lucidoxa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/lucidoxa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/lucidoxa/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/applications/apnea-one/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/apnea-one/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/apnea-one/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/apnea-one/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/applications/onlyfacts/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/onlyfacts/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/onlyfacts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/onlyfacts/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/applications/cardiomon/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/cardiomon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/cardiomon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/cardiomon/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/applications/pixoscope/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/pixoscope/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/pixoscope/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/pixoscope/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/applications/signalyze/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/signalyze/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/signalyze/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/signalyze/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/applications/sensorscope/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/sensorscope/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/sensorscope/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/sensorscope/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/applications/nutriatlas/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/nutriatlas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/nutriatlas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/nutriatlas/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/applications/illusio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/illusio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/illusio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/illusio/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/politique-de-confidentialite/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/#en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/mentions-legales/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/mentions-legales/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/mentions-legales/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/contact/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/contact/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/apps/lucidoxa/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/lucidoxa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/lucidoxa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/lucidoxa/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/apps/apnea-one/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/apnea-one/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/apnea-one/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/apnea-one/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/apps/onlyfacts/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/onlyfacts/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/onlyfacts/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/onlyfacts/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/apps/cardiomon/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/cardiomon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/cardiomon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/cardiomon/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/apps/pixoscope/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/pixoscope/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/pixoscope/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/pixoscope/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/apps/signalyze/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/signalyze/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/signalyze/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/signalyze/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/apps/sensorscope/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/sensorscope/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/sensorscope/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/sensorscope/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/apps/nutriatlas/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/nutriatlas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/nutriatlas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/nutriatlas/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/apps/illusio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/applications/illusio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/apps/illusio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/applications/illusio/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/legal-notice/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/mentions-legales/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/legal-notice/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/mentions-legales/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/contact/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/contact/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/politique-de-confidentialite/apnea-one/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/apnea-one/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/apnea-one/#en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/apnea-one/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/politique-de-confidentialite/cardiomon/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/cardiomon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/cardiomon/#en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/cardiomon/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/politique-de-confidentialite/lucidoxa/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/lucidoxa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/lucidoxa/#en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/lucidoxa/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/politique-de-confidentialite/onlyfacts/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/onlyfacts/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/onlyfacts/#en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/onlyfacts/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/politique-de-confidentialite/pixoscope/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/pixoscope/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/pixoscope/#en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/pixoscope/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/politique-de-confidentialite/signalyze/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/signalyze/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/signalyze/#en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/signalyze/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/politique-de-confidentialite/sensorscope/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/sensorscope/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/sensorscope/#en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/sensorscope/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/politique-de-confidentialite/nutriatlas/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/nutriatlas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/nutriatlas/#en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/nutriatlas/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/tests-fermes/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/tests-fermes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/closed-testing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/tests-fermes/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/en/closed-testing/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/tests-fermes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/en/closed-testing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/tests-fermes/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/politique-de-confidentialite/illusio/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/illusio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/illusio/#en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/illusio/"/>
+  </url>
 </urlset>
