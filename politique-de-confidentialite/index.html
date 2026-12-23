@@ -113,6 +113,7 @@
             <li><a href="/politique-de-confidentialite/pixoscope/">Pixoscope</a> <a class="toc-jump" href="#pixoscope">§ sur cette page</a></li>
             <li><a href="/politique-de-confidentialite/signalyze/">Signalyze</a> <a class="toc-jump" href="#signalyze">§ sur cette page</a></li>
             <li><a href="/politique-de-confidentialite/sensorscope/">SensorScope</a> <a class="toc-jump" href="#sensorscope">§ sur cette page</a></li>
+            <li><a href="/politique-de-confidentialite/spectrogram/">Spectrogram</a> <a class="toc-jump" href="#spectrogram">§ sur cette page</a></li>
           </ul>
         </div>
       </div>
@@ -418,6 +419,24 @@
     <p><strong>Exceptions aux principes communs :</strong> contrairement à la règle générale de la section 3, l’application ne participe pas à la sauvegarde automatique d’Android ni au transfert d’appareil à appareil. Contrairement à la règle générale de la section 5, elle est destinée aux enfants de 3 à 12 ans, sans collecter de données personnelles.</p>
     <p><strong>Contact :</strong> pour toute question relative à Fablevia ou à cette politique, écrivez à <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
 
+    <h3 id="spectrogram">Spectrogram</h3>
+    <p><strong>Identifiant Android :</strong> <code>com.lunacode.spectrogram</code></p>
+    <p>Spectrogram est un analyseur audio Android : il affiche en temps réel le spectre et le spectrogramme du son, permet d’enregistrer de l’audio à votre demande, d’annoter les résultats et d’exporter des fichiers. Tout le traitement du signal (DSP, FFT et classification YAMNet) s’exécute <strong>uniquement sur l’appareil</strong>.</p>
+    <p><strong>Données collectées :</strong> aucune par Lunacode. Aucun compte Lunacode n’est créé. L’application ne contient ni publicité, ni outil d’analyse d’audience, ni kit de suivi. Aucun audio, aucune métadonnée de lecture et aucun export n’est envoyé à Lunacode ni à un serveur tiers.</p>
+    <p><strong>Stockage local :</strong> les enregistrements, préréglages, annotations et exports (WAV, PNG, CSV, PDF, HTML, MP4) restent sur votre appareil, sauf si vous choisissez explicitement de les partager ou de les exporter. Vous pouvez les supprimer en effaçant les données de l’application dans les réglages d’Android, ou en désinstallant l’application.</p>
+    <p><strong>Permissions :</strong></p>
+    <ul>
+      <li><strong>Microphone</strong> (<code>RECORD_AUDIO</code>, <code>FOREGROUND_SERVICE_MICROPHONE</code>) : utilisé uniquement pour l’analyse spectrale et le spectrogramme en temps réel, ainsi que pour l’enregistrement audio que vous lancez. Le traitement DSP, FFT et YAMNet s’exécute à 100 % localement sur l’appareil. Aucun audio n’est envoyé à Lunacode ni à un serveur tiers.</li>
+      <li><strong>Capture audio interne</strong> (<code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>, facultative) : utilisée uniquement si vous autorisez explicitement Android MediaProjection pour analyser l’audio d’une autre application. Cet audio est traité uniquement sur l’appareil.</li>
+      <li><strong>Traitement média au premier plan et notifications</strong> (<code>FOREGROUND_SERVICE_MEDIA_PROCESSING</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>, <code>POST_NOTIFICATIONS</code>) : permettent de maintenir de façon fiable la capture audio ou les exports vidéo et de rapports, et d’afficher des notifications d’état.</li>
+      <li><strong>Écoute des notifications</strong> (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>, strictement facultative) : utilisée uniquement si vous accordez explicitement cet accès dans les réglages d’Android, pour détecter les métadonnées du média en cours de lecture. Ces informations ne sont jamais transmises hors de l’appareil.</li>
+      <li><strong>Achats intégrés</strong> (<code>com.android.vending.BILLING</code>) : achat unique de Spectrogram Pro (<code>spectrogram_pro</code>) via Google Play Billing.</li>
+    </ul>
+    <p><strong>Achats intégrés :</strong> Spectrogram Pro (achat unique, identifiant <code>spectrogram_pro</code>) est proposé via Google Play Billing. Le paiement est traité exclusivement par Google Play Billing. Lunacode ne reçoit ni ne conserve les informations de votre carte bancaire ni vos données de facturation. Les traitements effectués par Google relèvent de ses propres politiques : <a href="https://policies.google.com/privacy?hl=fr">Politique de confidentialité de Google</a>.</p>
+    <p><strong>Liens et actions externes, uniquement si vous les déclenchez :</strong> le partage ou l’export d’un enregistrement ou d’un rapport (WAV, PNG, CSV, PDF, HTML, MP4) passe par le sélecteur de fichiers ou le menu de partage d’Android, vers l’emplacement ou l’application que vous choisissez. Lunacode n’a pas accès au contenu que vous partagez.</p>
+    <p><strong>Exceptions aux principes communs :</strong> aucune donnée n’est collectée par Lunacode. Les paiements éventuels sont traités par Google Play, pas par Lunacode.</p>
+    <p><strong>Contact :</strong> pour toute question relative à Spectrogram ou à cette politique, écrivez à <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
+
     <div class="template">
       <h3 id="gabarit">Gabarit pour une nouvelle application</h3>
       <p><em>Dupliquez cette sous-section pour chaque nouvelle application, puis remplacez les mentions entre crochets. Supprimez les lignes qui ne s’appliquent pas, et indiquez clairement toute exception aux principes communs.</em></p>
@@ -462,6 +481,7 @@
             <li><a href="/politique-de-confidentialite/pixoscope/#en">Pixoscope</a> <a class="toc-jump" href="#pixoscope-en">§ on this page</a></li>
             <li><a href="/politique-de-confidentialite/signalyze/#en">Signalyze</a> <a class="toc-jump" href="#signalyze-en">§ on this page</a></li>
             <li><a href="/politique-de-confidentialite/sensorscope/#en">SensorScope</a> <a class="toc-jump" href="#sensorscope-en">§ on this page</a></li>
+            <li><a href="/politique-de-confidentialite/spectrogram/#en">Spectrogram</a> <a class="toc-jump" href="#spectrogram-en">§ on this page</a></li>
           </ul>
         </div>
       </div>
@@ -766,6 +786,24 @@
     <p><strong>Children:</strong> Fablevia is designed for children aged 3 to 12 and their families, and complies with the Google Play Families Policy. Unlike the general rule in section 5, this app is therefore aimed at children, including children under 13. Lunacode does not collect any personal data from children; the app contains no third-party advertising, no tracking and no profiling. Reading profiles and the parental PIN stay on the device. Parents can send their questions to <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
     <p><strong>Exceptions to the common principles:</strong> unlike the general rule in section 3, this app does not take part in Android automatic backup or device-to-device transfer. Unlike the general rule in section 5, it is aimed at children aged 3 to 12, without collecting any personal data.</p>
     <p><strong>Contact:</strong> for any question about Fablevia or this policy, write to <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
+
+    <h3 id="spectrogram-en">Spectrogram</h3>
+    <p><strong>Android package name:</strong> <code>com.lunacode.spectrogram</code></p>
+    <p>Spectrogram is an Android audio analyzer: it displays the sound spectrum and spectrogram in real time, lets you record audio when you choose, annotate the results and export files. All signal processing (DSP, FFT and YAMNet classification) runs <strong>only on the device</strong>.</p>
+    <p><strong>Data collected:</strong> none by Lunacode. No Lunacode account is created. The app contains no advertising, no analytics software and no tracking SDK. No audio, playback metadata or export is sent to Lunacode or to any third-party server.</p>
+    <p><strong>Local storage:</strong> recordings, presets, annotations and exports (WAV, PNG, CSV, PDF, HTML, MP4) stay on your device unless you explicitly share or export them. You can delete them by clearing the app’s data in Android settings, or by uninstalling the app.</p>
+    <p><strong>Permissions:</strong></p>
+    <ul>
+      <li><strong>Microphone</strong> (<code>RECORD_AUDIO</code>, <code>FOREGROUND_SERVICE_MICROPHONE</code>): used solely for real-time spectral and spectrogram analysis, and for audio recording that you start. DSP, FFT and YAMNet processing runs 100% locally on the device. No audio is sent to Lunacode or to any third-party server.</li>
+      <li><strong>Internal audio capture</strong> (<code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>, optional): used only when you explicitly authorize Android MediaProjection to analyze audio from another app. That audio is processed locally only.</li>
+      <li><strong>Foreground media processing and notifications</strong> (<code>FOREGROUND_SERVICE_MEDIA_PROCESSING</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>, <code>POST_NOTIFICATIONS</code>): used to keep audio capture or video and report exports running reliably, and to show status notifications.</li>
+      <li><strong>Notification listener</strong> (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>, strictly optional): used only if you explicitly grant this access in Android settings, to detect currently playing media metadata. This information is never transmitted off the device.</li>
+      <li><strong>In-app purchases</strong> (<code>com.android.vending.BILLING</code>): one-time purchase of Spectrogram Pro (<code>spectrogram_pro</code>) through Google Play Billing.</li>
+    </ul>
+    <p><strong>In-app purchases:</strong> Spectrogram Pro (one-time purchase, product ID <code>spectrogram_pro</code>) is offered through Google Play Billing. Payment is handled exclusively by Google Play Billing. Lunacode never receives or stores your payment-card or billing details. Processing carried out by Google is governed by its own policies: <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>.</p>
+    <p><strong>External links and actions, only if you trigger them:</strong> sharing or exporting a recording or a report (WAV, PNG, CSV, PDF, HTML, MP4) goes through Android’s file picker or share sheet, to the location or app you choose. Lunacode has no access to the content you share.</p>
+    <p><strong>Exceptions to the common principles:</strong> no data is collected by Lunacode. Any payments are handled by Google Play, not by Lunacode.</p>
+    <p><strong>Contact:</strong> for any question about Spectrogram or this policy, write to <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
 
     <div class="template">
       <h3 id="template">Template for a new app</h3>
