@@ -232,7 +232,7 @@
   </url>
   <url>
     <loc>https://lunacode.app/politique-de-confidentialite/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/#en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/"/>
@@ -5451,5 +5451,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/illusio/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/illusio/#en"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/illusio/"/>
+  </url>
+  <url>
+    <loc>https://lunacode.app/politique-de-confidentialite/fablevia/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lunacode.app/politique-de-confidentialite/fablevia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lunacode.app/politique-de-confidentialite/fablevia/#en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lunacode.app/politique-de-confidentialite/fablevia/"/>
   </url>
 </urlset>
