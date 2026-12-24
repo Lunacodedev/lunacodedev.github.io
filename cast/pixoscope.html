@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pixoscope Cast Receiver — Lunacode</title>
+  <title>Display Test Receiver — Lunacode</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #060c16;
+      background: #060911;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #f1f5f9;
       user-select: none;
+      cursor: none;
     }
     canvas#screen {
       display: block;
@@ -23,114 +24,121 @@
       height: 100vh;
       image-rendering: pixelated;
     }
-    #idle {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      background:
-        radial-gradient(circle at 25% 25%, rgba(34, 211, 238, 0.16), transparent 45%),
-        radial-gradient(circle at 78% 72%, rgba(99, 102, 241, 0.16), transparent 45%),
-        linear-gradient(180deg, #0b1628 0%, #060c16 100%);
-      transition: opacity 220ms ease;
-      z-index: 2;
-    }
-    #idle.hidden { opacity: 0; pointer-events: none; }
-    .pill {
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #cffafe;
-      background: rgba(34, 211, 238, 0.15);
-      border: 1px solid rgba(34, 211, 238, 0.45);
-    }
-    h1 {
-      font-size: 56px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    p.sub {
-      font-size: 22px;
-      color: #94a3b8;
-    }
-    #meta {
-      margin-top: 8px;
-      font-size: 16px;
-      color: #64748b;
-      font-variant-numeric: tabular-nums;
-    }
   </style>
   <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
 </head>
 <body>
   <canvas id="screen"></canvas>
-  <div id="idle">
-    <div class="pill">Lunacode · Cast Receiver</div>
-    <h1>Pixoscope</h1>
-    <p class="sub">Select a color or pattern on your phone to begin testing</p>
-    <div id="meta"></div>
-  </div>
 
   <script>
     (function () {
+      "use strict";
       const NAMESPACE = "urn:x-cast:com.lunacode.pixoscope";
       const canvas = document.getElementById("screen");
       const ctx = canvas.getContext("2d", { alpha: false });
-      const idle = document.getElementById("idle");
-      const meta = document.getElementById("meta");
+      const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
 
+      // state.steps is kept for backwards compatibility with the 0.12.0 receiver state.
       let state = {
         active: false,
         color: "#00FF00",
         pattern: "SOLID",
         steps: 16,
-        invert: false
+        invert: false,
+        speed: null,
+        windowPct: null,
+        level: null,
+        step: null
       };
+
+      let rafId = 0;
+      let animStart = 0;
+
+      /* ------------------------------------------------------------------ */
+      /* Sizing                                                              */
+      /* ------------------------------------------------------------------ */
 
       function resize() {
         const dpr = window.devicePixelRatio || 1;
-        const w = Math.round(window.innerWidth * dpr);
-        const h = Math.round(window.innerHeight * dpr);
+        const w = Math.max(1, Math.round(window.innerWidth * dpr));
+        const h = Math.max(1, Math.round(window.innerHeight * dpr));
         if (canvas.width !== w || canvas.height !== h) {
           canvas.width = w;
           canvas.height = h;
         }
-        meta.textContent = "Native TV canvas: " + w + " × " + h + " px";
         render();
       }
 
+      /* ------------------------------------------------------------------ */
+      /* Color helpers                                                       */
+      /* ------------------------------------------------------------------ */
+
       function hexToRgb(hex) {
-        const clean = (hex || "#FFFFFF").replace("#", "");
+        const clean = String(hex || "#FFFFFF").replace("#", "");
         const full = clean.length === 3
-          ? clean.split("").map(c => c + c).join("")
+          ? clean.split("").map(function (c) { return c + c; }).join("")
           : clean.padEnd(6, "0").slice(0, 6);
         const n = parseInt(full, 16);
+        if (isNaN(n)) return { r: 255, g: 255, b: 255 };
         return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
       }
 
+      function rgbStr(r, g, b) { return "rgb(" + r + "," + g + "," + b + ")"; }
+
+      function grayStr(v) { v = Math.max(0, Math.min(255, Math.round(v))); return rgbStr(v, v, v); }
+
+      function luminance(c) { return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; }
+
       function contrastLine(hex) {
-        const { r, g, b } = hexToRgb(hex);
-        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        return lum > 135 ? "#000000" : "#FFFFFF";
+        return luminance(hexToRgb(hex)) > 135 ? "#000000" : "#FFFFFF";
       }
 
+      function isGrayish(hex) {
+        const c = hexToRgb(hex);
+        return Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) <= 8;
+      }
+
+      function num(v) {
+        if (v === null || v === undefined || v === "") return null;
+        const n = Number(v);
+        return isFinite(n) ? n : null;
+      }
+
+      function uiScale() { return Math.max(1, Math.min(canvas.width, canvas.height) / 1080); }
+
+      function fill(color, x, y, w, h) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, w, h);
+      }
+
+      function roundRectPath(x, y, w, h, r) {
+        r = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.arcTo(x + w, y, x + w, y + r, r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+        ctx.lineTo(x + r, y + h);
+        ctx.arcTo(x, y + h, x, y + h - r, r);
+        ctx.lineTo(x, y + r);
+        ctx.arcTo(x, y, x + r, y, r);
+        ctx.closePath();
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Existing 0.12.0 / 0.12.1 renderers (unchanged behaviour)            */
+      /* ------------------------------------------------------------------ */
+
       function drawGrid(w, h, step, bg, fg) {
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, h);
+        fill(bg, 0, 0, w, h);
         ctx.fillStyle = fg;
         for (let x = 0; x < w; x += step) ctx.fillRect(x, 0, 1, h);
         for (let y = 0; y < h; y += step) ctx.fillRect(0, y, w, 1);
       }
 
       function drawChecker(w, h, cell, bg, fg) {
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, h);
+        fill(bg, 0, 0, w, h);
         ctx.fillStyle = fg;
         if (cell <= 2) {
           const img = ctx.createImageData(w, h);
@@ -141,8 +149,7 @@
             const by = (y / cell) | 0;
             for (let x = 0; x < w; x++) {
               const bx = (x / cell) | 0;
-              const useFg = ((bx + by) & 1) === 1;
-              const c = useFg ? c2 : c1;
+              const c = ((bx + by) & 1) === 1 ? c2 : c1;
               const i = (y * w + x) * 4;
               d[i] = c.r; d[i + 1] = c.g; d[i + 2] = c.b; d[i + 3] = 255;
             }
@@ -162,7 +169,7 @@
         const n = Math.max(2, Math.min(256, steps || 16));
         for (let i = 0; i < n; i++) {
           const v = Math.round((i / (n - 1)) * 255);
-          ctx.fillStyle = "rgb(" + v + "," + v + "," + v + ")";
+          ctx.fillStyle = grayStr(v);
           const x0 = Math.floor((i * w) / n);
           const x1 = Math.ceil(((i + 1) * w) / n);
           ctx.fillRect(x0, 0, x1 - x0, h);
@@ -195,14 +202,12 @@
         for (let i = 0; i < bars.length; i++) {
           const x0 = Math.floor((i * w) / bars.length);
           const x1 = Math.ceil(((i + 1) * w) / bars.length);
-          ctx.fillStyle = bars[i];
-          ctx.fillRect(x0, 0, x1 - x0, h);
+          fill(bars[i], x0, 0, x1 - x0, h);
         }
       }
 
       function drawCrosshair(w, h, bg, fg) {
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, w, h);
+        fill(bg, 0, 0, w, h);
         ctx.strokeStyle = fg;
         ctx.lineWidth = 2;
         ctx.strokeRect(1, 1, w - 2, h - 2);
@@ -221,24 +226,789 @@
         ctx.stroke();
       }
 
-      function render() {
-        const w = canvas.width;
-        const h = canvas.height;
-        if (!state.active) {
-          idle.classList.remove("hidden");
-          ctx.fillStyle = "#060c16";
-          ctx.fillRect(0, 0, w, h);
+      /* ------------------------------------------------------------------ */
+      /* New 0.12.2 renderers                                                */
+      /* ------------------------------------------------------------------ */
+
+      // Pixel-exact Bresenham line, 1 canvas pixel wide.
+      function plotLine(x0, y0, x1, y1) {
+        let x = x0, y = y0;
+        const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);
+        const sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+        let err = dx + dy;
+        for (;;) {
+          ctx.fillRect(x, y, 1, 1);
+          if (x === x1 && y === y1) break;
+          const e2 = 2 * err;
+          if (e2 >= dy) { err += dy; x += sx; }
+          if (e2 <= dx) { err += dx; y += sy; }
+        }
+      }
+
+      function strokeBox(x, y, w, h) {
+        ctx.fillRect(x, y, w, 1);
+        ctx.fillRect(x, y + h - 1, w, 1);
+        ctx.fillRect(x, y, 1, h);
+        ctx.fillRect(x + w - 1, y, 1, h);
+      }
+
+      function drawVLines(w, h, bg, fg) {
+        fill(bg, 0, 0, w, h);
+        ctx.fillStyle = fg;
+        for (let x = 0; x < w; x += 2) ctx.fillRect(x, 0, 1, h);
+      }
+
+      function drawHLines(w, h, bg, fg) {
+        fill(bg, 0, 0, w, h);
+        ctx.fillStyle = fg;
+        for (let y = 0; y < h; y += 2) ctx.fillRect(0, y, w, 1);
+      }
+
+      function drawDots(w, h, bg, fg) {
+        fill(bg, 0, 0, w, h);
+        ctx.fillStyle = fg;
+        const step = 8;
+        for (let y = 0; y < h; y += step) {
+          for (let x = 0; x < w; x += step) ctx.fillRect(x, y, 1, 1);
+        }
+      }
+
+      function drawCircles(w, h, bg, fg) {
+        fill(bg, 0, 0, w, h);
+        const cx = Math.floor(w / 2), cy = Math.floor(h / 2);
+        const limit = Math.min(w, h) / 2;
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 1;
+        for (let radius = 24; radius < limit; radius += 48) {
+          ctx.beginPath();
+          ctx.arc(cx + 0.5, cy + 0.5, radius, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.fillStyle = fg;
+        ctx.fillRect(cx, 0, 1, h);
+        ctx.fillRect(0, cy, w, 1);
+      }
+
+      function drawGeometry(w, h, bg, fg) {
+        drawCircles(w, h, bg, fg);
+        ctx.fillStyle = fg;
+        const side = Math.floor(Math.min(w, h) / 2);
+        const left = Math.floor((w - side) / 2), top = Math.floor((h - side) / 2);
+        strokeBox(left, top, side, side);
+        const inner = Math.floor(side / 2);
+        strokeBox(Math.floor((w - inner) / 2), Math.floor((h - inner) / 2), inner, inner);
+        strokeBox(0, 0, w, h);
+        plotLine(0, 0, w - 1, h - 1);
+        plotLine(0, h - 1, w - 1, 0);
+        // Edge ticks every 5 % of the short side, longer every 10 %.
+        const unit = Math.min(w, h);
+        for (let i = 1; i < 20; i++) {
+          const len = Math.round(unit * (i % 2 === 0 ? 0.035 : 0.02));
+          const x = Math.round((i * w) / 20);
+          const y = Math.round((i * h) / 20);
+          ctx.fillRect(x, 0, 1, len);
+          ctx.fillRect(x, h - len, 1, len);
+          ctx.fillRect(0, y, len, 1);
+          ctx.fillRect(w - len, y, len, 1);
+        }
+      }
+
+      // 1px checkerboard inside a rectangle (ImageData, pixel exact).
+      function putCheckerRegion(x0, y0, rw, rh) {
+        x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0));
+        rw = Math.min(canvas.width - x0, Math.floor(rw));
+        rh = Math.min(canvas.height - y0, Math.floor(rh));
+        if (rw <= 0 || rh <= 0) return;
+        const img = ctx.createImageData(rw, rh);
+        const d = img.data;
+        for (let y = 0; y < rh; y++) {
+          for (let x = 0; x < rw; x++) {
+            const v = (((x + x0) + (y + y0)) & 1) ? 255 : 0;
+            const i = (y * rw + x) * 4;
+            d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, x0, y0);
+      }
+
+      function text(str, x, y, sizePx, color, align, weight) {
+        ctx.font = (weight || "400") + " " + Math.max(1, sizePx) + "px " + FONT;
+        ctx.fillStyle = color;
+        ctx.textAlign = align || "left";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillText(str, x, y);
+      }
+
+      function drawSharpness(w, h, bg, fg, subpixel) {
+        const s = uiScale();
+        fill(bg, 0, 0, w, h);
+        ctx.fillStyle = fg;
+        [0.2, 0.5, 0.8].forEach(function (f) {
+          ctx.fillRect(0, Math.round(h * f), w, 1);
+          ctx.fillRect(Math.round(w * f), 0, 1, h);
+        });
+
+        // Top-left quadrant: alternating 1px H lines, top-right: 1px V lines.
+        const zoneTop = Math.round(h * 0.06), zoneBottom = Math.round(h * 0.18);
+        for (let y = zoneTop; y < zoneBottom; y += 2) ctx.fillRect(Math.round(w * 0.04), y, Math.round(w * 0.18), 1);
+        for (let x = Math.round(w * 0.78); x < Math.round(w * 0.96); x += 2) ctx.fillRect(x, zoneTop, 1, zoneBottom - zoneTop);
+
+        // Bottom-left quadrant: 1px checkerboard.
+        const q = Math.round(Math.min(w, h) * 0.14);
+        putCheckerRegion(Math.round(w * 0.04), h - Math.round(h * 0.06) - q, q, q);
+        ctx.fillStyle = fg;
+        strokeBox(Math.round(w * 0.04) - 1, h - Math.round(h * 0.06) - q - 1, q + 2, q + 2);
+
+        // Bottom-right: concentric hairline circles (resolution rings).
+        const rcx = Math.round(w * 0.86), rcy = h - Math.round(h * 0.06) - Math.round(q / 2);
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 1;
+        for (let r = 6; r < q / 2; r += Math.max(4, Math.round(6 * s))) {
+          ctx.beginPath();
+          ctx.arc(rcx + 0.5, rcy + 0.5, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Center: shrinking crisp text.
+        const sizes = [64, 48, 36, 28, 22, 18, 14, 11, 9, 7];
+        ctx.save();
+        let total = 0;
+        sizes.forEach(function (sz) { total += sz * s * 1.35; });
+        let y = Math.max(zoneBottom + 10 * s, (h - total) / 2);
+        sizes.forEach(function (sz) {
+          const px = sz * s;
+          y += px;
+          if (y < h * 0.92) text("Il1 O0 8B · AaBbCc 0123456789 · " + sz + "px", w / 2, y, px, fg, "center");
+          y += px * 0.35;
+        });
+        ctx.restore();
+
+        // RGB 1px hairlines beside the center.
+        const cx = Math.round(w / 2), cy = Math.round(h / 2);
+        const off = Math.round(Math.min(w, h) * 0.012) + 8, len = Math.round(Math.min(w, h) * 0.05);
+        ["#FF0000", "#00FF00", "#0000FF"].forEach(function (c, i) {
+          ctx.fillStyle = c;
+          ctx.fillRect(cx + off + i * 3, cy - len, 1, len * 2);
+          ctx.fillRect(cx - off - i * 3, cy - len, 1, len * 2);
+          ctx.fillRect(cx - len, cy + off + i * 3, len * 2, 1);
+          ctx.fillRect(cx - len, cy - off - i * 3, len * 2, 1);
+        });
+        if (subpixel) {
+          // Extra RGB 1px vertical stripe block (subpixel rendering order).
+          const bx = Math.round(w * 0.80), by = h - Math.round(h * 0.06) - q, bw = Math.round(q * 0.9);
+          for (let x = 0; x < bw; x++) {
+            ctx.fillStyle = ["#FF0000", "#00FF00", "#0000FF"][x % 3];
+            ctx.fillRect(bx + x, by, 1, Math.round(q * 0.3));
+          }
+        }
+      }
+
+      function drawTextHalf(w, top, bottom, ink, s) {
+        const sizes = [44, 32, 24, 18, 14, 11, 9, 7, 5.5];
+        const strip = Math.round(34 * s);
+        const textBottom = bottom - strip - 6 * s;
+        let block = 0;
+        sizes.forEach(function (sz) { block += sz * s * 1.3; });
+        let y = top + Math.max(0, (textBottom - top - block) / 2);
+        sizes.forEach(function (sz) {
+          const px = sz * s;
+          y += px;
+          if (y < textBottom) text("Il1 O0 8B · AaBbCc 0123456789  " + sz + "px", w / 2, y, px, ink, "center");
+          y += px * 0.3;
+        });
+        const stripTop = Math.round(bottom - strip);
+        ctx.fillStyle = ink;
+        ctx.fillRect(0, stripTop, w, 1);
+        ctx.fillRect(0, Math.round(stripTop + 4 * s), w, 2);
+        for (let x = Math.round(8 * s); x < w * 0.42; x += Math.max(2, Math.round(3 * s))) {
+          ctx.fillRect(Math.round(x), Math.round(stripTop + 8 * s), 1, Math.round(bottom - stripTop - 8 * s));
+        }
+        for (let x = w * 0.46; x < w * 0.72; x += Math.max(3, Math.round(5 * s))) {
+          ctx.fillRect(Math.round(x), Math.round(stripTop + 8 * s), 2, Math.round(bottom - stripTop - 8 * s));
+        }
+        let column = Math.round(w - 18 * s);
+        ["#FF0000", "#00FF00", "#0000FF"].forEach(function (c) {
+          ctx.fillStyle = c;
+          ctx.fillRect(column, Math.round(stripTop + 8 * s), 1, Math.round(bottom - stripTop - 8 * s));
+          column -= Math.round(6 * s);
+        });
+        // RGB subpixel hairline triplet, horizontal.
+        ["#FF0000", "#00FF00", "#0000FF"].forEach(function (c, i) {
+          ctx.fillStyle = c;
+          ctx.fillRect(Math.round(w * 0.76), Math.round(stripTop + 8 * s) + i * 3, Math.round(w * 0.12), 1);
+        });
+      }
+
+      function drawTextSubpixel(w, h) {
+        const s = uiScale();
+        const mid = Math.floor(h / 2);
+        fill("#FFFFFF", 0, 0, w, mid);
+        fill("#000000", 0, mid, w, h - mid);
+        drawTextHalf(w, Math.round(24 * s), mid - Math.round(8 * s), "#000000", s);
+        drawTextHalf(w, mid + Math.round(8 * s), h - Math.round(20 * s), "#FFFFFF", s);
+      }
+
+      function drawCrushClip(w, h) {
+        const s = uiScale();
+        const dark = [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16];
+        const light = [239, 241, 243, 245, 247, 249, 251, 252, 253, 254, 255];
+        const midY = Math.floor(h / 2);
+        // Top half: shadow steps on a pure black field.
+        fill("#000000", 0, 0, w, midY);
+        const padX = Math.round(w * 0.03), gap = Math.round(w * 0.006);
+        const labelH = Math.round(34 * s);
+        const pw = Math.floor((w - padX * 2 - gap * (dark.length - 1)) / dark.length);
+        const topY = Math.round(midY * 0.14), ph = Math.round(midY * 0.66);
+        dark.forEach(function (v, i) {
+          const x = padX + i * (pw + gap);
+          fill(grayStr(v), x, topY, pw, ph);
+          text(String(v), x + pw / 2, topY + ph + labelH * 0.8, 20 * s, "#9CA3AF", "center", "500");
+        });
+        text("Shadow steps · RGB 0–16", padX, Math.round(midY * 0.09), 18 * s, "#6B7280", "left", "600");
+        // Bottom half: highlight steps on a pure white field.
+        fill("#FFFFFF", 0, midY, w, h - midY);
+        const bh = h - midY;
+        const topY2 = midY + Math.round(bh * 0.14), ph2 = Math.round(bh * 0.66);
+        light.forEach(function (v, i) {
+          const x = padX + i * (pw + gap);
+          fill(grayStr(v), x, topY2, pw, ph2);
+          text(String(v), x + pw / 2, topY2 + ph2 + labelH * 0.8, 20 * s, "#4B5563", "center", "500");
+        });
+        text("Highlight steps · RGB 239–255", padX, midY + Math.round(bh * 0.09), 18 * s, "#6B7280", "left", "600");
+      }
+
+      function gammaCode(l) {
+        if (l <= 0) return 0;
+        if (l >= 1) return 255;
+        return Math.max(0, Math.min(255, Math.round(255 * Math.pow(l, 1 / 2.2))));
+      }
+
+      function drawGamma22(w, h) {
+        const s = uiScale();
+        fill("#000000", 0, 0, w, h);
+        const rows = [
+          { name: "Neutral", ch: [1, 1, 1] },
+          { name: "Red", ch: [1, 0, 0] },
+          { name: "Green", ch: [0, 1, 0] },
+          { name: "Blue", ch: [0, 0, 1] }
+        ];
+        const levels = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+        const rowH = Math.floor(h / rows.length);
+        const stripeW = Math.round(w * 0.14);
+        const gapX = Math.round(w * 0.012);
+        const labelW = Math.round(w * 0.07);
+        const patchX0 = stripeW + gapX + labelW;
+        const patchGap = Math.round(w * 0.008);
+        const patchW = Math.floor((w - patchX0 - Math.round(w * 0.02) - patchGap * (levels.length - 1)) / levels.length);
+
+        // 1px black/white stripe reference blocks on the left of every row.
+        const img = ctx.createImageData(stripeW, h);
+        const d = img.data;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < stripeW; x++) {
+            const v = ((x + y) & 1) ? 255 : 0;
+            const i = (y * stripeW + x) * 4;
+            d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+
+        rows.forEach(function (row, ri) {
+          const y0 = ri * rowH;
+          const y1 = ri === rows.length - 1 ? h : (ri + 1) * rowH;
+          const py = y0 + Math.round(rowH * 0.12);
+          const ph = Math.round((y1 - y0) * 0.66);
+          // Separate stripe block per row.
+          fill("#000000", 0, y1 - Math.max(2, Math.round(4 * s)), stripeW, Math.max(2, Math.round(4 * s)));
+          text(row.name, stripeW + gapX, py + ph / 2 + 7 * s, 20 * s, "#D1D5DB", "left", "600");
+          levels.forEach(function (l, i) {
+            const code = gammaCode(l);
+            const x = patchX0 + i * (patchW + patchGap);
+            fill(rgbStr(code * row.ch[0], code * row.ch[1], code * row.ch[2]), x, py, patchW, ph);
+            if (Math.abs(l - 0.5) < 1e-6) {
+              ctx.fillStyle = "#FF3B30";
+              ctx.fillRect(x, py, patchW, 2);
+              ctx.fillRect(x, py + ph - 2, patchW, 2);
+            }
+            const labelColor = row.ch[0] && row.ch[1] && row.ch[2] ? "#9CA3AF" : rgbStr(140 * row.ch[0] + 60, 140 * row.ch[1] + 60, 140 * row.ch[2] + 60);
+            text(Math.round(l * 100) + "%", x + patchW / 2, py + ph + 24 * s, 16 * s, labelColor, "center", "500");
+          });
+        });
+      }
+
+      function drawViewAngles(w, h) {
+        const s = uiScale();
+        fill(grayStr(16), 0, 0, w, h);
+        const m = Math.min(w, h);
+        const target = Math.round(m * 0.2);
+        const inset = Math.round(m * 0.05);
+        const steps = [24, 48, 80, 112, 144, 176, 208, 240];
+        const hues = ["#B03030", "#30A050", "#3050C0"];
+
+        function targetAt(cx, cy) {
+          const left = Math.round(cx - target / 2), top = Math.round(cy - target / 2);
+          // Luminance ramp wedges (8 vertical strips).
+          const sw = Math.floor(target / steps.length);
+          steps.forEach(function (v, i) {
+            fill(grayStr(v), left + i * sw, top, i === steps.length - 1 ? target - i * sw : sw, Math.round(target * 0.62));
+          });
+          // Color reference strips.
+          const bandTop = top + Math.round(target * 0.62);
+          const cw = Math.floor(target / hues.length);
+          hues.forEach(function (c, i) {
+            fill(c, left + i * cw, bandTop, i === hues.length - 1 ? target - i * cw : cw, top + target - bandTop);
+          });
+          ctx.fillStyle = grayStr(92);
+          strokeBox(left - 1, top - 1, target + 2, target + 2);
+        }
+
+        targetAt(inset + target / 2, inset + target / 2);
+        targetAt(w - inset - target / 2, inset + target / 2);
+        targetAt(inset + target / 2, h - inset - target / 2);
+        targetAt(w - inset - target / 2, h - inset - target / 2);
+        targetAt(w / 2, h / 2);
+
+        // Corner L marks + center cross and circle (geometry of the phone pattern).
+        ctx.fillStyle = grayStr(92);
+        const arm = Math.round(m / 12);
+        function corner(x, y, sx, sy) {
+          ctx.fillRect(sx > 0 ? x : x - arm, y, arm, 1);
+          ctx.fillRect(x, sy > 0 ? y : y - arm, 1, arm);
+        }
+        corner(6, 6, 1, 1);
+        corner(w - 7, 6, -1, 1);
+        corner(6, h - 7, 1, -1);
+        corner(w - 7, h - 7, -1, -1);
+        const cx = Math.floor(w / 2), cy = Math.floor(h / 2);
+        ctx.strokeStyle = grayStr(92);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx + 0.5, cy + 0.5, Math.round(target * 0.85), 0, Math.PI * 2);
+        ctx.stroke();
+        void s;
+      }
+
+      // Draw a per-column horizontal ramp. fn(t) -> [r,g,b] floats.
+      function drawColumns(w, h, y0, rh, fn) {
+        const span = Math.max(1, w - 1);
+        for (let x = 0; x < w; x++) {
+          const c = fn(x / span);
+          fill(rgbStr(Math.round(c[0]), Math.round(c[1]), Math.round(c[2])), x, y0, 1, rh);
+        }
+      }
+
+      function drawBanding8(w, h, color) {
+        const c = hexToRgb(color);
+        const tinted = !isGrayish(color);
+        const end = tinted ? c : { r: 255, g: 255, b: 255 };
+        const barH = Math.round(h * 0.12);
+        const rampH = h - barH;
+        // 256 discrete 8-bit levels, one per step.
+        for (let x = 0; x < w; x++) {
+          const v = Math.round((x * 255) / Math.max(1, w - 1));
+          const t = v / 255;
+          fill(rgbStr(Math.round(end.r * t), Math.round(end.g * t), Math.round(end.b * t)), x, 0, 1, rampH);
+        }
+        // Reference step bar (16 steps) along the bottom.
+        const n = 16;
+        for (let i = 0; i < n; i++) {
+          const t = i / (n - 1);
+          const x0 = Math.floor((i * w) / n), x1 = Math.ceil(((i + 1) * w) / n);
+          fill(rgbStr(Math.round(end.r * t), Math.round(end.g * t), Math.round(end.b * t)), x0, rampH, x1 - x0, barH);
+        }
+        fill("#808080", 0, rampH - 1, w, 1);
+      }
+
+      function drawBanding10(w, h, color) {
+        const c = hexToRgb(color);
+        const tinted = !isGrayish(color);
+        const end = tinted ? c : { r: 255, g: 255, b: 255 };
+        // Three luma ranges: full, shadows (0–25 %), highlights (75–100 %).
+        const bandH = Math.floor(h / 3);
+        const ranges = [[0, 1], [0, 0.25], [0.75, 1]];
+        ranges.forEach(function (rg, i) {
+          const y0 = i * bandH;
+          const rh = i === 2 ? h - y0 : bandH;
+          drawColumns(w, h, y0, rh, function (t) {
+            const l = rg[0] + (rg[1] - rg[0]) * t;
+            return [end.r * l, end.g * l, end.b * l];
+          });
+          if (i > 0) fill("#404040", 0, y0, w, 1);
+        });
+      }
+
+      function hslToRgb(hh, s, l) {
+        const cc = (1 - Math.abs(2 * l - 1)) * s;
+        const hp = ((hh % 360) + 360) % 360 / 60;
+        const x = cc * (1 - Math.abs((hp % 2) - 1));
+        let r = 0, g = 0, b = 0;
+        if (hp < 1) { r = cc; g = x; }
+        else if (hp < 2) { r = x; g = cc; }
+        else if (hp < 3) { g = cc; b = x; }
+        else if (hp < 4) { g = x; b = cc; }
+        else if (hp < 5) { r = x; b = cc; }
+        else { r = cc; b = x; }
+        const m = l - cc / 2;
+        return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
+      }
+
+      function drawHueRamp(w, h) {
+        drawColumns(w, h, 0, h, function (t) { return hslToRgb(360 * t, 1, 0.5); });
+      }
+
+      let p3Supported = null;
+      function supportsP3() {
+        if (p3Supported === null) {
+          try {
+            p3Supported = !!(window.CSS && CSS.supports && CSS.supports("color", "color(display-p3 1 0 0)"));
+          } catch (e) { p3Supported = false; }
+        }
+        return p3Supported;
+      }
+
+      function drawWideGamut(w, h) {
+        const s = uiScale();
+        const srgb = ["#FF0000", "#00FF00", "#0000FF", "#00FFFF", "#FF00FF", "#FFFF00"];
+        const p3 = [
+          "color(display-p3 1 0 0)", "color(display-p3 0 1 0)", "color(display-p3 0 0 1)",
+          "color(display-p3 0 1 1)", "color(display-p3 1 0 1)", "color(display-p3 1 1 0)"
+        ];
+        const useP3 = supportsP3();
+        fill("#000000", 0, 0, w, h);
+        const gap = Math.max(2, Math.round(w * 0.006));
+        const pad = Math.round(w * 0.02);
+        const labelH = Math.round(40 * s);
+        const cw = Math.floor((w - pad * 2 - gap * 5) / 6);
+        const top = pad + labelH, bottom = h - pad - labelH;
+        const half = Math.floor((bottom - top) / 2);
+        for (let i = 0; i < 6; i++) {
+          const x = pad + i * (cw + gap);
+          fill(srgb[i], x, top, cw, half);
+          fill(useP3 ? p3[i] : srgb[i], x, top + half, cw, bottom - top - half);
+        }
+        text("sRGB", pad, pad + labelH * 0.7, 22 * s, "#E5E7EB", "left", "600");
+        text(useP3 ? "Display P3" : "sRGB (Display P3 unavailable)", pad, h - pad - labelH * 0.25, 22 * s, "#E5E7EB", "left", "600");
+      }
+
+      function drawRetention(w, h, color, step) {
+        const grayMode = step === 1 || (color && isGrayish(color) && luminance(hexToRgb(color)) > 8 && luminance(hexToRgb(color)) < 247);
+        if (grayMode) {
+          fill(grayStr(128), 0, 0, w, h);
           return;
         }
-        idle.classList.add("hidden");
+        const cell = Math.max(8, Math.round(Math.min(w, h) / 16));
+        drawChecker(w, h, cell, "#000000", "#FFFFFF");
+      }
+
+      function drawHdrPeak(w, h, windowPct) {
+        fill("#000000", 0, 0, w, h);
+        const pct = Math.max(1, Math.min(100, windowPct === null ? 25 : windowPct));
+        let ww, wh;
+        if (pct >= 100) { ww = w; wh = h; }
+        else {
+          // Window area = pct % of the screen area, same aspect ratio as the screen.
+          const f = Math.sqrt(pct / 100);
+          ww = Math.max(1, Math.round(w * f));
+          wh = Math.max(1, Math.round(h * f));
+        }
+        fill("#FFFFFF", Math.floor((w - ww) / 2), Math.floor((h - wh) / 2), ww, wh);
+      }
+
+      function drawBacklightLeaks(w, h) {
+        fill("#000000", 0, 0, w, h);
+        const arm = Math.max(12, Math.round(Math.min(w, h) * 0.03));
+        const m = 2;
+        ctx.fillStyle = "#0E0E0E";
+        function corner(x, y, sx, sy) {
+          ctx.fillRect(sx > 0 ? x : x - arm, y, arm, 1);
+          ctx.fillRect(x, sy > 0 ? y : y - arm, 1, arm);
+        }
+        corner(m, m, 1, 1);
+        corner(w - 1 - m, m, -1, 1);
+        corner(m, h - 1 - m, 1, -1);
+        corner(w - 1 - m, h - 1 - m, -1, -1);
+      }
+
+      /* Animated patterns */
+
+      function drawPwmBars(w, h, tSec, speed) {
+        const step = Math.max(2, Math.round(4 * uiScale()));
+        const period = step * 2;
+        const shift = speed > 0 ? Math.floor(tSec * speed * 60) % period : 0;
+        fill(grayStr(38), 0, 0, w, h);
+        ctx.fillStyle = grayStr(218);
+        for (let x = -period + shift; x < w; x += period) {
+          const left = Math.max(0, x), right = Math.min(w, x + step);
+          if (right > left) ctx.fillRect(left, 0, right - left, h);
+        }
+      }
+
+      function drawMotion(w, h, tSec, speed, color) {
+        const bg = color && !isGrayish(color) ? color : "#000000";
+        const bgLum = luminance(hexToRgb(bg));
+        const barColor = bgLum > 135 ? "#000000" : "#FFFFFF";
+        fill(bg, 0, 0, w, h);
+        const lanes = 3;
+        const laneH = Math.floor(h / lanes);
+        const laneSpeeds = [0.15, 0.3, 0.6]; // screen widths per second
+        const s = uiScale();
+        for (let i = 0; i < lanes; i++) {
+          const y0 = i * laneH;
+          const y1 = i === lanes - 1 ? h : (i + 1) * laneH;
+          const lh = y1 - y0;
+          const pxPerSec = laneSpeeds[i] * speed * w;
+          const travel = Math.round(w * 0.08);
+          const dist = tSec * pxPerSec;
+
+          // Moving vertical bar group (upper part of the lane).
+          const barW = Math.max(2, Math.round(w * 0.006));
+          const groupGap = Math.round(w * 0.05);
+          const span = w + groupGap;
+          const base = ((dist % span) + span) % span;
+          ctx.fillStyle = barColor;
+          for (let k = -1; k < Math.ceil(span / groupGap) + 1; k++) {
+            const gx = Math.round(base + k * groupGap - groupGap);
+            for (let b = 0; b < 4; b++) {
+              const x = gx + b * barW * 3;
+              if (x + barW > 0 && x < w) ctx.fillRect(x, y0 + Math.round(lh * 0.12), barW, Math.round(lh * 0.34));
+            }
+          }
+
+          // High-contrast pursuit target block (lower part), with a trailing edge marker.
+          const bw = Math.round(w * 0.07), bh = Math.round(lh * 0.3);
+          const tspan = w + bw;
+          const bx = Math.round((((dist * 1.0) % tspan) + tspan) % tspan) - bw;
+          const by = y0 + Math.round(lh * 0.56);
+          fill(i === 2 && bgLum <= 135 ? "#E8E8E8" : barColor, bx, by, bw, bh);
+          ctx.fillStyle = i === 1 ? "#22D3EE" : "#F43F5E";
+          ctx.fillRect(bx + Math.floor(bw / 2), by, Math.max(1, Math.round(2 * s)), bh);
+
+          // Static reference ticks to judge judder.
+          ctx.fillStyle = "#808080";
+          for (let x = 0; x <= w; x += travel) ctx.fillRect(Math.min(x, w - 1), y1 - Math.max(2, Math.round(6 * s)), 1, Math.max(2, Math.round(6 * s)));
+          if (i > 0) { ctx.fillStyle = "#303030"; ctx.fillRect(0, y0, w, 1); }
+        }
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Idle / waiting screen                                               */
+      /* ------------------------------------------------------------------ */
+
+      function drawIdle(w, h) {
+        const s = uiScale();
+        const cx = w / 2, cy = h * 0.44;
+        const m = Math.min(w, h);
+
+        const bg = ctx.createLinearGradient(0, 0, w * 0.35, h);
+        bg.addColorStop(0, "#060911");
+        bg.addColorStop(1, "#0D1526");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        let glow = ctx.createRadialGradient(w * 0.22, h * 0.18, 0, w * 0.22, h * 0.18, m * 0.75);
+        glow.addColorStop(0, "rgba(34, 211, 238, 0.13)");
+        glow.addColorStop(1, "rgba(34, 211, 238, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        glow = ctx.createRadialGradient(w * 0.8, h * 0.82, 0, w * 0.8, h * 0.82, m * 0.75);
+        glow.addColorStop(0, "rgba(99, 102, 241, 0.14)");
+        glow.addColorStop(1, "rgba(99, 102, 241, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Faint studio grid.
+        ctx.fillStyle = "rgba(148, 163, 184, 0.035)";
+        const grid = Math.round(m / 18);
+        for (let x = Math.round(cx) % grid; x < w; x += grid) ctx.fillRect(x, 0, 1, h);
+        for (let y = Math.round(cy) % grid; y < h; y += grid) ctx.fillRect(0, y, w, 1);
+
+        // Optical calibration reticle.
+        ctx.save();
+        ctx.translate(cx, cy);
+        const R = m * 0.27;
+        ctx.lineWidth = Math.max(1, s);
+
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.10)";
+        ctx.beginPath(); ctx.arc(0, 0, R * 1.32, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.34)";
+        ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.strokeStyle = "rgba(129, 140, 248, 0.30)";
+        ctx.setLineDash([Math.round(3 * s), Math.round(9 * s)]);
+        ctx.beginPath(); ctx.arc(0, 0, R * 0.78, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.22)";
+        ctx.beginPath(); ctx.arc(0, 0, R * 0.46, 0, Math.PI * 2); ctx.stroke();
+
+        // Tick marks around the outer ring (every 6°, longer every 30°).
+        for (let a = 0; a < 360; a += 6) {
+          const rad = (a * Math.PI) / 180;
+          const major = a % 30 === 0;
+          const r0 = R * 1.04, r1 = R * (major ? 1.13 : 1.08);
+          ctx.strokeStyle = major ? "rgba(165, 243, 252, 0.55)" : "rgba(148, 163, 184, 0.28)";
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(rad) * r0, Math.sin(rad) * r0);
+          ctx.lineTo(Math.cos(rad) * r1, Math.sin(rad) * r1);
+          ctx.stroke();
+        }
+
+        // Crosshair lines with a central gap.
+        const gap = R * 0.12;
+        ctx.strokeStyle = "rgba(165, 243, 252, 0.40)";
+        ctx.beginPath();
+        ctx.moveTo(-R * 1.32, 0); ctx.lineTo(-gap, 0);
+        ctx.moveTo(gap, 0); ctx.lineTo(R * 1.32, 0);
+        ctx.moveTo(0, -R * 1.32); ctx.lineTo(0, -gap);
+        ctx.moveTo(0, gap); ctx.lineTo(0, R * 1.32);
+        ctx.stroke();
+
+        // Center dot + small ring.
+        ctx.strokeStyle = "rgba(165, 243, 252, 0.7)";
+        ctx.beginPath(); ctx.arc(0, 0, R * 0.06, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "rgba(207, 250, 254, 0.9)";
+        ctx.beginPath(); ctx.arc(0, 0, Math.max(1.5, 2.2 * s), 0, Math.PI * 2); ctx.fill();
+
+        // Corner brackets of a 16:9 framing guide.
+        const fw = R * 1.9, fh = fw * 9 / 16 * 1.0;
+        const bl = R * 0.14;
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) {
+          const x = (c[0] * fw) / 2, y = (c[1] * fh) / 2;
+          ctx.beginPath();
+          ctx.moveTo(x - c[0] * bl, y);
+          ctx.lineTo(x, y);
+          ctx.lineTo(x, y - c[1] * bl);
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        // Subtle publisher mark.
+        text("LUNACODE", cx, cy + R * 1.32 + 56 * s, 15 * s, "rgba(148, 163, 184, 0.55)", "center", "600");
+
+        // Frosted-glass status pill.
+        const res = canvas.width + " × " + canvas.height;
+        const status = "Ready · Select a pattern on your phone";
+        const fsRes = 22 * s, fsStatus = 20 * s;
+        ctx.font = "600 " + fsRes + "px " + FONT;
+        const wRes = ctx.measureText(res).width;
+        ctx.font = "500 " + fsStatus + "px " + FONT;
+        const wStatus = ctx.measureText(status).width;
+        const dot = 9 * s, padX = 28 * s, sep = 22 * s;
+        const pillW = padX * 2 + wRes + sep * 2 + 1 + dot + 12 * s + wStatus;
+        const pillH = 60 * s;
+        const px = Math.round(cx - pillW / 2), py = Math.round(h * 0.82 - pillH / 2);
+
+        ctx.save();
+        ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+        ctx.shadowBlur = 30 * s;
+        ctx.shadowOffsetY = 8 * s;
+        roundRectPath(px, py, pillW, pillH, pillH / 2);
+        const glass = ctx.createLinearGradient(0, py, 0, py + pillH);
+        glass.addColorStop(0, "rgba(255, 255, 255, 0.10)");
+        glass.addColorStop(1, "rgba(255, 255, 255, 0.04)");
+        ctx.fillStyle = glass;
+        ctx.fill();
+        ctx.restore();
+
+        roundRectPath(px + 0.5, py + 0.5, pillW - 1, pillH - 1, pillH / 2);
+        ctx.lineWidth = Math.max(1, s);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.stroke();
+
+        const midY = py + pillH / 2;
+        let x = px + padX;
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "left";
+        ctx.font = "600 " + fsRes + "px " + FONT;
+        ctx.fillStyle = "#E2E8F0";
+        ctx.fillText(res, x, midY + 1);
+        x += wRes + sep;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.fillRect(Math.round(x), Math.round(midY - pillH * 0.22), 1, Math.round(pillH * 0.44));
+        x += sep;
+        ctx.save();
+        ctx.shadowColor = "rgba(16, 185, 129, 0.8)";
+        ctx.shadowBlur = 10 * s;
+        ctx.fillStyle = "#10B981";
+        ctx.beginPath(); ctx.arc(x + dot / 2, midY, dot / 2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        x += dot + 12 * s;
+        ctx.font = "500 " + fsStatus + "px " + FONT;
+        ctx.fillStyle = "#CBD5E1";
+        ctx.textBaseline = "middle";
+        ctx.fillText(status, x, midY + 1);
+        ctx.textBaseline = "alphabetic";
+      }
+
+      /* ------------------------------------------------------------------ */
+      /* Dispatch                                                            */
+      /* ------------------------------------------------------------------ */
+
+      const ANIMATED = { MOTION: true, PWM_BARS: true };
+
+      function stopAnimation() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      }
+
+      function isAnimated(p) {
+        if (p === "MOTION") return true;
+        if (p === "PWM_BARS") return (num(state.speed) || 0) > 0;
+        return false;
+      }
+
+      function currentPattern() { return String(state.pattern || "SOLID").toUpperCase(); }
+
+      function render() {
+        stopAnimation();
+        const p = currentPattern();
+        if (state.active && isAnimated(p)) {
+          animStart = performance.now();
+          const loop = function (now) {
+            rafId = 0;
+            if (!state.active || currentPattern() !== p) return;
+            drawFrame(p, (now - animStart) / 1000);
+            rafId = requestAnimationFrame(loop);
+          };
+          drawFrame(p, 0);
+          rafId = requestAnimationFrame(loop);
+          return;
+        }
+        drawStatic();
+      }
+
+      function drawFrame(p, tSec) {
+        const w = canvas.width, h = canvas.height;
+        ctx.imageSmoothingEnabled = false;
+        if (p === "MOTION") {
+          const sp = num(state.speed);
+          drawMotion(w, h, tSec, sp === null ? 1 : Math.max(0, sp), state.color);
+        } else {
+          drawPwmBars(w, h, tSec, num(state.speed) || 0);
+        }
+      }
+
+      function drawStatic() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.imageSmoothingEnabled = false;
+        if (!state.active) {
+          drawIdle(w, h);
+          return;
+        }
         const bg = state.color || "#00FF00";
         const fg = contrastLine(bg);
-        const p = (state.pattern || "SOLID").toUpperCase();
+        const p = currentPattern();
+        const step = num(state.step);
 
         switch (p) {
           case "SOLID":
-            ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, w, h);
+            fill(bg, 0, 0, w, h);
             break;
           case "GRID_16": drawGrid(w, h, 16, bg, fg); break;
           case "GRID_32": drawGrid(w, h, 32, bg, fg); break;
@@ -254,21 +1024,40 @@
           case "GRADIENT_V": drawGradient(w, h, true, bg); break;
           case "SPECTRUM": drawSpectrum(w, h); break;
           case "COLOR_BARS": drawColorBars(w, h); break;
-          case "CROSSHAIR":
-          case "GEOMETRY":
-            drawCrosshair(w, h, bg, fg);
-            break;
-          case "UNIFORMITY_5":
-            ctx.fillStyle = "rgb(13,13,13)"; ctx.fillRect(0, 0, w, h); break;
-          case "UNIFORMITY_10":
-            ctx.fillStyle = "rgb(26,26,26)"; ctx.fillRect(0, 0, w, h); break;
-          case "UNIFORMITY_20":
-            ctx.fillStyle = "rgb(51,51,51)"; ctx.fillRect(0, 0, w, h); break;
-          case "UNIFORMITY_50":
-            ctx.fillStyle = "rgb(128,128,128)"; ctx.fillRect(0, 0, w, h); break;
+          case "CROSSHAIR": drawCrosshair(w, h, bg, fg); break;
+          case "UNIFORMITY_5": fill(grayStr(13), 0, 0, w, h); break;
+          case "UNIFORMITY_10": fill(grayStr(26), 0, 0, w, h); break;
+          case "UNIFORMITY_20": fill(grayStr(51), 0, 0, w, h); break;
+          case "UNIFORMITY_50": fill(grayStr(128), 0, 0, w, h); break;
+          // 0.12.2 overlays
+          case "V_LINES": drawVLines(w, h, bg, fg); break;
+          case "H_LINES": drawHLines(w, h, bg, fg); break;
+          case "DOTS": drawDots(w, h, bg, fg); break;
+          case "CIRCLES": drawCircles(w, h, bg, fg); break;
+          case "GEOMETRY": drawGeometry(w, h, bg, fg); break;
+          case "SHARPNESS": drawSharpness(w, h, bg, fg, false); break;
+          case "SUBPIXEL_SHARP": drawSharpness(w, h, "#FFFFFF", "#000000", true); break;
+          case "TEXT_SUBPIXEL": drawTextSubpixel(w, h); break;
+          case "CRUSH_CLIP": drawCrushClip(w, h); break;
+          case "GAMMA_22": drawGamma22(w, h); break;
+          case "VIEW_ANGLES": drawViewAngles(w, h); break;
+          case "BANDING":
+          case "BANDING_8": drawBanding8(w, h, bg); break;
+          case "BANDING_10": drawBanding10(w, h, bg); break;
+          case "GRAY_RAMP": drawBanding8(w, h, "#FFFFFF"); break;
+          case "COLOR_RAMP": drawGradient(w, h, false, bg); break;
+          case "HUE_RAMP": drawHueRamp(w, h); break;
+          case "WIDE_GAMUT":
+          case "GAMUT": drawWideGamut(w, h); break;
+          case "RETENTION":
+          case "BURN_IN": drawRetention(w, h, state.color, step); break;
+          case "HDR_PEAK": drawHdrPeak(w, h, num(state.windowPct)); break;
+          case "PWM":
+          case "PWM_BARS": drawPwmBars(w, h, 0, 0); break;
+          case "BACKLIGHT_LEAKS":
+          case "BACKLIGHT_BLEED": drawBacklightLeaks(w, h); break;
           default:
-            ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, w, h);
+            fill(bg, 0, 0, w, h);
         }
       }
 
@@ -281,22 +1070,40 @@
         state.active = true;
         if (params.get("pattern")) state.pattern = params.get("pattern");
         if (params.get("color")) state.color = params.get("color");
+        ["speed", "windowPct", "level", "step"].forEach(function (k) {
+          if (params.has(k)) state[k] = params.get(k);
+        });
         render();
+      }
+
+      function applyMessage(data) {
+        if (data.type === "IDLE") {
+          state.active = false;
+          return;
+        }
+        state.active = true;
+        if (data.color) state.color = data.color;
+        if (data.pattern) {
+          state.pattern = data.pattern;
+          // Optional parameters belong to the pattern that carries them: reset on pattern change.
+          state.speed = null; state.windowPct = null; state.level = null; state.step = null;
+        }
+        if (data.steps) state.steps = data.steps;
+        if (data.speed !== undefined) state.speed = data.speed;
+        if (data.windowPct !== undefined) state.windowPct = data.windowPct;
+        if (data.level !== undefined) state.level = data.level;
+        if (data.step !== undefined) state.step = data.step;
       }
 
       if (window.cast && cast.framework) {
         const context = cast.framework.CastReceiverContext.getInstance();
         context.addCustomMessageListener(NAMESPACE, function (event) {
-          const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+          let data = event.data;
+          try {
+            if (typeof data === "string") data = JSON.parse(data);
+          } catch (e) { return; }
           if (!data) return;
-          if (data.type === "IDLE") {
-            state.active = false;
-          } else {
-            state.active = true;
-            if (data.color) state.color = data.color;
-            if (data.pattern) state.pattern = data.pattern;
-            if (data.steps) state.steps = data.steps;
-          }
+          applyMessage(data);
           render();
           context.sendCustomMessage(NAMESPACE, event.senderId, {
             type: "ACK",
@@ -313,6 +1120,12 @@
         options.customNamespaces[NAMESPACE] = cast.framework.system.MessageType.JSON;
         context.start(options);
       }
+
+      window.__receiverDebug = {
+        state: function () { return state; },
+        rafActive: function () { return rafId !== 0; },
+        animatedIds: ANIMATED
+      };
     })();
   </script>
 </body>
