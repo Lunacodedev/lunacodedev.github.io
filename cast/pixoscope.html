@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixoscope Cast Receiver — Lunacode</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #060c16;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #f1f5f9;
+      user-select: none;
+    }
+    canvas#screen {
+      display: block;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      image-rendering: pixelated;
+    }
+    #idle {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(34, 211, 238, 0.16), transparent 45%),
+        radial-gradient(circle at 78% 72%, rgba(99, 102, 241, 0.16), transparent 45%),
+        linear-gradient(180deg, #0b1628 0%, #060c16 100%);
+      transition: opacity 220ms ease;
+      z-index: 2;
+    }
+    #idle.hidden { opacity: 0; pointer-events: none; }
+    .pill {
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #cffafe;
+      background: rgba(34, 211, 238, 0.15);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+    }
+    h1 {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    p.sub {
+      font-size: 22px;
+      color: #94a3b8;
+    }
+    #meta {
+      margin-top: 8px;
+      font-size: 16px;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+  <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+</head>
+<body>
+  <canvas id="screen"></canvas>
+  <div id="idle">
+    <div class="pill">Lunacode · Cast Receiver</div>
+    <h1>Pixoscope</h1>
+    <p class="sub">Select a color or pattern on your phone to begin testing</p>
+    <div id="meta"></div>
+  </div>
+
+  <script>
+    (function () {
+      const NAMESPACE = "urn:x-cast:com.lunacode.pixoscope";
+      const canvas = document.getElementById("screen");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const idle = document.getElementById("idle");
+      const meta = document.getElementById("meta");
+
+      let state = {
+        active: false,
+        color: "#00FF00",
+        pattern: "SOLID",
+        steps: 16,
+        invert: false
+      };
+
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.round(window.innerWidth * dpr);
+        const h = Math.round(window.innerHeight * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        meta.textContent = "Native TV canvas: " + w + " × " + h + " px";
+        render();
+      }
+
+      function hexToRgb(hex) {
+        const clean = (hex || "#FFFFFF").replace("#", "");
+        const full = clean.length === 3
+          ? clean.split("").map(c => c + c).join("")
+          : clean.padEnd(6, "0").slice(0, 6);
+        const n = parseInt(full, 16);
+        return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+      }
+
+      function contrastLine(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        return lum > 135 ? "#000000" : "#FFFFFF";
+      }
+
+      function drawGrid(w, h, step, bg, fg) {
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = fg;
+        for (let x = 0; x < w; x += step) ctx.fillRect(x, 0, 1, h);
+        for (let y = 0; y < h; y += step) ctx.fillRect(0, y, w, 1);
+      }
+
+      function drawChecker(w, h, cell, bg, fg) {
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = fg;
+        if (cell <= 2) {
+          const img = ctx.createImageData(w, h);
+          const d = img.data;
+          const c1 = hexToRgb(bg);
+          const c2 = hexToRgb(fg);
+          for (let y = 0; y < h; y++) {
+            const by = (y / cell) | 0;
+            for (let x = 0; x < w; x++) {
+              const bx = (x / cell) | 0;
+              const useFg = ((bx + by) & 1) === 1;
+              const c = useFg ? c2 : c1;
+              const i = (y * w + x) * 4;
+              d[i] = c.r; d[i + 1] = c.g; d[i + 2] = c.b; d[i + 3] = 255;
+            }
+          }
+          ctx.putImageData(img, 0, 0);
+          return;
+        }
+        for (let y = 0; y < h; y += cell) {
+          const rowOdd = ((y / cell) | 0) & 1;
+          for (let x = (rowOdd ? cell : 0); x < w; x += cell * 2) {
+            ctx.fillRect(x, y, cell, cell);
+          }
+        }
+      }
+
+      function drawGraySteps(w, h, steps) {
+        const n = Math.max(2, Math.min(256, steps || 16));
+        for (let i = 0; i < n; i++) {
+          const v = Math.round((i / (n - 1)) * 255);
+          ctx.fillStyle = "rgb(" + v + "," + v + "," + v + ")";
+          const x0 = Math.floor((i * w) / n);
+          const x1 = Math.ceil(((i + 1) * w) / n);
+          ctx.fillRect(x0, 0, x1 - x0, h);
+        }
+      }
+
+      function drawGradient(w, h, vertical, hex) {
+        const g = vertical ? ctx.createLinearGradient(0, 0, 0, h) : ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0, "#000000");
+        g.addColorStop(1, hex || "#FFFFFF");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      function drawSpectrum(w, h) {
+        const g = ctx.createLinearGradient(0, 0, w, 0);
+        g.addColorStop(0.00, "#FF0000");
+        g.addColorStop(0.17, "#FFFF00");
+        g.addColorStop(0.33, "#00FF00");
+        g.addColorStop(0.50, "#00FFFF");
+        g.addColorStop(0.67, "#0000FF");
+        g.addColorStop(0.83, "#FF00FF");
+        g.addColorStop(1.00, "#FF0000");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      function drawColorBars(w, h) {
+        const bars = ["#FFFFFF", "#FFFF00", "#00FFFF", "#00FF00", "#FF00FF", "#FF0000", "#0000FF", "#000000"];
+        for (let i = 0; i < bars.length; i++) {
+          const x0 = Math.floor((i * w) / bars.length);
+          const x1 = Math.ceil(((i + 1) * w) / bars.length);
+          ctx.fillStyle = bars[i];
+          ctx.fillRect(x0, 0, x1 - x0, h);
+        }
+      }
+
+      function drawCrosshair(w, h, bg, fg) {
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(1, 1, w - 2, h - 2);
+        const safeX = Math.round(w * 0.05);
+        const safeY = Math.round(h * 0.05);
+        ctx.setLineDash([10, 8]);
+        ctx.strokeRect(safeX, safeY, w - safeX * 2, h - safeY * 2);
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+        ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+        ctx.stroke();
+        const r = Math.min(w, h) * 0.35;
+        ctx.beginPath();
+        ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      function render() {
+        const w = canvas.width;
+        const h = canvas.height;
+        if (!state.active) {
+          idle.classList.remove("hidden");
+          ctx.fillStyle = "#060c16";
+          ctx.fillRect(0, 0, w, h);
+          return;
+        }
+        idle.classList.add("hidden");
+        const bg = state.color || "#00FF00";
+        const fg = contrastLine(bg);
+        const p = (state.pattern || "SOLID").toUpperCase();
+
+        switch (p) {
+          case "SOLID":
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+            break;
+          case "GRID_16": drawGrid(w, h, 16, bg, fg); break;
+          case "GRID_32": drawGrid(w, h, 32, bg, fg); break;
+          case "GRID_64": drawGrid(w, h, 64, bg, fg); break;
+          case "CHECKER_1": drawChecker(w, h, 1, bg, fg); break;
+          case "CHECKER_8": drawChecker(w, h, 8, bg, fg); break;
+          case "CHECKER_16": drawChecker(w, h, 16, bg, fg); break;
+          case "CHECKER_32": drawChecker(w, h, 32, bg, fg); break;
+          case "GRAY_STEPS_8": drawGraySteps(w, h, 8); break;
+          case "GRAY_STEPS_16": drawGraySteps(w, h, 16); break;
+          case "GRAY_STEPS_32": drawGraySteps(w, h, 32); break;
+          case "GRADIENT_H": drawGradient(w, h, false, bg); break;
+          case "GRADIENT_V": drawGradient(w, h, true, bg); break;
+          case "SPECTRUM": drawSpectrum(w, h); break;
+          case "COLOR_BARS": drawColorBars(w, h); break;
+          case "CROSSHAIR":
+          case "GEOMETRY":
+            drawCrosshair(w, h, bg, fg);
+            break;
+          case "UNIFORMITY_5":
+            ctx.fillStyle = "rgb(13,13,13)"; ctx.fillRect(0, 0, w, h); break;
+          case "UNIFORMITY_10":
+            ctx.fillStyle = "rgb(26,26,26)"; ctx.fillRect(0, 0, w, h); break;
+          case "UNIFORMITY_20":
+            ctx.fillStyle = "rgb(51,51,51)"; ctx.fillRect(0, 0, w, h); break;
+          case "UNIFORMITY_50":
+            ctx.fillStyle = "rgb(128,128,128)"; ctx.fillRect(0, 0, w, h); break;
+          default:
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, w, h);
+        }
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+
+      // Allow quick local preview via URL query params (?pattern=GRID_64&color=%2300FF00)
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("pattern") || params.has("color")) {
+        state.active = true;
+        if (params.get("pattern")) state.pattern = params.get("pattern");
+        if (params.get("color")) state.color = params.get("color");
+        render();
+      }
+
+      if (window.cast && cast.framework) {
+        const context = cast.framework.CastReceiverContext.getInstance();
+        context.addCustomMessageListener(NAMESPACE, function (event) {
+          const data = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+          if (!data) return;
+          if (data.type === "IDLE") {
+            state.active = false;
+          } else {
+            state.active = true;
+            if (data.color) state.color = data.color;
+            if (data.pattern) state.pattern = data.pattern;
+            if (data.steps) state.steps = data.steps;
+          }
+          render();
+          context.sendCustomMessage(NAMESPACE, event.senderId, {
+            type: "ACK",
+            width: canvas.width,
+            height: canvas.height,
+            pattern: state.pattern,
+            color: state.color
+          });
+        });
+
+        const options = new cast.framework.CastReceiverOptions();
+        options.disableIdleTimeout = true;
+        options.customNamespaces = {};
+        options.customNamespaces[NAMESPACE] = cast.framework.system.MessageType.JSON;
+        context.start(options);
+      }
+    })();
+  </script>
+</body>
+</html>
