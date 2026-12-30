@@ -84,7 +84,7 @@
         <a href="#en">English</a>
       </nav>
       <h1 id="fr">Politique de confidentialité — Applications Lunacode</h1>
-      <p class="date">Date d’effet : 25 décembre 2026</p>
+      <p class="date">Date d’effet : 30 décembre 2026</p>
     </header>
 
     <nav class="policy-toc" aria-label="Sommaire des applications">
@@ -434,19 +434,20 @@
     <h3 id="spectrogram">Spectrogram</h3>
     <p><strong>Identifiant Android :</strong> <code>com.lunacode.spectrogram</code></p>
     <p>Spectrogram est un analyseur audio Android : il affiche en temps réel le spectre et le spectrogramme du son, permet d’enregistrer de l’audio à votre demande, d’annoter les résultats et d’exporter des fichiers. Tout le traitement du signal (DSP, FFT et classification YAMNet) s’exécute <strong>uniquement sur l’appareil</strong>.</p>
-    <p><strong>Données collectées :</strong> aucune par Lunacode. Aucun compte Lunacode n’est créé. L’application ne contient ni publicité, ni outil d’analyse d’audience, ni kit de suivi. Aucun audio, aucune métadonnée de lecture et aucun export n’est envoyé à Lunacode ni à un serveur tiers.</p>
-    <p><strong>Stockage local :</strong> les enregistrements, préréglages, annotations et exports (WAV, PNG, CSV, PDF, HTML, MP4) restent sur votre appareil, sauf si vous choisissez explicitement de les partager ou de les exporter. Vous pouvez les supprimer en effaçant les données de l’application dans les réglages d’Android, ou en désinstallant l’application.</p>
+    <p><strong>Données collectées :</strong> aucune par Lunacode. Aucun compte Lunacode n’est créé. L’application ne contient ni publicité, ni outil d’analyse d’audience, ni kit de suivi. Aucun audio, aucune métadonnée de lecture, aucun export et aucune coordonnée de localisation n’est envoyé à Lunacode ni à un serveur.</p>
+    <p><strong>Stockage local :</strong> les enregistrements, préréglages, annotations et exports (WAV, PNG, CSV, PDF, HTML, MP4) restent sur votre appareil, sauf si vous choisissez explicitement de les partager ou de les exporter. Si vous enregistrez une position avec un enregistrement, ces coordonnées font partie des détails de cet enregistrement et restent elles aussi sur l’appareil, pour filtrer les enregistrements et les afficher sur une carte simple dans l’application. Elles sont exclues de la sauvegarde automatique d’Android et du transfert d’appareil à appareil. Vous pouvez effacer les coordonnées d’un enregistrement, supprimer l’enregistrement, effacer les données de l’application dans les réglages d’Android, ou désinstaller l’application.</p>
     <p><strong>Permissions :</strong></p>
     <ul>
       <li><strong>Microphone</strong> (<code>RECORD_AUDIO</code>, <code>FOREGROUND_SERVICE_MICROPHONE</code>) : utilisé uniquement pour l’analyse spectrale et le spectrogramme en temps réel, ainsi que pour l’enregistrement audio que vous lancez. Le traitement DSP, FFT et YAMNet s’exécute à 100 % localement sur l’appareil. Aucun audio n’est envoyé à Lunacode ni à un serveur tiers.</li>
       <li><strong>Capture audio interne</strong> (<code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>, facultative) : utilisée uniquement si vous autorisez explicitement Android MediaProjection pour analyser l’audio d’une autre application. Cet audio est traité uniquement sur l’appareil.</li>
       <li><strong>Traitement média au premier plan et notifications</strong> (<code>FOREGROUND_SERVICE_MEDIA_PROCESSING</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>, <code>POST_NOTIFICATIONS</code>) : permettent de maintenir de façon fiable la capture audio ou les exports vidéo et de rapports, et d’afficher des notifications d’état.</li>
       <li><strong>Écoute des notifications</strong> (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>, strictement facultative) : utilisée uniquement si vous accordez explicitement cet accès dans les réglages d’Android, pour détecter les métadonnées du média en cours de lecture. Ces informations ne sont jamais transmises hors de l’appareil.</li>
+      <li><strong>Localisation</strong> (<code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_FINE_LOCATION</code>, facultatives) : demandées uniquement lorsque vous touchez « Utiliser ma position » dans les détails d’un enregistrement. Une seule position est alors lue et enregistrée avec les détails de cet enregistrement, sur l’appareil. La localisation n’est jamais utilisée en arrière-plan. Lunacode ne reçoit pas ces coordonnées, et l’application ne les envoie à aucun serveur. Spectrogram 9.0.5 n’utilise pas de service de géocodage pour proposer un nom de lieu. Vous pouvez retirer cette permission dans les réglages d’Android ; le reste de l’application continue de fonctionner.</li>
       <li><strong>Achats intégrés</strong> (<code>com.android.vending.BILLING</code>) : achat unique de Spectrogram Pro (<code>spectrogram_pro</code>) via Google Play Billing.</li>
     </ul>
     <p><strong>Achats intégrés :</strong> Spectrogram Pro (achat unique, identifiant <code>spectrogram_pro</code>) est proposé via Google Play Billing. Le paiement est traité exclusivement par Google Play Billing. Lunacode ne reçoit ni ne conserve les informations de votre carte bancaire ni vos données de facturation. Les traitements effectués par Google relèvent de ses propres politiques : <a href="https://policies.google.com/privacy?hl=fr">Politique de confidentialité de Google</a>.</p>
-    <p><strong>Liens et actions externes, uniquement si vous les déclenchez :</strong> le partage ou l’export d’un enregistrement ou d’un rapport (WAV, PNG, CSV, PDF, HTML, MP4) passe par le sélecteur de fichiers ou le menu de partage d’Android, vers l’emplacement ou l’application que vous choisissez. Lunacode n’a pas accès au contenu que vous partagez.</p>
-    <p><strong>Exceptions aux principes communs :</strong> aucune donnée n’est collectée par Lunacode. Les paiements éventuels sont traités par Google Play, pas par Lunacode.</p>
+    <p><strong>Liens et actions externes, uniquement si vous les déclenchez :</strong> le partage ou l’export d’un enregistrement ou d’un rapport (WAV, PNG, CSV, PDF, HTML, MP4) passe par le sélecteur de fichiers ou le menu de partage d’Android, vers l’emplacement ou l’application que vous choisissez. Si vous ouvrez un point enregistré dans une application de cartes externe, ou si vous exportez ou sauvegardez des enregistrements avec leurs détails, les coordonnées éventuellement associées quittent alors l’application, uniquement par cette action de votre part. Lunacode n’a pas accès au contenu que vous partagez.</p>
+    <p><strong>Exceptions aux principes communs :</strong> aucune donnée n’est collectée par Lunacode. Les paiements éventuels sont traités par Google Play, pas par Lunacode. Contrairement à la règle générale de la section 3, les coordonnées éventuellement enregistrées avec un enregistrement sont exclues de la sauvegarde automatique d’Android et du transfert d’appareil à appareil.</p>
     <p><strong>Contact :</strong> pour toute question relative à Spectrogram ou à cette politique, écrivez à <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
 
     <div class="template">
@@ -465,7 +466,7 @@
     <hr>
 
     <h1 id="en">Privacy Policy — Lunacode Apps</h1>
-    <p class="date">Effective date: 25 December 2026</p>
+    <p class="date">Effective date: 30 December 2026</p>
 
     <nav class="policy-toc" aria-label="Apps contents">
       <p class="toc-title">Contents: one page per app</p>
@@ -814,19 +815,20 @@
     <h3 id="spectrogram-en">Spectrogram</h3>
     <p><strong>Android package name:</strong> <code>com.lunacode.spectrogram</code></p>
     <p>Spectrogram is an Android audio analyzer: it displays the sound spectrum and spectrogram in real time, lets you record audio when you choose, annotate the results and export files. All signal processing (DSP, FFT and YAMNet classification) runs <strong>only on the device</strong>.</p>
-    <p><strong>Data collected:</strong> none by Lunacode. No Lunacode account is created. The app contains no advertising, no analytics software and no tracking SDK. No audio, playback metadata or export is sent to Lunacode or to any third-party server.</p>
-    <p><strong>Local storage:</strong> recordings, presets, annotations and exports (WAV, PNG, CSV, PDF, HTML, MP4) stay on your device unless you explicitly share or export them. You can delete them by clearing the app’s data in Android settings, or by uninstalling the app.</p>
+    <p><strong>Data collected:</strong> none by Lunacode. No Lunacode account is created. The app contains no advertising, no analytics software and no tracking SDK. No audio, playback metadata, export or location coordinates are sent to Lunacode or to any server.</p>
+    <p><strong>Local storage:</strong> recordings, presets, annotations and exports (WAV, PNG, CSV, PDF, HTML, MP4) stay on your device unless you explicitly share or export them. If you save a position with a recording, those coordinates form part of that recording’s details and also stay on the device, so that recordings can be filtered and shown on a simple in-app map. They are excluded from Android automatic backup and from device-to-device transfer. You can clear a recording’s coordinates, delete the recording, clear the app’s data in Android settings, or uninstall the app.</p>
     <p><strong>Permissions:</strong></p>
     <ul>
       <li><strong>Microphone</strong> (<code>RECORD_AUDIO</code>, <code>FOREGROUND_SERVICE_MICROPHONE</code>): used solely for real-time spectral and spectrogram analysis, and for audio recording that you start. DSP, FFT and YAMNet processing runs 100% locally on the device. No audio is sent to Lunacode or to any third-party server.</li>
       <li><strong>Internal audio capture</strong> (<code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code>, optional): used only when you explicitly authorize Android MediaProjection to analyze audio from another app. That audio is processed locally only.</li>
       <li><strong>Foreground media processing and notifications</strong> (<code>FOREGROUND_SERVICE_MEDIA_PROCESSING</code>, <code>FOREGROUND_SERVICE_DATA_SYNC</code>, <code>POST_NOTIFICATIONS</code>): used to keep audio capture or video and report exports running reliably, and to show status notifications.</li>
       <li><strong>Notification listener</strong> (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>, strictly optional): used only if you explicitly grant this access in Android settings, to detect currently playing media metadata. This information is never transmitted off the device.</li>
+      <li><strong>Location</strong> (<code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_FINE_LOCATION</code>, optional): requested only when you tap “Use current location” in a recording’s details. A single position is then read and stored with that recording’s details, on the device. Location is never used in the background. Lunacode does not receive these coordinates, and the app does not send them to any server. Spectrogram 9.0.5 does not use a geocoding service to suggest a place name. You can revoke this permission in Android settings; the rest of the app continues to work.</li>
       <li><strong>In-app purchases</strong> (<code>com.android.vending.BILLING</code>): one-time purchase of Spectrogram Pro (<code>spectrogram_pro</code>) through Google Play Billing.</li>
     </ul>
     <p><strong>In-app purchases:</strong> Spectrogram Pro (one-time purchase, product ID <code>spectrogram_pro</code>) is offered through Google Play Billing. Payment is handled exclusively by Google Play Billing. Lunacode never receives or stores your payment-card or billing details. Processing carried out by Google is governed by its own policies: <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>.</p>
-    <p><strong>External links and actions, only if you trigger them:</strong> sharing or exporting a recording or a report (WAV, PNG, CSV, PDF, HTML, MP4) goes through Android’s file picker or share sheet, to the location or app you choose. Lunacode has no access to the content you share.</p>
-    <p><strong>Exceptions to the common principles:</strong> no data is collected by Lunacode. Any payments are handled by Google Play, not by Lunacode.</p>
+    <p><strong>External links and actions, only if you trigger them:</strong> sharing or exporting a recording or a report (WAV, PNG, CSV, PDF, HTML, MP4) goes through Android’s file picker or share sheet, to the location or app you choose. If you open a saved point in an external maps app, or if you export or back up recordings together with their details, any associated coordinates then leave the app, only through that action of yours. Lunacode has no access to the content you share.</p>
+    <p><strong>Exceptions to the common principles:</strong> no data is collected by Lunacode. Any payments are handled by Google Play, not by Lunacode. Unlike the general rule in section 3, coordinates that may be stored with a recording are excluded from Android automatic backup and from device-to-device transfer.</p>
     <p><strong>Contact:</strong> for any question about Spectrogram or this policy, write to <span class="email-obf"><noscript>Lunacode.dev [at] proton.me</noscript></span>.</p>
 
     <div class="template">
